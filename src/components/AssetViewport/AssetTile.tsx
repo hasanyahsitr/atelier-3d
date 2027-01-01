@@ -26,7 +26,9 @@ export function AssetTile({
   const t = TRANSLATIONS[lang];
   const thumbUrl = getThumbUrl(asset);
   const metaLine = asset.hasGlb
-    ? `GLB · USD ${formatBytes(asset.zipBytes, lang)}`
+    ? asset.glbBytes
+      ? `GLB · ${formatBytes(asset.glbBytes, lang)}`
+      : `GLB · USD ${formatBytes(asset.zipBytes, lang)}`
     : `USD · ${formatBytes(asset.zipBytes, lang)}`;
 
   return (

@@ -119,9 +119,10 @@ export function InspectorPane({
     ? `<model-viewer src="${glbUrl}" camera-controls auto-rotate ar></model-viewer>`
     : '';
 
+  const effectiveGlbBytes = asset.glbBytes ?? metrics?.glbBytes;
   const glbDownloadLabel =
-    metrics?.glbBytes && metrics.glbBytes > 0
-      ? `${t.downloadGlb} (${formatBytes(metrics.glbBytes, lang)})`
+    effectiveGlbBytes && effectiveGlbBytes > 0
+      ? `${t.downloadGlb} (${formatBytes(effectiveGlbBytes, lang)})`
       : t.downloadGlb;
 
   const showLiveViewer = Boolean(debouncedGlbUrl && live3dEnabled && !fullscreenOpen);

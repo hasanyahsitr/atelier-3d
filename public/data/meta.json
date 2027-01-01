@@ -1,6 +1,6 @@
 {
-  "version": "v2",
-  "generatedAt": "2027-01-01T11:07:37Z",
+  "version": "v4-r2",
+  "generatedAt": "2027-01-01T12:14:48Z",
   "sourceRevision": "c87614185fef57102b9c9dc1d44b5fa7a2a5d844",
   "glbRevision": "c8164c030c555b1fac02f4c4eebecb28e028d4d4",
   "heroIds": [
@@ -11,8 +11,8 @@
     "engineAssembly_v8_engine_a01"
   ],
   "endpoints": {
-    "glbBase": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/c8164c030c555b1fac02f4c4eebecb28e028d4d4/glb/",
-    "thumbBase": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/c8164c030c555b1fac02f4c4eebecb28e028d4d4/thumbs/",
+    "glbBase": "https://atelier-assets.hasanyahsi.com/glb/",
+    "thumbBase": "https://atelier-assets.hasanyahsi.com/thumbs/",
     "usdBase": "https://huggingface.co/datasets/nvidia/simready-assets/tree/c87614185fef57102b9c9dc1d44b5fa7a2a5d844/"
   },
   "totals": {
@@ -21,7 +21,8 @@
     "pendingUsd": 857,
     "reviewFlagged": 392,
     "sourceBytes": 506142761936,
-    "zipBytes": 478771004408
+    "zipBytes": 478771004408,
+    "glbBytes": 2883979856
   },
   "categories": [
     {

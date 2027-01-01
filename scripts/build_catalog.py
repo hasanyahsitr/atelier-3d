@@ -323,6 +323,33 @@ def main() -> None:
         ]
         categories.append({**cm, "subcategories": subs})
 
+    existing_glb_bytes: dict[str, int] = {}
+    existing_cat_path = PUBLIC_DATA_DIR / "catalog.v1.json"
+    if existing_cat_path.is_file():
+        try:
+            for row in json.loads(existing_cat_path.read_text(encoding="utf-8")):
+                if isinstance(row, dict) and isinstance(row.get("glbBytes"), int) and row["glbBytes"] > 0:
+                    existing_glb_bytes[row["id"]] = row["glbBytes"]
+        except Exception:
+            pass
+
+    total_glb_bytes = 0
+    for it in public_items:
+        if it["hasGlb"] and it["id"] in existing_glb_bytes:
+            it["glbBytes"] = existing_glb_bytes[it["id"]]
+            total_glb_bytes += it["glbBytes"]
+
+    totals = {
+        "assets": len(public_items),
+        "glbReady": glb_ready,
+        "pendingUsd": pending_usd,
+        "reviewFlagged": review_flagged,
+        "sourceBytes": total_src_bytes,
+        "zipBytes": total_zip_bytes,
+    }
+    if total_glb_bytes > 0:
+        totals["glbBytes"] = total_glb_bytes
+
     meta = {
         "version": "v2",
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -334,14 +361,7 @@ def main() -> None:
             "thumbBase": thumb_base,
             "usdBase": usd_base,
         },
-        "totals": {
-            "assets": len(public_items),
-            "glbReady": glb_ready,
-            "pendingUsd": pending_usd,
-            "reviewFlagged": review_flagged,
-            "sourceBytes": total_src_bytes,
-            "zipBytes": total_zip_bytes,
-        },
+        "totals": totals,
         "categories": categories,
     }
 

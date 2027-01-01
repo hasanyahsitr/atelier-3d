@@ -4,10 +4,8 @@ const MEDIA_BASE = (import.meta.env.VITE_MEDIA_BASE_URL || '').trim().replace(/\
 const ZIP_BASE = (import.meta.env.VITE_ZIP_BASE_URL || '').trim().replace(/\/+$/, '');
 
 let activeEndpoints: CatalogEndpoints = {
-  glbBase:
-    'https://huggingface.co/datasets/codepawl/simready-glb/resolve/c8164c030c555b1fac02f4c4eebecb28e028d4d4/glb/',
-  thumbBase:
-    'https://huggingface.co/datasets/codepawl/simready-glb/resolve/c8164c030c555b1fac02f4c4eebecb28e028d4d4/thumbs/',
+  glbBase: 'https://atelier-assets.hasanyahsi.com/glb/',
+  thumbBase: 'https://atelier-assets.hasanyahsi.com/thumbs/',
   usdBase:
     'https://huggingface.co/datasets/nvidia/simready-assets/tree/c87614185fef57102b9c9dc1d44b5fa7a2a5d844/',
 };

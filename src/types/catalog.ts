@@ -17,6 +17,7 @@ export interface CatalogAsset {
   sub: string;
   srcBytes: number;
   zipBytes: number;
+  glbBytes?: number;
   sha256: string;
   hasGlb: boolean;
   review: boolean;
@@ -57,6 +58,7 @@ export interface CatalogMeta {
     reviewFlagged: number;
     sourceBytes: number;
     zipBytes: number;
+    glbBytes?: number;
   };
   categories: CategoryMeta[];
 }

@@ -226,8 +226,18 @@ export function AssetViewport({
                           {asset.hasGlb ? 'GLB' : 'USD'}
                         </span>
                       </td>
-                      <td className="col-num table-size">
-                        {formatBytes(asset.zipBytes, lang)}
+                      <td
+                        className="col-num table-size"
+                        title={
+                          asset.hasGlb && asset.glbBytes
+                            ? `GLB ${formatBytes(asset.glbBytes, lang)} · USD ZIP ${formatBytes(asset.zipBytes, lang)}`
+                            : `USD ZIP ${formatBytes(asset.zipBytes, lang)}`
+                        }
+                      >
+                        {formatBytes(
+                          asset.hasGlb && asset.glbBytes ? asset.glbBytes : asset.zipBytes,
+                          lang
+                        )}
                       </td>
                       <td className="col-actions">
                         <div

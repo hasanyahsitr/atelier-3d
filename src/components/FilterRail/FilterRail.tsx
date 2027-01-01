@@ -260,7 +260,10 @@ export function FilterRail({
         </div>
         {meta && (
           <div className="rail-footer-vol">
-            {formatBytes(meta.totals.zipBytes, lang)} ZIP · {formatNumber(meta.totals.glbReady, lang)} GLB
+            {meta.totals.glbBytes
+              ? `${formatBytes(meta.totals.glbBytes, lang)} GLB · `
+              : ''}
+            {formatBytes(meta.totals.zipBytes, lang)} USD
           </div>
         )}
         <div className="rail-maker">
