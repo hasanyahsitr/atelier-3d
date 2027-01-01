@@ -311,8 +311,9 @@ def main() -> None:
     started = time.time()
     try:
         with sync_playwright() as p:
+            exe = args.chrome if args.chrome and Path(args.chrome).is_file() else None
             browser = p.chromium.launch(
-                executable_path=args.chrome if Path(args.chrome).is_file() else None,
+                executable_path=exe,
                 headless=True,
                 args=[
                     "--use-gl=angle",
@@ -347,7 +348,12 @@ def main() -> None:
                         if im.getpixel(corner)[3] != 0:
                             raise RuntimeError(f"Corner {corner} is not transparent: {im.getpixel(corner)}")
                     alpha_band = im.getchannel("A")
-                    nonzero = sum(1 for v in alpha_band.getdata() if v > 10)
+                    alpha_pixels = (
+                        alpha_band.get_flattened_data()
+                        if hasattr(alpha_band, "get_flattened_data")
+                        else alpha_band.getdata()
+                    )
+                    nonzero = sum(1 for v in alpha_pixels if v > 10)
                     coverage = nonzero / (512 * 512)
                     if coverage < 0.005:
                         raise RuntimeError(f"Blank/low coverage thumbnail: {coverage*100:.2f}%")

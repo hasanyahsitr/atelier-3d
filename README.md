@@ -63,6 +63,23 @@ export SIMREADY_TRANSFER_LOG_PATH=/path/to/transfer-log.jsonl
 npm run build:catalog
 ```
 
+## Phase 3: USD → GLB Batch Conversion (Google Colab)
+
+The remaining USD-only assets can be converted to Meshopt + WebP `.glb` files and `512×512` transparent studio `.webp` thumbnails in resumable 25-model batches using the turnkey Colab notebook in [`scripts/phase3/ATELIER_3D_Phase3_Colab.ipynb`](./scripts/phase3/ATELIER_3D_Phase3_Colab.ipynb):
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hasanyahsitr/atelier-3d/blob/main/scripts/phase3/ATELIER_3D_Phase3_Colab.ipynb)
+
+1. Choose **Runtime → Change runtime type → High-RAM CPU** (the pipeline is CPU + download bound).
+2. Add your `CF_WORKERS_TOKEN` under Colab **Secrets** and enable **Notebook access**.
+3. Run **Runtime → Run all** — already-uploaded models on R2 are skipped automatically if a session disconnects.
+
+After Colab finishes, sync the local catalog metadata from R2:
+
+```bash
+python3 scripts/phase3/publish_to_r2.py --sync-from-r2 --version v5-full3d
+```
+
+
 ## Dataset Attribution & License
 
 - **Web Application Source Code:** [MIT License](./LICENSE) — © 2027 [Hasan Yahşi](https://hasanyahsi.com)

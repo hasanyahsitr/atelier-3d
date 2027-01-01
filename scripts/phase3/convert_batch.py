@@ -410,6 +410,45 @@ def convert_one(
         shutil.rmtree(dl_dir, ignore_errors=True)
 
 
+def prune_cache_if_needed(cache_dir: Path, max_cache_gb: float) -> None:
+    if max_cache_gb <= 0 or not cache_dir.is_dir():
+        return
+    max_bytes = int(max_cache_gb * 1e9)
+    target_bytes = int(max_bytes * 0.6)
+    entries: list[tuple[float, int, Path]] = []
+    total_bytes = 0
+    for p in cache_dir.rglob("*"):
+        if not p.is_file():
+            continue
+        try:
+            st = p.stat()
+        except FileNotFoundError:
+            continue
+        total_bytes += st.st_size
+        entries.append((st.st_mtime, st.st_size, p))
+    if total_bytes <= max_bytes:
+        return
+    entries.sort(key=lambda t: t[0])
+    removed = 0
+    freed = 0
+    with _cache_locks_guard:
+        for _mtime, sz, p in entries:
+            if total_bytes - freed <= target_bytes:
+                break
+            try:
+                p.unlink()
+                freed += sz
+                removed += 1
+            except FileNotFoundError:
+                continue
+    if removed:
+        print(
+            f"[cache] Pruned {removed} oldest files, freed {freed/1e9:.2f} GB "
+            f"(remaining {(total_bytes-freed)/1e9:.2f} GB)",
+            flush=True,
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Convert SimReady USD assets to WebP+Meshopt GLBs")
     parser.add_argument("--assets-file", required=True, type=Path)
@@ -424,6 +463,9 @@ def main() -> None:
         default=Path("/home/antigravity/phase3_work/tools/gltf-opt/node_modules"),
         type=Path,
     )
+    parser.add_argument("--three-dir", default=None, type=Path, help="Optional Three.js directory for render_thumbs.py")
+    parser.add_argument("--chrome", default=None, help="Optional Chrome executable path (pass empty string for Playwright Chromium)")
+    parser.add_argument("--max-cache-gb", type=float, default=15.0, help="Prune content cache when exceeding this size (GB)")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--blender-threads", type=int, default=2)
     parser.add_argument("--max-texture", type=int, default=1024)
@@ -482,7 +524,10 @@ def main() -> None:
                     append_jsonl(failures_path, err)
                     failed.append((aid, str(exc)))
                     print(f"[{completed:3d}/{len(todo)}] FAIL {aid}: {exc}", flush=True)
+                if completed % 10 == 0:
+                    prune_cache_if_needed(work_dir / "cache", args.max_cache_gb)
 
+    prune_cache_if_needed(work_dir / "cache", args.max_cache_gb)
     wall_glb = time.time() - started
 
     thumb_sec = 0.0
@@ -500,6 +545,10 @@ def main() -> None:
                 "--only",
                 ",".join(target_ids),
             ]
+            if args.three_dir is not None:
+                cmd.extend(["--three-dir", str(args.three_dir)])
+            if args.chrome is not None:
+                cmd.extend(["--chrome", str(args.chrome)])
             if args.force:
                 cmd.append("--force")
             print(f"\nRendering studio thumbnails for {len(target_ids)} GLBs...", flush=True)

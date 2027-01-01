@@ -227,18 +227,83 @@ def update_catalog(verified_glb_bytes: dict[str, int], version: str, public_base
     )
 
 
+def sync_from_r2(
+    http: urllib3.PoolManager,
+    account_id: str,
+    bucket: str,
+    token: str,
+    public_base: str,
+    version: str,
+) -> None:
+    print(f"Listing R2 bucket {bucket} for full sync...")
+    existing = list_r2_objects(http, account_id, bucket, token)
+    print(f"Existing R2 objects: {len(existing)}")
+
+    catalog: list[dict] = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    new_glb_bytes: dict[str, int] = {}
+    sample_verify: list[tuple[str, int]] = []
+
+    for item in catalog:
+        aid = item["id"]
+        if item.get("hasGlb"):
+            continue
+        gkey = f"glb/{aid}.glb"
+        tkey = f"thumbs/{aid}.webp"
+        gsize = existing.get(gkey, 0)
+        tsize = existing.get(tkey, 0)
+        if gsize >= 12 and tsize >= 12:
+            new_glb_bytes[aid] = gsize
+            if len(sample_verify) < 20:
+                sample_verify.append((gkey, gsize))
+                sample_verify.append((tkey, tsize))
+
+    if not new_glb_bytes:
+        print("No new GLB+WebP pairs found in R2 beyond catalog.")
+        return
+
+    print(f"Found {len(new_glb_bytes)} newly available GLB+WebP pairs in R2.")
+    print(f"Running sample HEAD verification on {len(sample_verify)} objects...")
+    for key, size in sample_verify:
+        head_verify(http, f"{public_base}/{quote(key, safe='/')}", size)
+    print(f"Sample HEAD verified: {len(sample_verify)}/{len(sample_verify)} OK on {public_base}")
+
+    update_catalog(new_glb_bytes, version, public_base)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Publish Phase 3 GLB + WebP outputs to R2 and update catalog")
-    parser.add_argument("--out-dir", required=True, type=Path)
-    parser.add_argument("--assets-file", required=True, type=Path)
-    parser.add_argument("--version", required=True)
+    parser.add_argument("--out-dir", type=Path, help="Local directory containing glb/ and thumbs/")
+    parser.add_argument("--assets-file", type=Path, help="Text file with one asset ID per line")
+    parser.add_argument("--version", default="", help="Catalog meta.version string (required unless --upload-only)")
     parser.add_argument("--rate-limit", type=float, default=3.0)
+    parser.add_argument(
+        "--upload-only",
+        action="store_true",
+        help="Upload and HEAD-verify without modifying public/data/catalog.v1.json or meta.json",
+    )
+    parser.add_argument(
+        "--sync-from-r2",
+        action="store_true",
+        help="Discover all completed GLB+WebP pairs already in R2 and update local catalog/meta JSON",
+    )
     args = parser.parse_args()
 
     account_id = (os.environ.get("CLOUDFLARE_ACCOUNT_ID") or DEFAULT_ACCOUNT_ID).strip()
     bucket = (os.environ.get("R2_BUCKET") or DEFAULT_BUCKET).strip()
     public_base = (os.environ.get("R2_PUBLIC_BASE") or DEFAULT_PUBLIC_BASE).strip().rstrip("/")
     token = pick_token()
+    http = make_http()
+
+    if args.sync_from_r2:
+        if not args.version.strip():
+            raise SystemExit("--version is required with --sync-from-r2")
+        sync_from_r2(http, account_id, bucket, token, public_base, args.version.strip())
+        return
+
+    if not args.out_dir or not args.assets_file:
+        raise SystemExit("--out-dir and --assets-file are required unless --sync-from-r2 is set")
+    if not args.upload_only and not args.version.strip():
+        raise SystemExit("--version is required unless --upload-only is set")
 
     asset_ids = [
         ln.strip()
@@ -263,7 +328,6 @@ def main() -> None:
         local_files.append((f"glb/{aid}.glb", gp, "model/gltf-binary", gs))
         local_files.append((f"thumbs/{aid}.webp", tp, "image/webp", ts))
 
-    http = make_http()
     print(f"Listing R2 bucket {bucket}...")
     existing = list_r2_objects(http, account_id, bucket, token)
     print(f"Existing R2 objects: {len(existing)}")
@@ -286,8 +350,13 @@ def main() -> None:
         head_verify(http, f"{public_base}/{quote(key, safe='/')}", size)
     print(f"HEAD verified: {len(local_files)}/{len(local_files)} OK on {public_base}")
 
-    update_catalog(glb_bytes_map, args.version, public_base)
+    if args.upload_only:
+        print("Upload-only mode: skipped updating local catalog JSON.")
+        return
+
+    update_catalog(glb_bytes_map, args.version.strip(), public_base)
 
 
 if __name__ == "__main__":
     main()
+
