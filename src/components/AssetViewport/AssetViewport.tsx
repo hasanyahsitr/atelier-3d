@@ -296,7 +296,12 @@ export function AssetViewport({
             lang={lang}
             onPageChange={onPageChange}
             onScrollTop={() => {
-              scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+              const scroller = scrollRef.current;
+              if (scroller && scroller.scrollHeight > scroller.clientHeight) {
+                scroller.scrollTo({ top: 0, behavior: 'smooth' });
+              } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
             }}
           />
         )}
