@@ -1,6 +1,6 @@
 {
-  "version": "v4-r2",
-  "generatedAt": "2027-01-01T12:14:48Z",
+  "version": "v5-p3-pilot",
+  "generatedAt": "2027-01-01T12:37:35Z",
   "sourceRevision": "c87614185fef57102b9c9dc1d44b5fa7a2a5d844",
   "glbRevision": "c8164c030c555b1fac02f4c4eebecb28e028d4d4",
   "heroIds": [
@@ -17,12 +17,12 @@
   },
   "totals": {
     "assets": 3285,
-    "glbReady": 2428,
-    "pendingUsd": 857,
+    "glbReady": 2443,
+    "pendingUsd": 842,
     "reviewFlagged": 392,
     "sourceBytes": 506142761936,
     "zipBytes": 478771004408,
-    "glbBytes": 2883979856
+    "glbBytes": 2899717992
   },
   "categories": [
     {
@@ -31,7 +31,7 @@
       "nameEn": "Healthcare & Laboratory",
       "fullTr": "01 - Sağlık ve Laboratuvar",
       "count": 24,
-      "glbCount": 19,
+      "glbCount": 21,
       "subcategories": [
         {
           "name": "needle",
@@ -81,7 +81,7 @@
       "nameEn": "Automotive & Vehicle Parts",
       "fullTr": "02 - Otomotiv ve Araç Parçaları",
       "count": 299,
-      "glbCount": 285,
+      "glbCount": 287,
       "subcategories": [
         {
           "name": "bodyPart",
@@ -167,7 +167,7 @@
       "nameEn": "Industrial, Factory & Robotics",
       "fullTr": "03 - Endüstri, Fabrika ve Robotik",
       "count": 173,
-      "glbCount": 147,
+      "glbCount": 149,
       "subcategories": [
         {
           "name": "equipment",
@@ -261,7 +261,7 @@
       "nameEn": "Office, Furniture & Decor",
       "fullTr": "04 - Ofis, Mobilya ve Dekorasyon",
       "count": 233,
-      "glbCount": 115,
+      "glbCount": 116,
       "subcategories": [
         {
           "name": "decor",
@@ -355,7 +355,7 @@
       "nameEn": "Kitchen, Food & Grocery",
       "fullTr": "05 - Mutfak, Gıda ve Market",
       "count": 1142,
-      "glbCount": 767,
+      "glbCount": 769,
       "subcategories": [
         {
           "name": "food",
@@ -405,7 +405,7 @@
       "nameEn": "Warehouse & Logistics",
       "fullTr": "06 - Depo ve Lojistik",
       "count": 461,
-      "glbCount": 379,
+      "glbCount": 380,
       "subcategories": [
         {
           "name": "box",
@@ -549,7 +549,7 @@
       "nameEn": "Construction, Facilities & HVAC",
       "fullTr": "08 - İnşaat, Tesis ve İklimlendirme",
       "count": 113,
-      "glbCount": 74,
+      "glbCount": 75,
       "subcategories": [
         {
           "name": "fixture",
@@ -623,7 +623,7 @@
       "nameEn": "Hand Tools, Repair & Paint",
       "fullTr": "09 - El Aletleri, Tamir ve Boya",
       "count": 347,
-      "glbCount": 317,
+      "glbCount": 318,
       "subcategories": [
         {
           "name": "handTool",
@@ -681,7 +681,7 @@
       "nameEn": "Safety & Protective Equipment",
       "fullTr": "10 - Güvenlik ve Koruyucu Ekipman",
       "count": 115,
-      "glbCount": 65,
+      "glbCount": 66,
       "subcategories": [
         {
           "name": "signage",
@@ -723,7 +723,7 @@
       "nameEn": "Cleaning & Everyday Utility",
       "fullTr": "11 - Temizlik ve Günlük Kullanım",
       "count": 197,
-      "glbCount": 155,
+      "glbCount": 156,
       "subcategories": [
         {
           "name": "consumable",
@@ -789,7 +789,7 @@
       "nameEn": "General, Toys & Miscellaneous",
       "fullTr": "12 - Genel, Oyuncak ve Diğer",
       "count": 118,
-      "glbCount": 42,
+      "glbCount": 43,
       "subcategories": [
         {
           "name": "misc",
