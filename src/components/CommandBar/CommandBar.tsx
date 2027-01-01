@@ -41,6 +41,7 @@ interface CommandBarProps {
   onToggleInspector: () => void;
   isDesktopRail: boolean;
   isDesktopInspector: boolean;
+  hasPendingUsd?: boolean;
   onResetAll: () => void;
   searchInputRef?: React.RefObject<HTMLInputElement | null>;
 }
@@ -68,6 +69,7 @@ export function CommandBar({
   onToggleInspector,
   isDesktopRail,
   isDesktopInspector,
+  hasPendingUsd = true,
   onResetAll,
   searchInputRef,
 }: CommandBarProps) {
@@ -148,19 +150,21 @@ export function CommandBar({
       </div>
 
       <div className="cmd-right">
-        <div className="cmd-seg cmd-hide-mobile" role="group" aria-label={t.formatLabel}>
-          {(['all', 'glb', 'usd'] as const).map((entry) => (
-            <button
-              key={entry}
-              type="button"
-              className={`cmd-seg-btn ${status === entry ? 'is-active' : ''}`}
-              aria-pressed={status === entry}
-              onClick={() => onStatusChange(entry)}
-            >
-              {entry === 'all' ? t.statusAll : entry === 'glb' ? t.statusGlb : t.statusUsd}
-            </button>
-          ))}
-        </div>
+        {hasPendingUsd && (
+          <div className="cmd-seg cmd-hide-mobile" role="group" aria-label={t.formatLabel}>
+            {(['all', 'glb', 'usd'] as const).map((entry) => (
+              <button
+                key={entry}
+                type="button"
+                className={`cmd-seg-btn ${status === entry ? 'is-active' : ''}`}
+                aria-pressed={status === entry}
+                onClick={() => onStatusChange(entry)}
+              >
+                {entry === 'all' ? t.statusAll : entry === 'glb' ? t.statusGlb : t.statusUsd}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="cmd-seg" role="group" aria-label={t.viewGrid}>
           <button

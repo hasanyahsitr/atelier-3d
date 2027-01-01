@@ -135,8 +135,8 @@ export function useCatalog() {
     setError(null);
     try {
       const [metaRes, catRes] = await Promise.all([
-        fetch('/data/meta.json?v=v5-p3-pilot'),
-        fetch('/data/catalog.v1.json?v=v5-p3-pilot'),
+        fetch('/data/meta.json?v=v5-full3d'),
+        fetch('/data/catalog.v1.json?v=v5-full3d'),
       ]);
       if (!metaRes.ok || !catRes.ok) {
         throw new Error(`HTTP ${metaRes.status}/${catRes.status}`);

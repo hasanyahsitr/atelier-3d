@@ -8,10 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
-THUMB_BASE = (
-    "https://huggingface.co/datasets/codepawl/simready-glb/resolve/"
-    "c8164c030c555b1fac02f4c4eebecb28e028d4d4/thumbs/"
-)
+THUMB_BASE = "https://atelier-assets.hasanyahsi.com/thumbs/"
 THUMB_IDS = [
     ("engineAssembly_v8_engine_a01", "V8 Engine A01"),
     ("ultrasound_b01", "Ultrasound B01"),
@@ -132,7 +129,7 @@ def build_og_image():
     draw.text((66, 360), "Tarayıcıda canlı WebGL inceleme,", fill=ink_sec, font=f_sub)
     draw.text((66, 389), "GLB & OpenUSD indirme · CC BY 4.0", fill=ink_sec, font=f_sub)
 
-    pills = ["2.428 Canlı 3D", "12 Disiplin", "Ücretsiz"]
+    pills = ["3.285 Canlı 3D", "12 Disiplin", "Ücretsiz"]
     px, py = 66, 448
     for label in pills:
         bbox = draw.textbbox((0, 0), label, font=f_pill)

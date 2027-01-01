@@ -173,7 +173,9 @@ export function FilterRail({
               [
                 { key: 'all', label: t.statusAll, count: meta?.totals.assets },
                 { key: 'glb', label: t.statusGlbLong, count: meta?.totals.glbReady },
-                { key: 'usd', label: t.statusUsdLong, count: meta?.totals.pendingUsd },
+                ...((meta?.totals.pendingUsd ?? 1) > 0
+                  ? [{ key: 'usd' as const, label: t.statusUsdLong, count: meta?.totals.pendingUsd }]
+                  : []),
               ] as const
             ).map((opt) => {
               const active = status === opt.key;

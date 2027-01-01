@@ -218,6 +218,7 @@ export function App() {
         onToggleInspector={() => setInspectorOpen((v) => !v)}
         isDesktopRail={isDesktopRail}
         isDesktopInspector={isDesktopInspector}
+        hasPendingUsd={(catalog.meta?.totals.pendingUsd ?? 1) > 0}
         onResetAll={catalog.resetFilters}
         searchInputRef={searchInputRef}
       />

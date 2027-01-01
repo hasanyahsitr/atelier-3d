@@ -44,7 +44,7 @@ export const TRANSLATIONS = {
     aboutTooltip: 'Hakkında & Lisans',
     aboutTitle: 'ATELIER 3D Hakkında',
     aboutLead:
-      'Açık kaynaklı 3.285 fiziksel doğruluklu 3D modeli 12 endüstriyel disiplinde tarayıp, 2.428 hafif GLB modeli doğrudan tarayıcıda WebGL ile incelemenizi sağlayan ferah stüdyo kataloğu.',
+      'Açık kaynaklı 3.285 fiziksel doğruluklu 3D modeli 12 endüstriyel disiplinde tarayıp, tüm 3.285 hafif GLB modeli doğrudan tarayıcıda WebGL ile incelemenizi sağlayan ferah stüdyo kataloğu.',
     aboutUsageTitle: 'Nasıl Kullanılır?',
     aboutUsageBlender: 'Blender / Unity / Unreal',
     aboutUsageBlenderDesc: 'GLB dosyasını doğrudan içe aktarın (Meshopt destekli Blender 3.6+ ve güncel motorlar).',
@@ -195,7 +195,7 @@ export const TRANSLATIONS = {
     aboutTooltip: 'About & License',
     aboutTitle: 'About ATELIER 3D',
     aboutLead:
-      'An airy, distraction-free studio catalog for browsing 3,285 physically accurate 3D assets across 12 industrial disciplines—inspect 2,428 lightweight GLB models live in WebGL.',
+      'An airy, distraction-free studio catalog for browsing 3,285 physically accurate 3D assets across 12 industrial disciplines—inspect all 3,285 lightweight GLB models live in WebGL.',
     aboutUsageTitle: 'How to Use',
     aboutUsageBlender: 'Blender / Unity / Unreal',
     aboutUsageBlenderDesc: 'Import GLB files directly (Meshopt supported in Blender 3.6+ and modern engines).',
