@@ -1,0 +1,143 @@
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer tokens {
+  :root,
+  [data-theme='light'] {
+    color-scheme: light;
+
+    /* Airy Monochrome Architectural Light Studio (Braun / Vitra / Apple Lab) */
+    --bg-chrome: #ffffff;
+    --bg-canvas: #f5f4f0;
+    --bg-stage: #efede8;
+    --bg-tile: #ffffff;
+    --bg-tile-stage: radial-gradient(circle at 50% 42%, #ffffff 0%, #f1efea 88%);
+    --bg-tile-hover: #ffffff;
+    --bg-input: #f5f4f0;
+    --bg-surface: #faf9f6;
+    --bg-elevated: #efece6;
+    --bg-subtle: #eae7e0;
+    --bg-hud: rgba(255, 255, 255, 0.86);
+    --bg-hud-hover: rgba(255, 255, 255, 0.98);
+
+    --ink-primary: #141518;
+    --ink-secondary: #4e525a;
+    --ink-muted: #6c707a;
+    --ink-inverse: #ffffff;
+
+    --border-hairline: #e5e3dd;
+    --border-subtle: #e5e3dd;
+    --border-strong: #c9c6be;
+
+    /* Zero neon: pure architectural carbon accent */
+    --accent: #141518;
+    --accent-solid: #141518;
+    --accent-ink: #141518;
+    --accent-soft: #ebe9e3;
+    --accent-border: #c5c2b8;
+
+    --cta-bg: #141518;
+    --cta-hover: #2c2e35;
+    --cta-ink: #ffffff;
+
+    --pending-ink: #5f636c;
+    --pending-bg: #efede8;
+    --pending-border: #d5d2ca;
+
+    --danger-ink: #991b1b;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+
+    --shadow-tile-hover: 0 8px 24px rgba(20, 21, 24, 0.06);
+
+    /* Subtle architectural drafting grid for 2D preview fallback */
+    --cad-grid-line: rgba(20, 21, 24, 0.055);
+    --cad-grid-major: rgba(20, 21, 24, 0.1);
+
+    --backdrop-color: rgba(20, 21, 24, 0.42);
+
+    /* Typography */
+    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Spacing scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+
+    /* Clean architectural radii */
+    --radius-xs: 3px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-full: 9999px;
+
+    /* Spacious airy studio layout metrics */
+    --topbar-height: 52px;
+    --rail-width: 232px;
+    --inspector-width: 440px;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 130ms;
+    --dur-med: 210ms;
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+
+    /* Calm Neon-Free Monochrome Slate Studio */
+    --bg-chrome: #141518;
+    --bg-canvas: #18191d;
+    --bg-stage: #15161a;
+    --bg-tile: #1e2025;
+    --bg-tile-stage: radial-gradient(circle at 50% 42%, #262830 0%, #1b1d22 86%);
+    --bg-tile-hover: #22242b;
+    --bg-input: #1d1e23;
+    --bg-surface: #1b1c21;
+    --bg-elevated: #23252c;
+    --bg-subtle: #282a32;
+    --bg-hud: rgba(20, 21, 24, 0.82);
+    --bg-hud-hover: rgba(35, 37, 44, 0.94);
+
+    --ink-primary: #ececf0;
+    --ink-secondary: #a8abb4;
+    --ink-muted: #8b8e98;
+    --ink-inverse: #141518;
+
+    --border-hairline: #262830;
+    --border-subtle: #262830;
+    --border-strong: #393c46;
+
+    /* Zero neon: warm architectural silver accent */
+    --accent: #e8e8ec;
+    --accent-solid: #e8e8ec;
+    --accent-ink: #ececf0;
+    --accent-soft: rgba(232, 232, 236, 0.12);
+    --accent-border: rgba(232, 232, 236, 0.28);
+
+    --cta-bg: #f0f0f4;
+    --cta-hover: #ffffff;
+    --cta-ink: #141518;
+
+    --pending-ink: #b2b5be;
+    --pending-bg: rgba(232, 232, 236, 0.08);
+    --pending-border: rgba(232, 232, 236, 0.18);
+
+    --danger-ink: #fca5a5;
+    --danger-bg: color-mix(in srgb, #dc2626 16%, transparent);
+    --danger-border: color-mix(in srgb, #fca5a5 34%, transparent);
+
+    --shadow-tile-hover: 0 8px 24px rgba(0, 0, 0, 0.3);
+
+    --cad-grid-line: rgba(255, 255, 255, 0.045);
+    --cad-grid-major: rgba(255, 255, 255, 0.085);
+
+    --backdrop-color: rgba(8, 9, 12, 0.68);
+  }
+}

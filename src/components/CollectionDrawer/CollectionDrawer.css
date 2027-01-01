@@ -1,0 +1,187 @@
+@layer components {
+  .drawer-dialog {
+    width: min(390px, 94vw);
+    height: 100dvh;
+    margin-block: 0;
+    margin-inline-start: auto;
+    margin-inline-end: 0;
+    background: var(--bg-chrome);
+    color: var(--ink-primary);
+    border-inline-start: 1px solid var(--border-strong);
+    overflow: hidden;
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.2s;
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .drawer-dialog {
+      transform: translateX(20px);
+    }
+  }
+
+  .drawer-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  .drawer-dialog::backdrop {
+    background-color: transparent;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    transition-property: background-color, display, overlay;
+    transition-duration: 0.2s;
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+
+  .drawer-dialog[open]:where(:not([data-closing])) {
+    opacity: 1;
+    display: flex;
+    flex-direction: column;
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateX(0);
+
+      @starting-style {
+        transform: translateX(20px);
+      }
+    }
+
+    &::backdrop {
+      background-color: var(--backdrop-color);
+      backdrop-filter: blur(2px);
+
+      @starting-style {
+        background-color: transparent;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .drawer-dialog,
+    .drawer-dialog::backdrop {
+      transition-duration: 0.08s;
+    }
+  }
+
+  .drawer-header {
+    height: var(--topbar-height);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: var(--space-4) var(--space-2);
+    border-block-end: 1px solid var(--border-hairline);
+  }
+
+  .drawer-header h2 {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .drawer-empty {
+    text-align: center;
+    padding: var(--space-10) var(--space-4);
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .drawer-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 8px 10px;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-xs);
+    background: var(--bg-surface);
+  }
+
+  .drawer-item:hover {
+    border-color: var(--border-strong);
+  }
+
+  .drawer-item-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    text-align: start;
+  }
+
+  .drawer-item-title {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .drawer-item-meta {
+    font-family: var(--font-mono);
+    font-size: 0.65625rem;
+    color: var(--ink-muted);
+  }
+
+  .drawer-remove-btn {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--ink-muted);
+  }
+
+  .drawer-remove-btn:hover {
+    color: var(--danger-ink);
+    border-color: var(--danger-border);
+    background: var(--danger-bg);
+  }
+
+  .drawer-footer {
+    padding: var(--space-3);
+    border-block-start: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .drawer-footer-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .drawer-footer-row > button {
+    flex: 1;
+  }
+}

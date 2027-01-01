@@ -1,0 +1,820 @@
+{
+  "version": "v2",
+  "generatedAt": "2027-01-01T11:07:37Z",
+  "sourceRevision": "c87614185fef57102b9c9dc1d44b5fa7a2a5d844",
+  "glbRevision": "c8164c030c555b1fac02f4c4eebecb28e028d4d4",
+  "heroIds": [
+    "powerTool_welding_station_a01",
+    "drivetrain_transfer_case_a01",
+    "ultrasound_b01",
+    "airSystem_compressor_a01",
+    "engineAssembly_v8_engine_a01"
+  ],
+  "endpoints": {
+    "glbBase": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/c8164c030c555b1fac02f4c4eebecb28e028d4d4/glb/",
+    "thumbBase": "https://huggingface.co/datasets/codepawl/simready-glb/resolve/c8164c030c555b1fac02f4c4eebecb28e028d4d4/thumbs/",
+    "usdBase": "https://huggingface.co/datasets/nvidia/simready-assets/tree/c87614185fef57102b9c9dc1d44b5fa7a2a5d844/"
+  },
+  "totals": {
+    "assets": 3285,
+    "glbReady": 2428,
+    "pendingUsd": 857,
+    "reviewFlagged": 392,
+    "sourceBytes": 506142761936,
+    "zipBytes": 478771004408
+  },
+  "categories": [
+    {
+      "id": "01",
+      "nameTr": "Sağlık ve Laboratuvar",
+      "nameEn": "Healthcare & Laboratory",
+      "fullTr": "01 - Sağlık ve Laboratuvar",
+      "count": 24,
+      "glbCount": 19,
+      "subcategories": [
+        {
+          "name": "needle",
+          "count": 6
+        },
+        {
+          "name": "labware",
+          "count": 5
+        },
+        {
+          "name": "Xray",
+          "count": 4
+        },
+        {
+          "name": "bandage",
+          "count": 3
+        },
+        {
+          "name": "facemask",
+          "count": 1
+        },
+        {
+          "name": "medical",
+          "count": 1
+        },
+        {
+          "name": "stethoscope",
+          "count": 1
+        },
+        {
+          "name": "syringe",
+          "count": 1
+        },
+        {
+          "name": "ultrasound",
+          "count": 1
+        },
+        {
+          "name": "wheelChair",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "nameTr": "Otomotiv ve Araç Parçaları",
+      "nameEn": "Automotive & Vehicle Parts",
+      "fullTr": "02 - Otomotiv ve Araç Parçaları",
+      "count": 299,
+      "glbCount": 285,
+      "subcategories": [
+        {
+          "name": "bodyPart",
+          "count": 67
+        },
+        {
+          "name": "engineComponent",
+          "count": 52
+        },
+        {
+          "name": "vehicleSupport",
+          "count": 23
+        },
+        {
+          "name": "suspension",
+          "count": 22
+        },
+        {
+          "name": "interiorPart",
+          "count": 16
+        },
+        {
+          "name": "drivetrain",
+          "count": 15
+        },
+        {
+          "name": "coolingSystem",
+          "count": 14
+        },
+        {
+          "name": "fuelSystem",
+          "count": 13
+        },
+        {
+          "name": "vehicle",
+          "count": 13
+        },
+        {
+          "name": "brakeSystem",
+          "count": 12
+        },
+        {
+          "name": "steeringSystem",
+          "count": 12
+        },
+        {
+          "name": "exhaustSystem",
+          "count": 10
+        },
+        {
+          "name": "wheelAssembly",
+          "count": 9
+        },
+        {
+          "name": "tireTool",
+          "count": 6
+        },
+        {
+          "name": "automotive",
+          "count": 5
+        },
+        {
+          "name": "engineAssembly",
+          "count": 4
+        },
+        {
+          "name": "steering",
+          "count": 3
+        },
+        {
+          "name": "engine",
+          "count": 2
+        },
+        {
+          "name": "carFrame",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "nameTr": "Endüstri, Fabrika ve Robotik",
+      "nameEn": "Industrial, Factory & Robotics",
+      "fullTr": "03 - Endüstri, Fabrika ve Robotik",
+      "count": 173,
+      "glbCount": 147,
+      "subcategories": [
+        {
+          "name": "equipment",
+          "count": 60
+        },
+        {
+          "name": "modular",
+          "count": 26
+        },
+        {
+          "name": "factory",
+          "count": 17
+        },
+        {
+          "name": "structure",
+          "count": 15
+        },
+        {
+          "name": "drum",
+          "count": 14
+        },
+        {
+          "name": "airSystem",
+          "count": 9
+        },
+        {
+          "name": "conveyor",
+          "count": 6
+        },
+        {
+          "name": "extrusion",
+          "count": 3
+        },
+        {
+          "name": "hopper",
+          "count": 3
+        },
+        {
+          "name": "ibcTank",
+          "count": 3
+        },
+        {
+          "name": "pipe",
+          "count": 3
+        },
+        {
+          "name": "facilitySystem",
+          "count": 2
+        },
+        {
+          "name": "machine",
+          "count": 2
+        },
+        {
+          "name": "machineGuard",
+          "count": 2
+        },
+        {
+          "name": "rail",
+          "count": 2
+        },
+        {
+          "name": "facilityEquipment",
+          "count": 1
+        },
+        {
+          "name": "fluid",
+          "count": 1
+        },
+        {
+          "name": "robot",
+          "count": 1
+        },
+        {
+          "name": "robotics",
+          "count": 1
+        },
+        {
+          "name": "workshopSystem",
+          "count": 1
+        },
+        {
+          "name": "workstation",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "nameTr": "Ofis, Mobilya ve Dekorasyon",
+      "nameEn": "Office, Furniture & Decor",
+      "fullTr": "04 - Ofis, Mobilya ve Dekorasyon",
+      "count": 233,
+      "glbCount": 115,
+      "subcategories": [
+        {
+          "name": "decor",
+          "count": 104
+        },
+        {
+          "name": "stationery",
+          "count": 49
+        },
+        {
+          "name": "furniture",
+          "count": 18
+        },
+        {
+          "name": "cabinet",
+          "count": 17
+        },
+        {
+          "name": "blinds",
+          "count": 10
+        },
+        {
+          "name": "stationary",
+          "count": 6
+        },
+        {
+          "name": "lamp",
+          "count": 5
+        },
+        {
+          "name": "table",
+          "count": 5
+        },
+        {
+          "name": "textileDecor",
+          "count": 5
+        },
+        {
+          "name": "chair",
+          "count": 3
+        },
+        {
+          "name": "accessory",
+          "count": 1
+        },
+        {
+          "name": "bed",
+          "count": 1
+        },
+        {
+          "name": "bedding",
+          "count": 1
+        },
+        {
+          "name": "book",
+          "count": 1
+        },
+        {
+          "name": "desk",
+          "count": 1
+        },
+        {
+          "name": "facilityFurniture",
+          "count": 1
+        },
+        {
+          "name": "magazines",
+          "count": 1
+        },
+        {
+          "name": "mirror",
+          "count": 1
+        },
+        {
+          "name": "shelve",
+          "count": 1
+        },
+        {
+          "name": "sofa",
+          "count": 1
+        },
+        {
+          "name": "stool",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "nameTr": "Mutfak, Gıda ve Market",
+      "nameEn": "Kitchen, Food & Grocery",
+      "fullTr": "05 - Mutfak, Gıda ve Market",
+      "count": 1142,
+      "glbCount": 767,
+      "subcategories": [
+        {
+          "name": "food",
+          "count": 567
+        },
+        {
+          "name": "kitchenware",
+          "count": 180
+        },
+        {
+          "name": "dishware",
+          "count": 111
+        },
+        {
+          "name": "utensil",
+          "count": 110
+        },
+        {
+          "name": "grocery",
+          "count": 90
+        },
+        {
+          "name": "cookware",
+          "count": 35
+        },
+        {
+          "name": "appliance",
+          "count": 27
+        },
+        {
+          "name": "utensils",
+          "count": 10
+        },
+        {
+          "name": "bottle",
+          "count": 6
+        },
+        {
+          "name": "refrigerator",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "nameTr": "Depo ve Lojistik",
+      "nameEn": "Warehouse & Logistics",
+      "fullTr": "06 - Depo ve Lojistik",
+      "count": 461,
+      "glbCount": 379,
+      "subcategories": [
+        {
+          "name": "box",
+          "count": 154
+        },
+        {
+          "name": "warehouse",
+          "count": 82
+        },
+        {
+          "name": "pallet",
+          "count": 64
+        },
+        {
+          "name": "container",
+          "count": 42
+        },
+        {
+          "name": "crate",
+          "count": 29
+        },
+        {
+          "name": "storage",
+          "count": 29
+        },
+        {
+          "name": "rack",
+          "count": 22
+        },
+        {
+          "name": "pack",
+          "count": 6
+        },
+        {
+          "name": "bin",
+          "count": 5
+        },
+        {
+          "name": "case",
+          "count": 4
+        },
+        {
+          "name": "handTruck",
+          "count": 4
+        },
+        {
+          "name": "trolley",
+          "count": 4
+        },
+        {
+          "name": "palletJack",
+          "count": 3
+        },
+        {
+          "name": "paperbag",
+          "count": 3
+        },
+        {
+          "name": "storageSystem",
+          "count": 3
+        },
+        {
+          "name": "tiltTruck",
+          "count": 3
+        },
+        {
+          "name": "cart",
+          "count": 2
+        },
+        {
+          "name": "tray",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "nameTr": "Bilgisayar, Elektronik ve Enerji",
+      "nameEn": "Computers, Electronics & Energy",
+      "fullTr": "07 - Bilgisayar, Elektronik ve Enerji",
+      "count": 63,
+      "glbCount": 63,
+      "subcategories": [
+        {
+          "name": "computer",
+          "count": 12
+        },
+        {
+          "name": "electricalSystem",
+          "count": 12
+        },
+        {
+          "name": "screen",
+          "count": 10
+        },
+        {
+          "name": "wire",
+          "count": 6
+        },
+        {
+          "name": "electrical",
+          "count": 5
+        },
+        {
+          "name": "socket",
+          "count": 4
+        },
+        {
+          "name": "digitalSystem",
+          "count": 3
+        },
+        {
+          "name": "monitor",
+          "count": 3
+        },
+        {
+          "name": "detector",
+          "count": 2
+        },
+        {
+          "name": "device",
+          "count": 2
+        },
+        {
+          "name": "power",
+          "count": 2
+        },
+        {
+          "name": "grid",
+          "count": 1
+        },
+        {
+          "name": "security",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "nameTr": "İnşaat, Tesis ve İklimlendirme",
+      "nameEn": "Construction, Facilities & HVAC",
+      "fullTr": "08 - İnşaat, Tesis ve İklimlendirme",
+      "count": 113,
+      "glbCount": 74,
+      "subcategories": [
+        {
+          "name": "fixture",
+          "count": 44
+        },
+        {
+          "name": "lighting",
+          "count": 19
+        },
+        {
+          "name": "ladder",
+          "count": 13
+        },
+        {
+          "name": "construction",
+          "count": 8
+        },
+        {
+          "name": "climate",
+          "count": 6
+        },
+        {
+          "name": "hvac",
+          "count": 6
+        },
+        {
+          "name": "environment",
+          "count": 5
+        },
+        {
+          "name": "ventilation",
+          "count": 3
+        },
+        {
+          "name": "scaffold",
+          "count": 2
+        },
+        {
+          "name": "drainage",
+          "count": 1
+        },
+        {
+          "name": "env",
+          "count": 1
+        },
+        {
+          "name": "fauset",
+          "count": 1
+        },
+        {
+          "name": "light",
+          "count": 1
+        },
+        {
+          "name": "ramp",
+          "count": 1
+        },
+        {
+          "name": "washBasin",
+          "count": 1
+        },
+        {
+          "name": "water",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "nameTr": "El Aletleri, Tamir ve Boya",
+      "nameEn": "Hand Tools, Repair & Paint",
+      "fullTr": "09 - El Aletleri, Tamir ve Boya",
+      "count": 347,
+      "glbCount": 317,
+      "subcategories": [
+        {
+          "name": "handTool",
+          "count": 97
+        },
+        {
+          "name": "paint",
+          "count": 68
+        },
+        {
+          "name": "serviceTool",
+          "count": 57
+        },
+        {
+          "name": "hardware",
+          "count": 26
+        },
+        {
+          "name": "testingTool",
+          "count": 25
+        },
+        {
+          "name": "powerTool",
+          "count": 20
+        },
+        {
+          "name": "tape",
+          "count": 17
+        },
+        {
+          "name": "instrument",
+          "count": 15
+        },
+        {
+          "name": "tool",
+          "count": 10
+        },
+        {
+          "name": "tools",
+          "count": 9
+        },
+        {
+          "name": "measurement",
+          "count": 2
+        },
+        {
+          "name": "screw",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "nameTr": "Güvenlik ve Koruyucu Ekipman",
+      "nameEn": "Safety & Protective Equipment",
+      "fullTr": "10 - Güvenlik ve Koruyucu Ekipman",
+      "count": 115,
+      "glbCount": 65,
+      "subcategories": [
+        {
+          "name": "signage",
+          "count": 50
+        },
+        {
+          "name": "sign",
+          "count": 25
+        },
+        {
+          "name": "ppe",
+          "count": 13
+        },
+        {
+          "name": "safety",
+          "count": 12
+        },
+        {
+          "name": "fireProtection",
+          "count": 7
+        },
+        {
+          "name": "barrier",
+          "count": 5
+        },
+        {
+          "name": "fireExtinguisher",
+          "count": 2
+        },
+        {
+          "name": "safetyBoard",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "nameTr": "Temizlik ve Günlük Kullanım",
+      "nameEn": "Cleaning & Everyday Utility",
+      "fullTr": "11 - Temizlik ve Günlük Kullanım",
+      "count": 197,
+      "glbCount": 155,
+      "subcategories": [
+        {
+          "name": "consumable",
+          "count": 78
+        },
+        {
+          "name": "cleaning",
+          "count": 65
+        },
+        {
+          "name": "pail",
+          "count": 10
+        },
+        {
+          "name": "trashCan",
+          "count": 9
+        },
+        {
+          "name": "paper",
+          "count": 7
+        },
+        {
+          "name": "bucket",
+          "count": 6
+        },
+        {
+          "name": "wasteManagement",
+          "count": 5
+        },
+        {
+          "name": "personal",
+          "count": 4
+        },
+        {
+          "name": "sanitary",
+          "count": 3
+        },
+        {
+          "name": "trash",
+          "count": 3
+        },
+        {
+          "name": "waste",
+          "count": 3
+        },
+        {
+          "name": "purifier",
+          "count": 2
+        },
+        {
+          "name": "clogs",
+          "count": 1
+        },
+        {
+          "name": "supply",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "nameTr": "Genel, Oyuncak ve Diğer",
+      "nameEn": "General, Toys & Miscellaneous",
+      "fullTr": "12 - Genel, Oyuncak ve Diğer",
+      "count": 118,
+      "glbCount": 42,
+      "subcategories": [
+        {
+          "name": "misc",
+          "count": 95
+        },
+        {
+          "name": "toy",
+          "count": 11
+        },
+        {
+          "name": "primitives",
+          "count": 8
+        },
+        {
+          "name": "prop",
+          "count": 2
+        },
+        {
+          "name": "set",
+          "count": 1
+        },
+        {
+          "name": "toys",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

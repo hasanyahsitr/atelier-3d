@@ -1,0 +1,175 @@
+@layer components {
+  .fullscreen-dialog {
+    width: min(1380px, calc(100vw - 2rem));
+    height: min(860px, 92dvh);
+    margin: auto;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-chrome);
+    color: var(--ink-primary);
+    overflow: hidden;
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.2s;
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fullscreen-dialog {
+      transform: translateY(8px) scale(0.99);
+    }
+  }
+
+  .fullscreen-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  .fullscreen-dialog::backdrop {
+    background-color: transparent;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    transition-property: background-color, display, overlay;
+    transition-duration: 0.2s;
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+
+  .fullscreen-dialog[open]:where(:not([data-closing])) {
+    opacity: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(320px, 380px);
+
+    @starting-style {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transform: translateY(0) scale(1);
+
+      @starting-style {
+        transform: translateY(8px) scale(0.99);
+      }
+    }
+
+    &::backdrop {
+      background-color: var(--backdrop-color);
+      backdrop-filter: blur(4px);
+
+      @starting-style {
+        background-color: transparent;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fullscreen-dialog,
+    .fullscreen-dialog::backdrop {
+      transition-duration: 0.08s;
+    }
+  }
+
+  .fs-stage {
+    min-width: 0;
+    min-height: 0;
+    background: var(--bg-stage);
+    border-inline-end: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fs-specs {
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .fs-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .fs-title-wrap {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .fs-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .fs-id {
+    font-family: var(--font-mono);
+    font-size: 0.71875rem;
+    color: var(--ink-muted);
+    word-break: break-all;
+  }
+
+  .fs-head-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .fs-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .fs-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-xs);
+    background: var(--bg-surface);
+  }
+
+  .fs-meta-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    border-block-start: 1px solid var(--border-hairline);
+    padding-block-start: var(--space-3);
+  }
+
+  @media (max-width: 960px) {
+    .fullscreen-dialog {
+      width: 100vw;
+      height: 94dvh;
+      margin-block-start: auto;
+      margin-block-end: 0;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      border-inline: 0;
+      border-block-end: 0;
+    }
+
+    .fullscreen-dialog[open]:where(:not([data-closing])) {
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(250px, 44%) minmax(0, 1fr);
+    }
+
+    .fs-stage {
+      border-inline-end: 0;
+      border-block-end: 1px solid var(--border-hairline);
+    }
+
+    .fs-specs {
+      padding: var(--space-4);
+    }
+  }
+}

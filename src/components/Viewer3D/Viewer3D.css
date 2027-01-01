@@ -1,0 +1,189 @@
+@layer components {
+  .viewer-shell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    overflow: hidden;
+    background: var(--bg-stage);
+    user-select: none;
+  }
+
+  .viewer-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .viewer-canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+
+  .viewer-canvas-wrap canvas:active {
+    cursor: grabbing;
+  }
+
+  .viewer-top-progress {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 2px;
+    background: rgba(20, 21, 24, 0.08);
+    overflow: hidden;
+    z-index: 4;
+  }
+
+  .viewer-shell.is-dark-bg .viewer-top-progress {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .viewer-top-progress-fill {
+    height: 100%;
+    background: #141518;
+    transition: width 120ms linear;
+  }
+
+  .viewer-shell.is-dark-bg .viewer-top-progress-fill {
+    background: #ececf0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .viewer-top-progress-fill.is-indeterminate {
+      width: 38%;
+      animation: viewer-slide 1.1s var(--ease-out) infinite;
+    }
+  }
+
+  @keyframes viewer-slide {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(300%);
+    }
+  }
+
+  /* Calm monochrome translucent floating HUD */
+  .viewer-hud-tools {
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-end: 12px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(20, 21, 24, 0.12);
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(10px);
+  }
+
+  .viewer-shell.is-dark-bg .viewer-hud-tools {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(20, 21, 24, 0.78);
+  }
+
+  .hud-btn {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: rgba(20, 21, 24, 0.68);
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+
+  .viewer-shell.is-dark-bg .hud-btn {
+    color: rgba(236, 236, 240, 0.68);
+  }
+
+  .hud-btn:hover:not(:disabled) {
+    background: rgba(20, 21, 24, 0.08);
+    color: #141518;
+  }
+
+  .viewer-shell.is-dark-bg .hud-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+
+  .hud-btn:disabled {
+    opacity: 0.32;
+    cursor: not-allowed;
+  }
+
+  .hud-btn.is-active {
+    background: #141518;
+    color: #ffffff;
+  }
+
+  .viewer-shell.is-dark-bg .hud-btn.is-active {
+    background: #ececf0;
+    color: #141518;
+  }
+
+  .viewer-hud-telemetry {
+    position: absolute;
+    inset-block-end: 12px;
+    inset-inline-start: 12px;
+    inset-inline-end: 12px;
+    max-width: fit-content;
+    z-index: 3;
+    padding: 4px 10px;
+    border-radius: var(--radius-xs);
+    border: 1px solid rgba(20, 21, 24, 0.1);
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(10px);
+    color: rgba(20, 21, 24, 0.78);
+    font-family: var(--font-mono);
+    font-size: 0.65625rem;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .viewer-shell.is-dark-bg .viewer-hud-telemetry {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(20, 21, 24, 0.78);
+    color: rgba(236, 236, 240, 0.84);
+  }
+
+  .viewer-error-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    text-align: center;
+    background: rgba(239, 237, 232, 0.94);
+    color: #141518;
+  }
+
+  .viewer-shell.is-dark-bg .viewer-error-overlay {
+    background: rgba(21, 22, 26, 0.94);
+    color: #ececf0;
+  }
+
+  .viewer-error-overlay strong {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+  }
+
+  .viewer-error-overlay p {
+    font-size: 0.78125rem;
+    max-width: 280px;
+    opacity: 0.75;
+  }
+}

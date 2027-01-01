@@ -1,0 +1,35 @@
+{
+  "name": "atelier-3d",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Airy monochrome web studio to inspect 3,285 physically accurate 3D assets (GLB / OpenUSD) in live WebGL.",
+  "homepage": "https://atelier.hasanyahsi.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hasanyahsitr/atelier-3d.git"
+  },
+  "author": "Hasan Yahşi <https://hasanyahsi.com>",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/copy-draco.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "build:catalog": "python3 scripts/build_catalog.py"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.177.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.177.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

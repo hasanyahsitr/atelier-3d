@@ -1,0 +1,93 @@
+import { Bookmark, Box, FileBox } from 'lucide-react';
+import { formatBytes, TRANSLATIONS } from '../../i18n/translations';
+import type { CatalogAsset, Lang } from '../../types/catalog';
+import { getThumbUrl } from '../../utils/media';
+import { loadViewer3D } from '../../utils/prefetchViewer';
+
+interface AssetTileProps {
+  asset: CatalogAsset;
+  lang: Lang;
+  isSelected: boolean;
+  isSaved: boolean;
+  onSelect: (assetId: string) => void;
+  onOpenFullscreen: (assetId: string) => void;
+  onToggleSave: (assetId: string) => void;
+}
+
+export function AssetTile({
+  asset,
+  lang,
+  isSelected,
+  isSaved,
+  onSelect,
+  onOpenFullscreen,
+  onToggleSave,
+}: AssetTileProps) {
+  const t = TRANSLATIONS[lang];
+  const thumbUrl = getThumbUrl(asset);
+  const metaLine = asset.hasGlb
+    ? `GLB · USD ${formatBytes(asset.zipBytes, lang)}`
+    : `USD · ${formatBytes(asset.zipBytes, lang)}`;
+
+  return (
+    <article
+      className={`asset-tile ${isSelected ? 'is-selected' : ''}`}
+      data-asset-id={asset.id}
+      onMouseEnter={() => {
+        if (asset.hasGlb) void loadViewer3D();
+      }}
+    >
+      <div className="asset-tile-stage">
+        {thumbUrl ? (
+          <img
+            src={thumbUrl}
+            alt={asset.title}
+            loading="lazy"
+            decoding="async"
+            width={256}
+            height={256}
+          />
+        ) : (
+          <div className="asset-tile-usd-fallback" aria-hidden="true">
+            <FileBox size={32} strokeWidth={1.25} />
+            <span>USD</span>
+          </div>
+        )}
+      </div>
+
+      <button
+        type="button"
+        className={`tile-bookmark-btn ${isSaved ? 'is-saved' : ''}`}
+        aria-pressed={isSaved}
+        aria-label={`${isSaved ? t.removeFromCollection : t.saveToCollection}: ${asset.title}`}
+        title={isSaved ? t.saved : t.save}
+        onClick={(e) => {
+          e.stopPropagation();
+          onToggleSave(asset.id);
+        }}
+      >
+        <Bookmark size={12} fill={isSaved ? 'currentColor' : 'none'} aria-hidden="true" />
+      </button>
+
+      <div className="asset-tile-caption">
+        <button
+          type="button"
+          className="tile-primary-trigger"
+          aria-pressed={isSelected}
+          onClick={() => onSelect(asset.id)}
+          onDoubleClick={() => onOpenFullscreen(asset.id)}
+        >
+          <span className="tile-title-text">{asset.title}</span>
+        </button>
+        <div className="asset-tile-meta">
+          <span
+            className={`status-dot ${asset.hasGlb ? 'is-glb' : 'is-usd'}`}
+            aria-hidden="true"
+          />
+          <span>{metaLine}</span>
+          {!asset.hasGlb && <Box size={10} className="sr-only" aria-hidden="true" />}
+        </div>
+      </div>
+    </article>
+  );
+}
