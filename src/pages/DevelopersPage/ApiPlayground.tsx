@@ -147,8 +147,11 @@ export function ApiPlayground({ lang }: ApiPlaygroundProps) {
     if (didAutoRunRef.current) return;
     didAutoRunRef.current = true;
     void runRequest();
-    return () => abortRef.current?.abort();
   }, [runRequest]);
+
+  useEffect(() => {
+    return () => abortRef.current?.abort();
+  }, []);
 
   const handleCopy = useCallback(async (kind: 'curl' | 'json', val: string) => {
     try {
