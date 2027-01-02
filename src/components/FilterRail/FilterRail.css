@@ -21,10 +21,10 @@
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-block: 16px;
+    padding-block: 20px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 26px;
   }
 
   .rail-section {
@@ -305,7 +305,7 @@
 
   /* Mobile / Tablet native top-layer drawer */
   .rail-dialog {
-    width: min(304px, 88vw);
+    width: min(340px, 90vw);
     height: 100dvh;
     margin-block: 0;
     margin-inline-start: 0;

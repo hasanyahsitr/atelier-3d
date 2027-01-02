@@ -1,14 +1,26 @@
 @layer components {
   .command-bar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 40;
     height: var(--topbar-height);
+    flex-shrink: 0;
+    background: color-mix(in srgb, var(--bg-chrome) 92%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-block-end: 1px solid var(--border-hairline);
+  }
+
+  .cmd-inner {
+    width: 100%;
+    max-width: var(--gallery-max-width);
+    height: 100%;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 3vw, 44px);
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: var(--space-4);
-    padding-inline: 14px 16px;
-    background: var(--bg-chrome);
-    border-block-end: 1px solid var(--border-hairline);
-    z-index: 40;
+    gap: var(--space-5);
   }
 
   .cmd-left {
@@ -24,14 +36,14 @@
     gap: 8px;
     border: 0;
     background: transparent;
-    padding: 5px 8px;
+    padding: 6px 8px 6px 0;
     border-radius: var(--radius-sm);
     color: var(--ink-primary);
     white-space: nowrap;
   }
 
   .cmd-brand:hover {
-    background: var(--bg-surface);
+    opacity: 0.82;
   }
 
   .cmd-brand-logo {
@@ -42,7 +54,7 @@
 
   .cmd-brand-name {
     font-family: var(--font-display);
-    font-size: 0.90625rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     letter-spacing: 0.08em;
   }
@@ -60,18 +72,6 @@
     line-height: 1.4;
   }
 
-  .cmd-brand-sep {
-    color: var(--border-strong);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-  }
-
-  .cmd-brand-count {
-    font-family: var(--font-mono);
-    font-size: 0.71875rem;
-    color: var(--ink-muted);
-  }
-
   .cmd-center {
     display: flex;
     align-items: center;
@@ -82,28 +82,31 @@
   .cmd-search-wrap {
     position: relative;
     width: 100%;
-    max-width: 460px;
+    max-width: 540px;
     display: flex;
     align-items: center;
   }
 
   .cmd-search-icon {
     position: absolute;
-    inset-inline-start: 11px;
+    inset-inline-start: 13px;
     color: var(--ink-muted);
     pointer-events: none;
   }
 
   .cmd-search-input {
     width: 100%;
-    height: 34px;
-    padding-inline: 34px 52px;
+    height: 40px;
+    padding-inline: 38px 58px;
     border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
     background: var(--bg-input);
-    font-size: 0.8125rem;
+    font-size: 0.84375rem;
     color: var(--ink-primary);
-    transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
   }
 
   .cmd-search-input::placeholder {
@@ -114,6 +117,7 @@
     outline: none;
     border-color: var(--border-strong);
     background: var(--bg-chrome);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink-primary) 5%, transparent);
   }
 
   .cmd-search-input::-webkit-search-cancel-button {
@@ -123,7 +127,7 @@
   .cmd-search-clear,
   .cmd-kbd-trigger {
     position: absolute;
-    inset-inline-end: 6px;
+    inset-inline-end: 8px;
     border: 0;
     background: transparent;
     color: var(--ink-muted);
@@ -134,8 +138,8 @@
   }
 
   .cmd-search-clear {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
   }
 
   .cmd-search-clear:hover {
@@ -144,7 +148,7 @@
   }
 
   .cmd-kbd-trigger {
-    padding: 2px 6px;
+    padding: 3px 7px;
     border: 1px solid var(--border-hairline);
     background: var(--bg-chrome);
   }
@@ -166,82 +170,40 @@
     gap: 6px;
   }
 
-  .cmd-seg {
+  .cmd-nav-link {
     display: inline-flex;
     align-items: center;
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-sm);
-    background: var(--bg-input);
-    padding: 2px;
-    gap: 1px;
-  }
-
-  .cmd-seg-btn {
-    height: 26px;
+    height: 32px;
     padding-inline: 10px;
-    border: 0;
-    border-radius: var(--radius-xs);
-    background: transparent;
-    font-size: 0.75rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.71875rem;
     font-weight: 500;
     color: var(--ink-secondary);
+    text-decoration: none;
     white-space: nowrap;
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
 
-  .cmd-seg-btn:hover {
+  .cmd-nav-link:hover {
+    background: var(--bg-elevated);
     color: var(--ink-primary);
-  }
-
-  .cmd-seg-btn.is-active {
-    background: var(--bg-chrome);
-    color: var(--ink-primary);
-    box-shadow: 0 1px 2px rgba(20, 21, 24, 0.06);
-  }
-
-  [data-theme='dark'] .cmd-seg-btn.is-active {
-    background: var(--bg-subtle);
-    box-shadow: none;
-  }
-
-  .cmd-seg-icon {
-    width: 26px;
-    height: 26px;
-    display: grid;
-    place-items: center;
-    border: 0;
-    border-radius: var(--radius-xs);
-    background: transparent;
-    color: var(--ink-muted);
-  }
-
-  .cmd-seg-icon:hover {
-    color: var(--ink-primary);
-  }
-
-  .cmd-seg-icon.is-active {
-    background: var(--bg-chrome);
-    color: var(--ink-primary);
-    box-shadow: 0 1px 2px rgba(20, 21, 24, 0.06);
-  }
-
-  [data-theme='dark'] .cmd-seg-icon.is-active {
-    background: var(--bg-subtle);
-    box-shadow: none;
   }
 
   .cmd-text-btn {
-    height: 30px;
-    padding-inline: 9px;
+    height: 32px;
+    padding-inline: 10px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
     background: transparent;
-    font-size: 0.75rem;
+    font-size: 0.78125rem;
     font-weight: 500;
     color: var(--ink-secondary);
     white-space: nowrap;
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
 
   .cmd-text-btn:hover {
@@ -288,40 +250,42 @@
     color: var(--border-strong);
   }
 
-  @media (max-width: 1023px) {
-    .command-bar {
-      position: sticky;
-      inset-block-start: 0;
-    }
-  }
-
-  @media (max-width: 1240px) {
+  @media (max-width: 1080px) {
     .cmd-hide-tablet {
       display: none;
     }
   }
 
   @media (max-width: 820px) {
-    .command-bar {
-      gap: var(--space-2);
-      padding-inline: 8px 10px;
+    .cmd-inner {
+      gap: var(--space-3);
+      padding-inline: 12px;
     }
 
     .cmd-hide-mobile,
-    .cmd-brand-sep,
-    .cmd-brand-count,
     .cmd-kbd-trigger {
       display: none;
     }
 
     .cmd-search-input {
-      padding-inline: 32px 28px;
+      height: 36px;
+      padding-inline: 34px 30px;
+      font-size: 0.8125rem;
+    }
+
+    .cmd-search-icon {
+      inset-inline-start: 11px;
     }
   }
 
   @media (max-width: 480px) {
+    .cmd-inner {
+      gap: var(--space-2);
+      padding-inline: 10px;
+    }
+
     .cmd-brand {
-      padding-inline: 4px;
+      padding-inline: 2px 0;
       gap: 4px;
     }
 
@@ -330,8 +294,12 @@
       display: none;
     }
 
+    .cmd-text-btn {
+      padding-inline: 6px;
+    }
+
     .cmd-right {
-      gap: 3px;
+      gap: 2px;
     }
   }
 }

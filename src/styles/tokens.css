@@ -47,7 +47,7 @@
     --danger-bg: #fef2f2;
     --danger-border: #fecaca;
 
-    --shadow-tile-hover: 0 8px 24px rgba(20, 21, 24, 0.06);
+    --shadow-tile-hover: 0 12px 28px rgba(20, 21, 24, 0.07);
 
     /* Subtle architectural drafting grid for 2D preview fallback */
     --cad-grid-line: rgba(20, 21, 24, 0.055);
@@ -75,10 +75,12 @@
     --radius-xs: 3px;
     --radius-sm: 6px;
     --radius-md: 8px;
+    --radius-lg: 10px;
     --radius-full: 9999px;
 
     /* Spacious airy studio layout metrics */
-    --topbar-height: 52px;
+    --topbar-height: 60px;
+    --gallery-max-width: 1640px;
     --rail-width: 248px;
     --inspector-width: 440px;
 
@@ -133,7 +135,7 @@
     --danger-bg: color-mix(in srgb, #dc2626 16%, transparent);
     --danger-border: color-mix(in srgb, #fca5a5 34%, transparent);
 
-    --shadow-tile-hover: 0 8px 24px rgba(0, 0, 0, 0.3);
+    --shadow-tile-hover: 0 12px 28px rgba(0, 0, 0, 0.34);
 
     --cad-grid-line: rgba(255, 255, 255, 0.045);
     --cad-grid-major: rgba(255, 255, 255, 0.085);

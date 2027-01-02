@@ -122,6 +122,15 @@ export function FullscreenInspector({
     void closeTopLayer(dialog);
   }, []);
 
+  const hasPrevRef = useRef(hasPrev);
+  const hasNextRef = useRef(hasNext);
+  const onPrevRef = useRef(onPrevAsset);
+  const onNextRef = useRef(onNextAsset);
+  hasPrevRef.current = hasPrev;
+  hasNextRef.current = hasNext;
+  onPrevRef.current = onPrevAsset;
+  onNextRef.current = onNextAsset;
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -134,16 +143,37 @@ export function FullscreenInspector({
       void closeTopLayer(dialog);
     };
     const handleClose = () => onCloseRef.current();
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        target?.isContentEditable
+      ) {
+        return;
+      }
+      if (e.key === 'ArrowLeft' && hasPrevRef.current) {
+        e.preventDefault();
+        onPrevRef.current();
+      } else if (e.key === 'ArrowRight' && hasNextRef.current) {
+        e.preventDefault();
+        onNextRef.current();
+      }
+    };
     const detachFallback = attachLightDismissFallback(dialog, () => {
       void closeTopLayer(dialog);
     });
 
     dialog.addEventListener('cancel', handleCancel);
     dialog.addEventListener('close', handleClose);
+    dialog.addEventListener('keydown', handleKeyDown);
     return () => {
       detachFallback();
       dialog.removeEventListener('cancel', handleCancel);
       dialog.removeEventListener('close', handleClose);
+      dialog.removeEventListener('keydown', handleKeyDown);
       if (dialog.open) dialog.close();
     };
   }, []);

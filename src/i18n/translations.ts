@@ -185,6 +185,13 @@ export const TRANSLATIONS = {
     colSize: 'Boyut',
     colActions: 'İşlem',
     openCatalogFallback: 'Model seçilmedi',
+    heroTitle: 'Açık Kaynak 3D Stüdyosu',
+    heroSubtitle: (total: number) =>
+      `${total.toLocaleString('tr-TR')} canlı WebGL GLB modeli — kayıt yok, reklam yok, anında indir veya MCP ile ajanına bağla.`,
+    heroArchivesCount: (n: number) => `${n} arşiv`,
+    heroApiLink: 'API & MCP',
+    animatedChip: 'Animasyonlu',
+    filtersButton: 'Filtreler',
   },
   en: {
     skipToContent: 'Skip to catalog',
@@ -368,6 +375,13 @@ export const TRANSLATIONS = {
     colSize: 'Size',
     colActions: 'Action',
     openCatalogFallback: 'No model selected',
+    heroTitle: 'Open-Source 3D Studio',
+    heroSubtitle: (total: number) =>
+      `${total.toLocaleString('en-US')} live WebGL GLB models — no sign-up, zero ads, instant download or connect to AI agents via MCP.`,
+    heroArchivesCount: (n: number) => `${n} archives`,
+    heroApiLink: 'API & MCP',
+    animatedChip: 'Animated',
+    filtersButton: 'Filters',
   },
 } as const;
 

@@ -18,9 +18,8 @@ import './FilterRail.css';
 interface FilterRailProps {
   meta: CatalogMeta | null;
   lang: Lang;
-  isDesktop: boolean;
   isOpen: boolean;
-  onCloseMobile: () => void;
+  onClose: () => void;
   source: SourceFilter;
   onSourceChange: (source: SourceFilter) => void;
   license: LicenseFilter;
@@ -42,9 +41,8 @@ interface FilterRailProps {
 export function FilterRail({
   meta,
   lang,
-  isDesktop,
   isOpen,
-  onCloseMobile,
+  onClose,
   source,
   onSourceChange,
   license,
@@ -65,8 +63,8 @@ export function FilterRail({
   const t = TRANSLATIONS[lang];
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const onCloseRef = useRef(onCloseMobile);
-  onCloseRef.current = onCloseMobile;
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   const requestClose = useCallback(() => {
     const dialog = dialogRef.current;
@@ -78,7 +76,6 @@ export function FilterRail({
   }, []);
 
   useEffect(() => {
-    if (isDesktop) return;
     const dialog = dialogRef.current;
     if (!dialog || !isOpen) return;
 
@@ -102,21 +99,21 @@ export function FilterRail({
       dialog.removeEventListener('close', handleClose);
       if (dialog.open) dialog.close();
     };
-  }, [isDesktop, isOpen]);
+  }, [isOpen]);
 
   const handleSourceSelect = (nextSrc: SourceFilter) => {
     onSourceChange(nextSrc);
-    if (!isDesktop) requestClose();
+    requestClose();
   };
 
   const handleCatSelect = (nextCat: string) => {
     onCatChange(nextCat);
-    if (!isDesktop) requestClose();
+    requestClose();
   };
 
   const handleSubSelect = (nextSub: string) => {
     onSubChange(nextSub);
-    if (!isDesktop) requestClose();
+    requestClose();
   };
 
   const visibleCategories = (meta?.categories ?? []).filter((cat) => {
@@ -450,15 +447,6 @@ export function FilterRail({
       </footer>
     </div>
   );
-
-  if (isDesktop) {
-    if (!isOpen) return null;
-    return (
-      <aside className="filter-rail" aria-label={t.filtersLabel}>
-        {railContent}
-      </aside>
-    );
-  }
 
   if (!isOpen) return null;
 
