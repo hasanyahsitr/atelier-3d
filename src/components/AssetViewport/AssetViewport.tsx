@@ -212,23 +212,6 @@ export function AssetViewport({
               {t.statusAll}
             </button>
 
-            {(meta?.sources ?? []).map((src) => {
-              const active = source === src.id;
-              return (
-                <button
-                  key={src.id}
-                  type="button"
-                  className={`filter-chip ${active ? 'is-active' : ''}`}
-                  aria-pressed={active}
-                  onClick={() => onSourceChange(active ? 'all' : src.id)}
-                >
-                  {src.shortName ?? getSourceShortLabel(src.id)}
-                </button>
-              );
-            })}
-
-            <span className="toolbar-divider" aria-hidden="true" />
-
             <button
               type="button"
               className={`filter-chip ${license === 'cc0' ? 'is-active' : ''}`}
@@ -247,6 +230,25 @@ export function AssetViewport({
               <Play size={10} fill="currentColor" aria-hidden="true" />
               <span>{t.animatedChip}</span>
             </button>
+
+            <span className="toolbar-divider" aria-hidden="true" />
+
+            <div className="toolbar-sources-scroll">
+              {(meta?.sources ?? []).map((src) => {
+                const active = source === src.id;
+                return (
+                  <button
+                    key={src.id}
+                    type="button"
+                    className={`filter-chip ${active ? 'is-active' : ''}`}
+                    aria-pressed={active}
+                    onClick={() => onSourceChange(active ? 'all' : src.id)}
+                  >
+                    {src.shortName ?? getSourceShortLabel(src.id)}
+                  </button>
+                );
+              })}
+            </div>
 
             {activeCategory && (
               <span className="active-cat-pill">
