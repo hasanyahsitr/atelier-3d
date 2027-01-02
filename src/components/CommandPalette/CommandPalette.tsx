@@ -3,6 +3,7 @@ import { CornerDownLeft, FileBox, Folder, Search, X } from 'lucide-react';
 import { formatBytes, formatNumber, getSourceDisplayLabel, TRANSLATIONS } from '../../i18n/translations';
 import type { CatalogAsset, CatalogMeta, Lang } from '../../types/catalog';
 import {
+  formatLicenseShort,
   getAssetLicense,
   getAssetPrimaryBytes,
   getAssetSource,
@@ -15,7 +16,7 @@ interface CommandPaletteProps {
   isOpen: boolean;
   meta: CatalogMeta | null;
   lang: Lang;
-  quickSearch: (query: string, limit?: number) => CatalogAsset[];
+  quickSearch: (query: string, limit?: number, signal?: AbortSignal) => Promise<CatalogAsset[]>;
   onClose: () => void;
   onSelectAsset: (assetId: string) => void;
   onSelectCategory: (catId: string) => void;
@@ -42,6 +43,7 @@ export function CommandPalette({
 
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [matchedAssets, setMatchedAssets] = useState<CatalogAsset[]>([]);
 
   const requestClose = useCallback(() => {
     const dialog = dialogRef.current;
@@ -80,6 +82,27 @@ export function CommandPalette({
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const ctrl = new AbortController();
+    const delay = query.trim() ? 140 : 0;
+    const timer = window.setTimeout(() => {
+      quickSearch(query, 12, ctrl.signal)
+        .then((items) => {
+          if (!ctrl.signal.aborted) {
+            setMatchedAssets(items);
+          }
+        })
+        .catch(() => {
+          // ignore aborted fetches
+        });
+    }, delay);
+    return () => {
+      window.clearTimeout(timer);
+      ctrl.abort();
+    };
+  }, [isOpen, query, quickSearch]);
+
   const results = useMemo<ResultItem[]>(() => {
     const q = query.trim().toLocaleLowerCase(lang === 'tr' ? 'tr' : 'en');
     const items: ResultItem[] = [];
@@ -100,12 +123,11 @@ export function CommandPalette({
       }
     }
 
-    const matchedAssets = quickSearch(query, 12);
     for (const a of matchedAssets) {
       items.push({ kind: 'asset', asset: a });
     }
     return items;
-  }, [meta, query, lang, quickSearch]);
+  }, [meta, query, lang, matchedAssets]);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -245,7 +267,7 @@ export function CommandPalette({
                         <span className="cmd-row-title">{a.title}</span>
                         <span className="cmd-row-meta">
                           {getSourceDisplayLabel(getAssetSource(a))} ·{' '}
-                          {getAssetLicense(a) === 'CC0-1.0' ? 'CC0' : 'CC BY'} ·{' '}
+                          {formatLicenseShort(getAssetLicense(a))} ·{' '}
                           {formatBytes(getAssetPrimaryBytes(a), lang)}
                         </span>
                       </span>

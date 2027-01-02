@@ -2,24 +2,18 @@ import {
   CORS_HEADERS,
   corsPreflight,
   enrichAsset,
-  getAllSources,
+  findAssetById,
   getMeta,
-  getShard,
-  isCcByLicense,
-  isPublicDomainLicense,
   jsonResponse,
-  normalizeLicense,
-  normalizeSource,
+  pickRandomAsset,
   searchCatalog,
   SITE_ORIGIN,
-  sourceFromAssetId,
-  type AssetSource,
   type PagesContext,
 } from './_catalog';
 
 const SERVER_INFO = {
   name: 'atelier-3d-mcp',
-  version: '1.1.0',
+  version: '1.2.0',
 };
 
 const PROTOCOL_VERSION = '2025-03-26';
@@ -32,19 +26,23 @@ const SOURCE_ENUM = [
   'polyhaven',
   'nasa',
   'gso',
+  'abo',
+  'gpoly',
+  'objaverse',
 ];
 
 const TOOLS = [
   {
     name: 'search_3d_assets',
     description:
-      'Search 13,795 open-source 3D GLB assets across NVIDIA SimReady (CC BY 4.0), Kenney 3D (CC0), Smithsonian Open Access 3D (CC0), Quaternius 3D (CC0), Poly Haven (CC0), NASA 3D Resources (Public Domain), and Google Scanned Objects (CC BY 4.0). Returns direct CDN GLB URLs, thumbnails, triangle counts, animation clips, and licenses.',
+      'Search 37,734 open-source 3D GLB assets across 10 archives: NVIDIA SimReady (CC BY 4.0), Kenney 3D (CC0), Smithsonian Open Access 3D (CC0), Quaternius 3D (CC0), Poly Haven (CC0), NASA 3D Resources (Public Domain), Google Scanned Objects (CC BY 4.0), Amazon Berkeley Objects (CC BY 4.0), Google Poly Archive (CC BY 3.0), and Objaverse Clean (CC BY 4.0 / CC0, 654 animated). Returns direct CDN GLB URLs, thumbnails, triangle counts, dimensions, animation flags, and licenses.',
     inputSchema: {
       type: 'object',
       properties: {
         query: {
           type: 'string',
-          description: 'Keyword search across title, ID, kit, museum division, animation clips, or category.',
+          description:
+            'Keyword search across title, ID, kit, museum division, brand, animation clips, or category.',
         },
         source: {
           type: 'string',
@@ -54,11 +52,17 @@ const TOOLS = [
         license: {
           type: 'string',
           enum: ['cc0', 'cc-by'],
-          description: 'Optional license filter (cc0 includes Public Domain, cc-by for CC BY 4.0).',
+          description:
+            'Optional license filter (cc0 includes Public Domain, cc-by includes CC BY 4.0 & CC BY 3.0).',
         },
         animated: {
           type: 'boolean',
-          description: 'If true, only return assets with embedded glTF animation clips.',
+          description: 'If true, only return assets with embedded glTF animation clips (952 total).',
+        },
+        sort: {
+          type: 'string',
+          enum: ['featured', 'name_asc', 'size_asc', 'size_desc'],
+          description: 'Optional sort mode (default featured).',
         },
         limit: {
           type: 'number',
@@ -81,7 +85,7 @@ const TOOLS = [
         id: {
           type: 'string',
           description:
-            'Asset ID (e.g. ph__ArmChair_01, nasa__1999-rq36-asteroid, gso__11pro_SL_TRX_FG, engineAssembly_v8_engine_a01, si__command-module-apollo-11-d8c63e8a, quat__animatedalien__Alien, kenney__space-kit__turret_double).',
+            'Asset ID (e.g. objv__phoenix-bird-844ba0cf, abo__B000S6N026, gpoly__pond-5rf3yuzfjaw, ph__ArmChair_01, nasa__james-webb-space-telescope-a, gso__11pro_SL_TRX_FG, engineAssembly_v8_engine_a01, si__command-module-apollo-11-d8c63e8a, quat__animatedalien__Alien, kenney__space-kit__turret_double).',
         },
       },
       required: ['id'],
@@ -91,7 +95,7 @@ const TOOLS = [
   {
     name: 'list_3d_sources',
     description:
-      'List catalog statistics, all 7 open-source 3D archives, licenses, asset counts, animated counts, and category IDs available in ATELIER 3D.',
+      'List catalog statistics, all 10 open-source 3D archives, licenses, asset counts, animated counts (952), and category IDs available in ATELIER 3D.',
     inputSchema: {
       type: 'object',
       properties: {},
@@ -249,6 +253,10 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
           source: typeof args.source === 'string' ? args.source : undefined,
           license: typeof args.license === 'string' ? args.license : undefined,
           animated: Boolean(args.animated),
+          sort:
+            args.sort === 'name_asc' || args.sort === 'size_asc' || args.sort === 'size_desc'
+              ? args.sort
+              : 'featured',
           limit: Math.max(1, Math.min(50, Math.floor(limitRaw))),
           offset: 0,
         });
@@ -259,9 +267,7 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
         const id = typeof args.id === 'string' ? args.id.trim() : '';
         if (!id) return rpcResult(reqId, toolErr('Missing required argument: id'));
         const meta = await getMeta(context.env, origin);
-        const src = sourceFromAssetId(id, meta);
-        const rows = await getShard(context.env, origin, meta, src);
-        const found = rows.find((r) => r.id === id);
+        const found = await findAssetById(context.env, origin, meta, id);
         if (!found) return rpcResult(reqId, toolErr(`Asset not found: ${id}`));
         return rpcResult(reqId, toolOk(enrichAsset(found, meta, true)));
       }
@@ -293,27 +299,15 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
       }
 
       if (name === 'random_3d_asset') {
-        const meta = await getMeta(context.env, origin);
-        const srcFilter = normalizeSource(typeof args.source === 'string' ? args.source : null, meta);
-        const licFilter = normalizeLicense(typeof args.license === 'string' ? args.license : null);
-        const animatedOnly = Boolean(args.animated);
-        const targets: AssetSource[] = srcFilter ? [srcFilter] : getAllSources(meta);
-        const shards = await Promise.all(targets.map((s) => getShard(context.env, origin, meta, s)));
-        const pool = shards.flat().filter((item) => {
-          if (!item.hasGlb) return false;
-          const src = item.source ?? sourceFromAssetId(item.id, meta);
-          const srcMeta = meta.sources.find((s) => s.id === src);
-          const lic = item.license ?? srcMeta?.license ?? (src === 'simready' ? 'CC-BY-4.0' : 'CC0-1.0');
-          if (licFilter === 'cc0' && !isPublicDomainLicense(lic)) return false;
-          if (licFilter === 'cc-by' && !isCcByLicense(lic)) return false;
-          if (animatedOnly && !item.animated) return false;
-          return true;
+        const pick = await pickRandomAsset(context.env, origin, {
+          source: typeof args.source === 'string' ? args.source : undefined,
+          license: typeof args.license === 'string' ? args.license : undefined,
+          animated: Boolean(args.animated),
         });
-        if (pool.length === 0) {
+        if (!pick) {
           return rpcResult(reqId, toolErr('No assets match the requested filters.'));
         }
-        const pick = pool[Math.floor(Math.random() * pool.length)];
-        return rpcResult(reqId, toolOk(enrichAsset(pick, meta, true)));
+        return rpcResult(reqId, toolOk(pick));
       }
 
       return rpcError(reqId, -32601, `Unknown tool: ${String(name)}`);

@@ -22,11 +22,12 @@ interface PlaygroundResult {
 }
 
 const PRESETS = [
+  { label: 'Objaverse Phoenix (Anim)', q: 'phoenix', source: 'objaverse', license: 'all', animated: true, assetId: 'objv__phoenix-bird-844ba0cf' },
+  { label: 'Amazon ABO', q: 'chair', source: 'abo', license: 'all', animated: false, assetId: 'abo__B07SHYRLMK' },
+  { label: 'Google Poly', q: 'pond', source: 'gpoly', license: 'all', animated: false, assetId: 'gpoly__pond-5rf3yuzfjaw' },
   { label: 'Alien (Animated)', q: 'alien', source: 'quaternius', license: 'all', animated: true, assetId: 'quat__animatedalien__Alien' },
   { label: 'Poly Haven Chair', q: 'chair', source: 'polyhaven', license: 'cc0', animated: false, assetId: 'ph__ArmChair_01' },
   { label: 'NASA JWST', q: 'webb', source: 'nasa', license: 'all', animated: false, assetId: 'nasa__james-webb-space-telescope-a' },
-  { label: 'Apollo 11 (CC0)', q: 'apollo 11', source: 'all', license: 'cc0', animated: false, assetId: 'si__command-module-apollo-11-d8c63e8a' },
-  { label: 'V8 Engine', q: 'v8 engine', source: 'simready', license: 'all', animated: false, assetId: 'engineAssembly_v8_engine_a01' },
 ];
 
 export function ApiPlayground({ lang }: ApiPlaygroundProps) {
@@ -276,6 +277,9 @@ export function ApiPlayground({ lang }: ApiPlaygroundProps) {
                   <option value="polyhaven">Poly Haven</option>
                   <option value="nasa">NASA 3D</option>
                   <option value="gso">Google GSO</option>
+                  <option value="abo">Amazon ABO</option>
+                  <option value="gpoly">Google Poly</option>
+                  <option value="objaverse">Objaverse</option>
                 </select>
               </label>
 
@@ -284,7 +288,7 @@ export function ApiPlayground({ lang }: ApiPlaygroundProps) {
                 <select className="dev-select" value={license} onChange={(e) => setLicense(e.target.value)}>
                   <option value="all">{lang === 'tr' ? 'Tümü' : 'All'}</option>
                   <option value="cc0">CC0</option>
-                  <option value="cc-by">CC BY 4.0</option>
+                  <option value="cc-by">CC BY 3.0 / 4.0</option>
                 </select>
               </label>
 

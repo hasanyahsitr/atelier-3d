@@ -1,6 +1,6 @@
 # ATELIER 3D
 
-**13,795 open-source 3D models** across 7 archives in an airy, distraction-free monochrome web studio — live WebGL previews, built-in **animation playback**, copy-ready **Three.js / R3F / `<model-viewer>`** snippets, client-side **batch ZIP downloads**, **REST API**, and a **remote MCP server** for AI agents.
+**37,734 open-source 3D models** across 10 archives in an airy, distraction-free monochrome web studio — edge-paginated search (`< 150 KB` initial load), live WebGL previews, built-in **animation playback (952 animated models)**, copy-ready **Three.js / R3F / `<model-viewer>`** snippets, client-side **batch ZIP downloads**, **REST API**, and a **remote MCP server** for AI agents.
 
 - **Live Studio:** https://atelier.hasanyahsi.com
 - **Interactive API & MCP Portal:** https://atelier.hasanyahsi.com/developers (alias: `/mcp`)
@@ -10,7 +10,7 @@
 
 ---
 
-## Archives Indexed (13,795 / 13,795 live WebGL GLBs)
+## Archives Indexed (37,734 / 37,734 live WebGL GLBs)
 
 | Source | License | Models | Animated | Hosting |
 | :--- | :--- | ---: | ---: | :--- |
@@ -21,23 +21,30 @@
 | **Poly Haven** | `CC0-1.0` | `522` | — | Federated Edge GLB Packer (`/api/polyhaven/:id.glb`, `0 B` R2) |
 | **NASA 3D Resources** | `Public Domain` | `256` | — | Federated HF CORS CDN (`0 B` R2) + Engine/Collision GLB |
 | **Google Scanned Objects (GSO)** | `CC BY 4.0` | `1,033` | — | Federated HF CORS CDN (`0 B` R2) + Engine GLB |
-| **Total** | **`9,477` CC0/PD + `4,318` CC BY** | **`13,795`** | **`298`** | **Hybrid R2 (`~8.93 GB`, `$0/mo`) + Zero-Cost Federated CDNs** |
+| **Amazon Berkeley Objects (ABO)** | `CC BY 4.0` | `7,953` | — | Federated HF CORS CDN (`0 B` R2) + Engine GLB |
+| **Google Poly Archive** | `CC BY 3.0` | `9,971` | — | Federated HF CORS CDN (`0 B` R2) + Engine/Collision GLB |
+| **Objaverse Clean** | `CC BY 4.0` / `CC0` (`39`) | `6,015` | `654` | Federated HF CORS CDN (`0 B` R2) + Engine/Collision GLB |
+| **Total** | **`9,516` CC0/PD + `28,218` CC BY** | **`37,734`** | **`952`** | **Hybrid R2 (`~8.86 GB`, `$0/mo`) + Zero-Cost Federated CDNs** |
 
 ---
 
 ## Key Features
+- **Edge-Paginated Search Index:** Pre-folded flat TSV + haystack index (`search.index.tsv` / `search.hay.txt`) runs inside Cloudflare Pages Functions with SIMD `indexOf` jumps — initial `/` load transfers `< 150 KB` instead of 16 MB of client-side JSON shards.
 - **Live Three.js WebGL Inspector:** Demand-driven render loop (0% idle GPU), wireframe, bounding box, precision metric grid, studio backdrop cycle, PNG snapshot, `Cmd/Ctrl+K` quick search, deep-linkable URLs (`?asset=<id>`).
-- **Live Animation Player:** Play/pause, clip selector (e.g., 15 clips on Quaternius Alien), and speed control (`0.5×` / `1×` / `1.5×`) powered by `THREE.AnimationMixer`.
+- **Live Animation Player:** Play/pause, clip selector, and speed control (`0.5×` / `1×` / `1.5×`) powered by `THREE.AnimationMixer` across 952 animated models.
 - **Developer Snippets & Batch ZIP:** One-click copy for `Three.js (GLTFLoader + MeshoptDecoder)`, `React Three Fiber (useGLTF)`, `<model-viewer>`, and CDN URLs — plus zero-dependency client-side PKZIP export (`models/*.glb` + `manifest.json` + `ATTRIBUTION.txt`).
-- **Sources, License & Animated Filters:** One-click `All | CC0 | SimReady` pills, `Animated 3D` filter (`?animated=1`), bilingual TR/EN UI, light & dark studio themes.
-- **Mobile-first Touch Ergonomics:** Native document scrolling on mobile with sticky command bar and bottom-sheet inspector.
+- **Sources, License & Animated Filters:** One-click archive chips, `CC0` filter, `Animated` filter (`?animated=1`), bilingual TR/EN UI, light & dark studio themes.
+- **Mobile-first Touch Ergonomics:** Native document scrolling on mobile with sticky command bar and spacious full-screen 3D studio modal.
 
 ---
 
 ## Public REST API (CORS `*`, no API key)
-- `GET /api/stats` — Version, totals, 4 sources, categories, and endpoint map.
-- `GET /api/search?q=alien&source=quaternius&license=cc0&animated=1&limit=10` — Multi-source search across titles, IDs, kits, categories, and animation clip names.
-- `GET /api/assets/:id` — Single-shard lookup with direct CDN URLs, attribution notice, and copy-ready Three.js / R3F / HTML snippets.
+- `GET /api/stats` — Version, totals, 10 sources, categories, and endpoint map.
+- `GET /api/search?q=phoenix&source=objaverse&license=cc-by&animated=1&sort=featured&limit=10&offset=0` — Fast edge-indexed search across all 37,734 models. Supports `q`, `source`, `license`, `category`, `sub`, `status` (`all|glb|usd`), `sort` (`featured|name_asc|size_asc|size_desc`), `animated` (`1|true`), `limit` (1–100), `offset`.
+- `GET /api/assets/:id` — Single-model TSV lookup with direct CDN URLs, attribution notice, and copy-ready Three.js / R3F / HTML snippets.
+- `GET /api/assets?ids=id1,id2,...` — Batch lookup for up to 100 IDs.
+- `GET /api/random?source=...&license=...&animated=1` — Random live 3D GLB model with snippets.
+- `GET /api/polyhaven/:id.glb` — Edge-cached single-file GLB packed on-the-fly from the official Poly Haven API.
 
 ---
 
@@ -67,7 +74,7 @@
 ```
 
 **Tools exposed:**
-- `search_3d_assets` (`query?`, `source?`, `license?`, `animated?`, `limit?`)
+- `search_3d_assets` (`query?`, `source?`, `license?`, `animated?`, `sort?`, `limit?`)
 - `get_3d_asset` (`id`)
 - `list_3d_sources`
 - `random_3d_asset` (`source?`, `license?`, `animated?`)
@@ -82,9 +89,11 @@ npm run build
 ```
 
 ## Asset Attribution & Trademarks
-- **NVIDIA SimReady Assets** — `CC BY 4.0` (keep attribution notices).
-- **Kenney 3D**, **Smithsonian Open Access 3D**, and **Quaternius 3D** — `CC0 1.0` Public Domain.
-- WebGL GLB packs provided via `codepawl/simready-glb`, `kenney-glb`, `smithsonian-3d-glb`, and `quaternius-glb`.
-- Not endorsed by the Smithsonian Institution; Smithsonian name and logos remain trademarked.
+- **NVIDIA SimReady**, **Google Scanned Objects (GSO)**, **Amazon Berkeley Objects (ABO)**, and **Objaverse Clean** (except 39 CC0 items) — `CC BY 4.0`.
+- **Google Poly Archive** — `CC BY 3.0`.
+- **Kenney 3D**, **Smithsonian Open Access 3D**, **Quaternius 3D**, and **Poly Haven** — `CC0 1.0` Public Domain.
+- **NASA 3D Resources** — US Public Domain (NASA media usage guidelines).
+- WebGL GLB packs provided via `codepawl/*` Hugging Face datasets and the official Poly Haven API.
+- Not endorsed by the Smithsonian Institution, NASA, or Amazon; trademarks remain owned by their respective institutions.
 
 Built open-source by [Hasan Yahşi](https://hasanyahsi.com) · [GitHub Sponsors](https://github.com/sponsors/hasanyahsitr)

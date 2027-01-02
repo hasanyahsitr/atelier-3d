@@ -19,13 +19,14 @@ interface ToolDoc {
 const TOOL_DOCS: ToolDoc[] = [
   {
     name: 'search_3d_assets',
-    descTr: 'Tüm 7 arşivde anahtar kelime, kaynak, lisans ve animasyon durumuna göre model arar.',
-    descEn: 'Search across all 7 archives by keyword, source, license, and animation flag.',
+    descTr: 'Tüm 10 arşivde anahtar kelime, kaynak, lisans, sıralama ve animasyon durumuna göre model arar.',
+    descEn: 'Search across all 10 archives by keyword, source, license, sort order, and animation flag.',
     params: [
-      { name: 'query', type: 'string', noteTr: 'Başlık, ID, kit veya klip adı', noteEn: 'Title, ID, kit, or clip name' },
-      { name: 'source', type: 'enum', noteTr: 'simready | kenney | smithsonian | quaternius | polyhaven | nasa | gso', noteEn: 'simready | kenney | smithsonian | quaternius | polyhaven | nasa | gso' },
+      { name: 'query', type: 'string', noteTr: 'Başlık, ID, kit, marka veya klip adı', noteEn: 'Title, ID, kit, brand, or clip name' },
+      { name: 'source', type: 'enum', noteTr: 'simready | kenney | smithsonian | quaternius | polyhaven | nasa | gso | abo | gpoly | objaverse', noteEn: 'simready | kenney | smithsonian | quaternius | polyhaven | nasa | gso | abo | gpoly | objaverse' },
       { name: 'license', type: 'enum', noteTr: 'cc0 | cc-by', noteEn: 'cc0 | cc-by' },
-      { name: 'animated', type: 'boolean', noteTr: 'Sadece glTF animasyonlu modeller', noteEn: 'Only models with glTF animation clips' },
+      { name: 'animated', type: 'boolean', noteTr: 'Sadece glTF animasyonlu modeller (952)', noteEn: 'Only models with glTF animation clips (952)' },
+      { name: 'sort', type: 'enum', noteTr: 'featured | name_asc | size_asc | size_desc', noteEn: 'featured | name_asc | size_asc | size_desc' },
       { name: 'limit', type: '1–50', noteTr: 'Varsayılan: 10', noteEn: 'Default: 10' },
     ],
   },
@@ -34,13 +35,13 @@ const TOOL_DOCS: ToolDoc[] = [
     descTr: 'Tek modelin CDN GLB URL’sini, düz Engine/Collision bağlantılarını, lisans metnini ve Three.js/R3F/HTML kodunu döner.',
     descEn: 'Returns CDN GLB URL, plain Engine/Collision links, attribution, and Three.js/R3F/HTML snippets.',
     params: [
-      { name: 'id', type: 'string', required: true, noteTr: 'Örn: ph__ArmChair_01, quat__animatedalien__Alien', noteEn: 'e.g. ph__ArmChair_01, quat__animatedalien__Alien' },
+      { name: 'id', type: 'string', required: true, noteTr: 'Örn: objv__phoenix-bird-844ba0cf, abo__B000S6N026, ph__ArmChair_01', noteEn: 'e.g. objv__phoenix-bird-844ba0cf, abo__B000S6N026, ph__ArmChair_01' },
     ],
   },
   {
     name: 'list_3d_sources',
-    descTr: 'Katalog toplamlarını, 7 arşivi, lisansları, animasyon sayılarını ve kategori kimliklerini listeler.',
-    descEn: 'Lists catalog totals, all 7 archives, licenses, animated counts, and category IDs.',
+    descTr: 'Katalog toplamlarını, 10 arşivi, lisansları, animasyon sayılarını (952) ve kategori kimliklerini listeler.',
+    descEn: 'Lists catalog totals, all 10 archives, licenses, animated counts (952), and category IDs.',
     params: [],
   },
   {

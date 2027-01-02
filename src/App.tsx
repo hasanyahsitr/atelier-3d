@@ -78,8 +78,8 @@ export function App() {
     catalog.setActiveAssetId(null);
   }, [catalog]);
 
-  const handlePickRandom = useCallback(() => {
-    const picked = catalog.pickRandomGlbAsset();
+  const handlePickRandom = useCallback(async () => {
+    const picked = await catalog.pickRandomGlbAsset();
     if (!picked) return;
     setFullscreenOpen(true);
   }, [catalog]);
@@ -114,7 +114,7 @@ export function App() {
 
       if (e.key.toLowerCase() === 'r' && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
-        handlePickRandom();
+        void handlePickRandom();
       }
     };
 
@@ -135,7 +135,7 @@ export function App() {
         onLangChange={catalog.setLang}
         theme={catalog.theme}
         onToggleTheme={catalog.toggleTheme}
-        totalCount={catalog.meta?.totals.assets ?? 11984}
+        totalCount={catalog.meta?.totals.assets ?? 37734}
         searchQuery={catalog.queryInput}
         onSearchChange={catalog.setSearch}
         collectionCount={catalog.collectionAssets.length}

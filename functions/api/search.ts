@@ -1,6 +1,8 @@
 import {
   corsPreflight,
   jsonResponse,
+  normalizeSort,
+  normalizeStatus,
   searchCatalog,
   type PagesContext,
 } from './_catalog';
@@ -22,6 +24,9 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
       source: sp.get('source') || undefined,
       license: sp.get('license') || undefined,
       category: sp.get('category') || sp.get('cat') || undefined,
+      sub: sp.get('sub') || undefined,
+      status: normalizeStatus(sp.get('status')),
+      sort: normalizeSort(sp.get('sort')),
       animated: animRaw === '1' || animRaw === 'true',
       limit: Number.isFinite(limitRaw) ? limitRaw : 20,
       offset: Number.isFinite(offsetRaw) ? offsetRaw : 0,

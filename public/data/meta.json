@@ -1,24 +1,28 @@
 {
-  "version": "v8-federated",
-  "generatedAt": "2027-01-02T11:09:42Z",
+  "version": "v9-federated",
+  "generatedAt": "2027-01-02T11:23:47Z",
   "sourceRevision": "c87614185fef57102b9c9dc1d44b5fa7a2a5d844",
   "glbRevision": "c8164c030c555b1fac02f4c4eebecb28e028d4d4",
   "heroIds": [
     "powerTool_welding_station_a01",
     "ph__ArmChair_01",
+    "objv__phoenix-bird-844ba0cf",
     "nasa__james-webb-space-telescope-a",
+    "abo__B07SHYRLMK",
+    "gpoly__pond-5rf3yuzfjaw",
     "quat__animatedalien__Alien",
     "si__command-module-apollo-11-d8c63e8a",
-    "gso__Animal_Crossing_New_Leaf_Nintendo_3DS_Game",
-    "ph__BarberShopChair_01",
+    "gso__11pro_SL_TRX_FG",
     "kenney__space-kit__turret_double",
+    "objv__skull-downloadable-1a9db900",
+    "abo__B075X2BH3Z",
+    "gpoly__robot-kit-v-1-9l2lt-sxzdp",
+    "ph__BarberShopChair_01",
     "engineAssembly_v8_engine_a01",
-    "nasa__apollo-lunar-module",
     "quat__animatedmech__George",
     "si__1903-wright-flyer-d8c62e5e",
     "ph__Barrel_01",
     "kenney__car-kit__garbage-truck",
-    "ultrasound_b01",
     "quat__animateddinosaurs__Apatosaurus"
   ],
   "endpoints": {
@@ -27,13 +31,13 @@
     "usdBase": "https://huggingface.co/datasets/nvidia/simready-assets/tree/c87614185fef57102b9c9dc1d44b5fa7a2a5d844/"
   },
   "totals": {
-    "assets": 13795,
-    "glbReady": 13795,
+    "assets": 37734,
+    "glbReady": 37734,
     "pendingUsd": 0,
     "reviewFlagged": 392,
-    "cc0Count": 9477,
-    "ccByCount": 4318,
-    "animatedCount": 298,
+    "cc0Count": 9516,
+    "ccByCount": 28218,
+    "animatedCount": 952,
     "sourceBytes": 506142761936,
     "zipBytes": 478771004408,
     "glbBytes": 8863976608
@@ -2785,6 +2789,2275 @@
           "count": 1
         }
       ]
+    },
+    {
+      "id": "abo-seating",
+      "source": "abo",
+      "nameTr": "Oturma",
+      "nameEn": "Seating",
+      "fullTr": "Seating (Oturma)",
+      "count": 2725,
+      "glbCount": 2725,
+      "subcategories": [
+        {
+          "name": "Chair",
+          "count": 1184
+        },
+        {
+          "name": "Sofa",
+          "count": 859
+        },
+        {
+          "name": "Stool Seating",
+          "count": 340
+        },
+        {
+          "name": "Ottoman",
+          "count": 288
+        },
+        {
+          "name": "Bench",
+          "count": 39
+        },
+        {
+          "name": "Bean Bag Chair",
+          "count": 14
+        },
+        {
+          "name": "Fitness Bench",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "abo-decor",
+      "source": "abo",
+      "nameTr": "Duvar Sanatı & Dekor",
+      "nameEn": "Wall Art & Decor",
+      "fullTr": "Wall Art & Decor (Duvar Sanatı & Dekor)",
+      "count": 1511,
+      "glbCount": 1511,
+      "subcategories": [
+        {
+          "name": "Wall Art",
+          "count": 599
+        },
+        {
+          "name": "Home Furniture And Decor",
+          "count": 549
+        },
+        {
+          "name": "Planter",
+          "count": 182
+        },
+        {
+          "name": "Home Mirror",
+          "count": 109
+        },
+        {
+          "name": "Vase",
+          "count": 50
+        },
+        {
+          "name": "Clock",
+          "count": 8
+        },
+        {
+          "name": "Picture Frame",
+          "count": 7
+        },
+        {
+          "name": "Candle Holder",
+          "count": 5
+        },
+        {
+          "name": "Figurine",
+          "count": 1
+        },
+        {
+          "name": "Sculpture",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "abo-rugs",
+      "source": "abo",
+      "nameTr": "Halı & Tekstil",
+      "nameEn": "Rugs & Textiles",
+      "fullTr": "Rugs & Textiles (Halı & Tekstil)",
+      "count": 1182,
+      "glbCount": 1182,
+      "subcategories": [
+        {
+          "name": "Rug",
+          "count": 817
+        },
+        {
+          "name": "Pillow",
+          "count": 275
+        },
+        {
+          "name": "Furniture Cover",
+          "count": 34
+        },
+        {
+          "name": "Curtain",
+          "count": 17
+        },
+        {
+          "name": "Mattress",
+          "count": 17
+        },
+        {
+          "name": "Building Material",
+          "count": 9
+        },
+        {
+          "name": "Exercise Mat",
+          "count": 7
+        },
+        {
+          "name": "Placemat",
+          "count": 5
+        },
+        {
+          "name": "Blanket",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "abo-tables",
+      "source": "abo",
+      "nameTr": "Masa & Çalışma Masası",
+      "nameEn": "Tables & Desks",
+      "fullTr": "Tables & Desks (Masa & Çalışma Masası)",
+      "count": 742,
+      "glbCount": 742,
+      "subcategories": [
+        {
+          "name": "Table",
+          "count": 584
+        },
+        {
+          "name": "Desk",
+          "count": 145
+        },
+        {
+          "name": "Portable Electronic Device Stand",
+          "count": 8
+        },
+        {
+          "name": "Portable Electronic Device Cover",
+          "count": 3
+        },
+        {
+          "name": "Portable Electronic Device Mount",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "abo-lighting",
+      "source": "abo",
+      "nameTr": "Aydınlatma",
+      "nameEn": "Lighting",
+      "fullTr": "Lighting (Aydınlatma)",
+      "count": 543,
+      "glbCount": 543,
+      "subcategories": [
+        {
+          "name": "Lamp",
+          "count": 345
+        },
+        {
+          "name": "Light Fixture",
+          "count": 195
+        },
+        {
+          "name": "Home Lighting And Lamps",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "abo-bedroom",
+      "source": "abo",
+      "nameTr": "Yatak Odası",
+      "nameEn": "Bedroom",
+      "fullTr": "Bedroom (Yatak Odası)",
+      "count": 473,
+      "glbCount": 473,
+      "subcategories": [
+        {
+          "name": "Headboard",
+          "count": 206
+        },
+        {
+          "name": "Bed",
+          "count": 140
+        },
+        {
+          "name": "Dresser",
+          "count": 62
+        },
+        {
+          "name": "Bed Frame",
+          "count": 52
+        },
+        {
+          "name": "Home Bed And Bath",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "id": "abo-home",
+      "source": "abo",
+      "nameTr": "Ev & Diğer",
+      "nameEn": "Home & Other",
+      "fullTr": "Home & Other (Ev & Diğer)",
+      "count": 306,
+      "glbCount": 306,
+      "subcategories": [
+        {
+          "name": "Home",
+          "count": 176
+        },
+        {
+          "name": "Professional Healthcare",
+          "count": 16
+        },
+        {
+          "name": "Furniture",
+          "count": 15
+        },
+        {
+          "name": "Ladder",
+          "count": 11
+        },
+        {
+          "name": "Electronic Cable",
+          "count": 9
+        },
+        {
+          "name": "Sound And Recording Equipment",
+          "count": 6
+        },
+        {
+          "name": "Tools",
+          "count": 6
+        },
+        {
+          "name": "Biss",
+          "count": 5
+        },
+        {
+          "name": "Janitorial Supply",
+          "count": 5
+        },
+        {
+          "name": "Mouse Pad",
+          "count": 5
+        },
+        {
+          "name": "Writing Board",
+          "count": 5
+        },
+        {
+          "name": "Ce Accessory",
+          "count": 4
+        },
+        {
+          "name": "Paper Product",
+          "count": 4
+        },
+        {
+          "name": "Saute Fry Pan",
+          "count": 4
+        },
+        {
+          "name": "Storage Drawer",
+          "count": 4
+        },
+        {
+          "name": "Storage Hook",
+          "count": 4
+        },
+        {
+          "name": "Dehumidifier",
+          "count": 3
+        },
+        {
+          "name": "Instrument Parts And Accessories",
+          "count": 3
+        },
+        {
+          "name": "Animal Collar",
+          "count": 2
+        },
+        {
+          "name": "Dishware Bowl",
+          "count": 2
+        },
+        {
+          "name": "Drink Coaster",
+          "count": 2
+        },
+        {
+          "name": "Accessory Or Part Or Supply",
+          "count": 1
+        },
+        {
+          "name": "Artificial Plant",
+          "count": 1
+        },
+        {
+          "name": "Battery",
+          "count": 1
+        },
+        {
+          "name": "Body Positioner",
+          "count": 1
+        },
+        {
+          "name": "Drinking Cup",
+          "count": 1
+        },
+        {
+          "name": "Electronic Adapter",
+          "count": 1
+        },
+        {
+          "name": "File Folder",
+          "count": 1
+        },
+        {
+          "name": "Jar",
+          "count": 1
+        },
+        {
+          "name": "Jewelry Storage",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "abo-storage",
+      "source": "abo",
+      "nameTr": "Depolama & Raf",
+      "nameEn": "Storage & Shelving",
+      "fullTr": "Storage & Shelving (Depolama & Raf)",
+      "count": 302,
+      "glbCount": 302,
+      "subcategories": [
+        {
+          "name": "Cabinet",
+          "count": 137
+        },
+        {
+          "name": "Shelf",
+          "count": 106
+        },
+        {
+          "name": "Clothes Rack",
+          "count": 24
+        },
+        {
+          "name": "Storage Box",
+          "count": 23
+        },
+        {
+          "name": "Bottle Rack",
+          "count": 5
+        },
+        {
+          "name": "Storage Rack",
+          "count": 5
+        },
+        {
+          "name": "Basket",
+          "count": 1
+        },
+        {
+          "name": "Utility Cart Wagon",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "abo-electronics",
+      "source": "abo",
+      "nameTr": "Elektronik & Ev Aletleri",
+      "nameEn": "Electronics & Appliances",
+      "fullTr": "Electronics & Appliances (Elektronik & Ev Aletleri)",
+      "count": 91,
+      "glbCount": 91,
+      "subcategories": [
+        {
+          "name": "Electric Fan",
+          "count": 29
+        },
+        {
+          "name": "Flat Screen Display Mount",
+          "count": 18
+        },
+        {
+          "name": "Multiport Hub",
+          "count": 16
+        },
+        {
+          "name": "Air Conditioner",
+          "count": 13
+        },
+        {
+          "name": "Computer Add On",
+          "count": 6
+        },
+        {
+          "name": "Office Products",
+          "count": 6
+        },
+        {
+          "name": "Cellular Phone Case",
+          "count": 1
+        },
+        {
+          "name": "Computer",
+          "count": 1
+        },
+        {
+          "name": "Consumer Electronics",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "abo-outdoor",
+      "source": "abo",
+      "nameTr": "Dış Mekan & Yaşam",
+      "nameEn": "Outdoor & Lifestyle",
+      "fullTr": "Outdoor & Lifestyle (Dış Mekan & Yaşam)",
+      "count": 78,
+      "glbCount": 78,
+      "subcategories": [
+        {
+          "name": "Sporting Goods",
+          "count": 28
+        },
+        {
+          "name": "Freestanding Shelter",
+          "count": 20
+        },
+        {
+          "name": "Auto Accessory",
+          "count": 14
+        },
+        {
+          "name": "Outdoor Living",
+          "count": 13
+        },
+        {
+          "name": "Handbag",
+          "count": 2
+        },
+        {
+          "name": "Carrying Case Or Bag",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gpoly-objects",
+      "source": "gpoly",
+      "nameTr": "Objeler",
+      "nameEn": "Objects",
+      "fullTr": "Objects (Objeler)",
+      "count": 2522,
+      "glbCount": 2522,
+      "subcategories": [
+        {
+          "name": "Poly by Google",
+          "count": 991
+        },
+        {
+          "name": "Jarlan Perez",
+          "count": 190
+        },
+        {
+          "name": "Paul Michael",
+          "count": 105
+        },
+        {
+          "name": "sirkitree",
+          "count": 48
+        },
+        {
+          "name": "Don Carson",
+          "count": 39
+        },
+        {
+          "name": "Justin Randall",
+          "count": 24
+        },
+        {
+          "name": "Anonymous",
+          "count": 23
+        },
+        {
+          "name": "Bruno Oliveira",
+          "count": 20
+        },
+        {
+          "name": "Jakob Hippe",
+          "count": 18
+        },
+        {
+          "name": "VR XRTIST",
+          "count": 17
+        },
+        {
+          "name": "lovedoll",
+          "count": 17
+        },
+        {
+          "name": "Alex “SAFFY” Safayan",
+          "count": 16
+        },
+        {
+          "name": "Anastasiia Ku",
+          "count": 16
+        },
+        {
+          "name": "Louis DeScioli",
+          "count": 14
+        },
+        {
+          "name": "Peter Simcoe",
+          "count": 14
+        },
+        {
+          "name": "Tiff Qualia",
+          "count": 13
+        },
+        {
+          "name": "Chris Lee",
+          "count": 12
+        },
+        {
+          "name": "Ian MacGillivray",
+          "count": 11
+        },
+        {
+          "name": "Objects",
+          "count": 11
+        },
+        {
+          "name": "Teh LaughingMan",
+          "count": 10
+        },
+        {
+          "name": "Danny Bittman",
+          "count": 9
+        },
+        {
+          "name": "Jeremy Eyring",
+          "count": 9
+        },
+        {
+          "name": "Thomas de Rivaz",
+          "count": 9
+        },
+        {
+          "name": "Ar Fell",
+          "count": 8
+        },
+        {
+          "name": "Daniel Melchior",
+          "count": 8
+        },
+        {
+          "name": "Darwin Yamamoto",
+          "count": 8
+        },
+        {
+          "name": "Dave Edwards",
+          "count": 8
+        },
+        {
+          "name": "Jair Trejo",
+          "count": 8
+        },
+        {
+          "name": "Mark Steelman",
+          "count": 8
+        },
+        {
+          "name": "Thomas DR",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "gpoly-other",
+      "source": "gpoly",
+      "nameTr": "Diğer",
+      "nameEn": "Other",
+      "fullTr": "Other (Diğer)",
+      "count": 1460,
+      "glbCount": 1460,
+      "subcategories": [
+        {
+          "name": "Poly by Google",
+          "count": 108
+        },
+        {
+          "name": "Anonymous",
+          "count": 61
+        },
+        {
+          "name": "Miguelangelo Rosario",
+          "count": 46
+        },
+        {
+          "name": "Michael Pretz",
+          "count": 37
+        },
+        {
+          "name": "The Dive VR Arcade",
+          "count": 21
+        },
+        {
+          "name": "Taylor Wilson",
+          "count": 18
+        },
+        {
+          "name": "Mark Steelman",
+          "count": 17
+        },
+        {
+          "name": "Rolando Gonzalez",
+          "count": 17
+        },
+        {
+          "name": "Junior IT",
+          "count": 15
+        },
+        {
+          "name": "VR XRTIST",
+          "count": 15
+        },
+        {
+          "name": "Some “Random” Person",
+          "count": 14
+        },
+        {
+          "name": "Zaw Imagineering",
+          "count": 14
+        },
+        {
+          "name": "Jason Toff",
+          "count": 13
+        },
+        {
+          "name": "Jean Paul Nelson",
+          "count": 12
+        },
+        {
+          "name": "Francis Chen",
+          "count": 11
+        },
+        {
+          "name": "Flashy Sprinkles",
+          "count": 10
+        },
+        {
+          "name": "Antoine Thiry",
+          "count": 9
+        },
+        {
+          "name": "Filipe Serôdio",
+          "count": 9
+        },
+        {
+          "name": "Isaac Balliet",
+          "count": 9
+        },
+        {
+          "name": "Aidan",
+          "count": 8
+        },
+        {
+          "name": "Art Team",
+          "count": 8
+        },
+        {
+          "name": "Jie gu",
+          "count": 8
+        },
+        {
+          "name": "Rodrigo Koshino",
+          "count": 8
+        },
+        {
+          "name": "Alex “SAFFY” Safayan",
+          "count": 7
+        },
+        {
+          "name": "Faith Barnett",
+          "count": 7
+        },
+        {
+          "name": "Michael Ballentine",
+          "count": 7
+        },
+        {
+          "name": "Syl",
+          "count": 7
+        },
+        {
+          "name": "chun WU",
+          "count": 7
+        },
+        {
+          "name": "Blocks Demo",
+          "count": 6
+        },
+        {
+          "name": "CDLA VR",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "gpoly-animals",
+      "source": "gpoly",
+      "nameTr": "Hayvanlar",
+      "nameEn": "Animals",
+      "fullTr": "Animals (Hayvanlar)",
+      "count": 1141,
+      "glbCount": 1141,
+      "subcategories": [
+        {
+          "name": "Poly by Google",
+          "count": 464
+        },
+        {
+          "name": "Anonymous",
+          "count": 29
+        },
+        {
+          "name": "sirkitree",
+          "count": 21
+        },
+        {
+          "name": "Thomas DR",
+          "count": 17
+        },
+        {
+          "name": "M Smith Jonn",
+          "count": 15
+        },
+        {
+          "name": "Kelli Ray",
+          "count": 14
+        },
+        {
+          "name": "konta johanna",
+          "count": 11
+        },
+        {
+          "name": "Aya Kawa",
+          "count": 9
+        },
+        {
+          "name": "Ronen Horovitz",
+          "count": 9
+        },
+        {
+          "name": "Hoai Nguyen",
+          "count": 8
+        },
+        {
+          "name": "Anastasiia Ku",
+          "count": 6
+        },
+        {
+          "name": "Andrew Deutsch",
+          "count": 6
+        },
+        {
+          "name": "Thomas de Rivaz",
+          "count": 6
+        },
+        {
+          "name": "lovedoll",
+          "count": 6
+        },
+        {
+          "name": "Chris Ross",
+          "count": 5
+        },
+        {
+          "name": "Jakob Hippe",
+          "count": 5
+        },
+        {
+          "name": "Lee Mason",
+          "count": 5
+        },
+        {
+          "name": "Nikki Morin",
+          "count": 5
+        },
+        {
+          "name": "Rin At",
+          "count": 5
+        },
+        {
+          "name": "Andrii Shramko",
+          "count": 4
+        },
+        {
+          "name": "Animals",
+          "count": 4
+        },
+        {
+          "name": "Damon Pidhajecky",
+          "count": 4
+        },
+        {
+          "name": "Dana Payne",
+          "count": 4
+        },
+        {
+          "name": "Lorenzo Cinalli",
+          "count": 4
+        },
+        {
+          "name": "Olga Nabatova",
+          "count": 4
+        },
+        {
+          "name": "VR Day Minsk",
+          "count": 4
+        },
+        {
+          "name": "Vice Cooper",
+          "count": 4
+        },
+        {
+          "name": "Yogoshimo 2.0",
+          "count": 4
+        },
+        {
+          "name": "Alberto Calvo",
+          "count": 3
+        },
+        {
+          "name": "Anna Crabbe MacGillivray",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "gpoly-nature",
+      "source": "gpoly",
+      "nameTr": "Doğa",
+      "nameEn": "Nature",
+      "fullTr": "Nature (Doğa)",
+      "count": 816,
+      "glbCount": 816,
+      "subcategories": [
+        {
+          "name": "Poly by Google",
+          "count": 242
+        },
+        {
+          "name": "Jarlan Perez",
+          "count": 24
+        },
+        {
+          "name": "Don Whitaker",
+          "count": 22
+        },
+        {
+          "name": "Anonymous",
+          "count": 21
+        },
+        {
+          "name": "VR XRTIST",
+          "count": 14
+        },
+        {
+          "name": "Cheryl Fong",
+          "count": 11
+        },
+        {
+          "name": "Jakob Hippe",
+          "count": 11
+        },
+        {
+          "name": "J",
+          "count": 10
+        },
+        {
+          "name": "Leigh Garland",
+          "count": 10
+        },
+        {
+          "name": "Robert Mirabelle",
+          "count": 10
+        },
+        {
+          "name": "Danny Bittman",
+          "count": 9
+        },
+        {
+          "name": "Anastasiia Ku",
+          "count": 7
+        },
+        {
+          "name": "Paul Michael",
+          "count": 7
+        },
+        {
+          "name": "Don Carson",
+          "count": 6
+        },
+        {
+          "name": "Alex “SAFFY” Safayan",
+          "count": 5
+        },
+        {
+          "name": "Colin Keenan",
+          "count": 5
+        },
+        {
+          "name": "Geoffrey Bell",
+          "count": 5
+        },
+        {
+          "name": "Jeremy Eyring",
+          "count": 5
+        },
+        {
+          "name": "Kamylle B. Grenier",
+          "count": 5
+        },
+        {
+          "name": "Lee Mason",
+          "count": 5
+        },
+        {
+          "name": "Mark Steelman",
+          "count": 5
+        },
+        {
+          "name": "Thomas Balouet",
+          "count": 5
+        },
+        {
+          "name": "Andrea Zvinakis",
+          "count": 4
+        },
+        {
+          "name": "Laney XR Labs",
+          "count": 4
+        },
+        {
+          "name": "Nathan DiPietro",
+          "count": 4
+        },
+        {
+          "name": "Paul Spooner",
+          "count": 4
+        },
+        {
+          "name": "Rayden Smiles",
+          "count": 4
+        },
+        {
+          "name": "Alan Zimmerman",
+          "count": 3
+        },
+        {
+          "name": "Ana Garza",
+          "count": 3
+        },
+        {
+          "name": "Andrew McHugh",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "gpoly-food",
+      "source": "gpoly",
+      "nameTr": "Gıda & İçecek",
+      "nameEn": "Food & Drink",
+      "fullTr": "Food & Drink (Gıda & İçecek)",
+      "count": 738,
+      "glbCount": 738,
+      "subcategories": [
+        {
+          "name": "Poly by Google",
+          "count": 363
+        },
+        {
+          "name": "Jarlan Perez",
+          "count": 93
+        },
+        {
+          "name": "Ronen Horovitz",
+          "count": 11
+        },
+        {
+          "name": "Bruno Oliveira",
+          "count": 10
+        },
+        {
+          "name": "sirkitree",
+          "count": 10
+        },
+        {
+          "name": "Anonymous",
+          "count": 7
+        },
+        {
+          "name": "Paul Michael",
+          "count": 7
+        },
+        {
+          "name": "Chris Ross",
+          "count": 6
+        },
+        {
+          "name": "Ian MacGillivray",
+          "count": 6
+        },
+        {
+          "name": "Don Carson",
+          "count": 5
+        },
+        {
+          "name": "Some “Random” Person",
+          "count": 5
+        },
+        {
+          "name": "Food",
+          "count": 4
+        },
+        {
+          "name": "Nasrin Tohidi",
+          "count": 4
+        },
+        {
+          "name": "sugamo",
+          "count": 4
+        },
+        {
+          "name": "Ben Spriggs",
+          "count": 3
+        },
+        {
+          "name": "Bruwuce",
+          "count": 3
+        },
+        {
+          "name": "Cheryl Fong",
+          "count": 3
+        },
+        {
+          "name": "Daniel Melchior",
+          "count": 3
+        },
+        {
+          "name": "David Jeffries",
+          "count": 3
+        },
+        {
+          "name": "Mitch Cairns",
+          "count": 3
+        },
+        {
+          "name": "RyanDaSPLARK !",
+          "count": 3
+        },
+        {
+          "name": "albus KUDO",
+          "count": 3
+        },
+        {
+          "name": "Aaron Clifford",
+          "count": 2
+        },
+        {
+          "name": "Ana Garza",
+          "count": 2
+        },
+        {
+          "name": "Andrew McHugh",
+          "count": 2
+        },
+        {
+          "name": "Anna Crabbe MacGillivray",
+          "count": 2
+        },
+        {
+          "name": "Ashley Alicea",
+          "count": 2
+        },
+        {
+          "name": "Elisa Lupin-Jimenez (Elisa)",
+          "count": 2
+        },
+        {
+          "name": "Ethan Fischer",
+          "count": 2
+        },
+        {
+          "name": "Gabriel Valdivia",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "gpoly-people",
+      "source": "gpoly",
+      "nameTr": "İnsan & Karakter",
+      "nameEn": "People",
+      "fullTr": "People (İnsan & Karakter)",
+      "count": 686,
+      "glbCount": 686,
+      "subcategories": [
+        {
+          "name": "Anonymous",
+          "count": 32
+        },
+        {
+          "name": "Thomas DR",
+          "count": 27
+        },
+        {
+          "name": "Cucumber Fan",
+          "count": 16
+        },
+        {
+          "name": "Eric Wilson",
+          "count": 16
+        },
+        {
+          "name": "Matt Connors",
+          "count": 16
+        },
+        {
+          "name": "VR XRTIST",
+          "count": 16
+        },
+        {
+          "name": "sirkitree",
+          "count": 14
+        },
+        {
+          "name": "Jon Corralejo",
+          "count": 13
+        },
+        {
+          "name": "Thomas de Rivaz",
+          "count": 12
+        },
+        {
+          "name": "Yogoshimo 2.0",
+          "count": 10
+        },
+        {
+          "name": "Aaron Clifford",
+          "count": 8
+        },
+        {
+          "name": "Don Carson",
+          "count": 8
+        },
+        {
+          "name": "Teh LaughingMan",
+          "count": 8
+        },
+        {
+          "name": "konta johanna",
+          "count": 8
+        },
+        {
+          "name": "Anders Fray",
+          "count": 7
+        },
+        {
+          "name": "Jeremy Eyring",
+          "count": 7
+        },
+        {
+          "name": "People",
+          "count": 7
+        },
+        {
+          "name": "Poly by Google",
+          "count": 7
+        },
+        {
+          "name": "Andrii Shramko",
+          "count": 6
+        },
+        {
+          "name": "Angel Say",
+          "count": 5
+        },
+        {
+          "name": "ptasiv",
+          "count": 5
+        },
+        {
+          "name": "Aimé Tribolet",
+          "count": 4
+        },
+        {
+          "name": "AquaticSans",
+          "count": 4
+        },
+        {
+          "name": "Corey Gwin",
+          "count": 4
+        },
+        {
+          "name": "Doron Adler",
+          "count": 4
+        },
+        {
+          "name": "Ernest D",
+          "count": 4
+        },
+        {
+          "name": "Lord Of Toast",
+          "count": 4
+        },
+        {
+          "name": "lovedoll",
+          "count": 4
+        },
+        {
+          "name": "3Donimus",
+          "count": 3
+        },
+        {
+          "name": "Adamsaf",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "gpoly-architecture",
+      "source": "gpoly",
+      "nameTr": "Mimari",
+      "nameEn": "Architecture",
+      "fullTr": "Architecture (Mimari)",
+      "count": 684,
+      "glbCount": 684,
+      "subcategories": [
+        {
+          "name": "Poly by Google",
+          "count": 114
+        },
+        {
+          "name": "Jarlan Perez",
+          "count": 31
+        },
+        {
+          "name": "Brendan McAuliffe",
+          "count": 25
+        },
+        {
+          "name": "sirkitree",
+          "count": 16
+        },
+        {
+          "name": "Anonymous",
+          "count": 15
+        },
+        {
+          "name": "Jeremy Eyring",
+          "count": 14
+        },
+        {
+          "name": "Ar Fell",
+          "count": 9
+        },
+        {
+          "name": "Nick Slough",
+          "count": 7
+        },
+        {
+          "name": "VR XRTIST",
+          "count": 7
+        },
+        {
+          "name": "juan ramon candela",
+          "count": 7
+        },
+        {
+          "name": "Bruno Oliveira",
+          "count": 6
+        },
+        {
+          "name": "Don Carson",
+          "count": 6
+        },
+        {
+          "name": "Julien Kleber (Juliusprod)",
+          "count": 6
+        },
+        {
+          "name": "Yogoshimo 2.0",
+          "count": 6
+        },
+        {
+          "name": "Zaw Imagineering",
+          "count": 6
+        },
+        {
+          "name": "Cody Rutty",
+          "count": 5
+        },
+        {
+          "name": "Duncan Anderson",
+          "count": 5
+        },
+        {
+          "name": "Mikel Ortega",
+          "count": 5
+        },
+        {
+          "name": "Robert Mirabelle",
+          "count": 5
+        },
+        {
+          "name": "VR Day Minsk",
+          "count": 5
+        },
+        {
+          "name": "Vice Cooper",
+          "count": 5
+        },
+        {
+          "name": "Falibu",
+          "count": 4
+        },
+        {
+          "name": "Geoffrey Bell",
+          "count": 4
+        },
+        {
+          "name": "Ian MacGillivray",
+          "count": 4
+        },
+        {
+          "name": "Paul Spooner",
+          "count": 4
+        },
+        {
+          "name": "Aaron Clifford",
+          "count": 3
+        },
+        {
+          "name": "Alan Zimmerman",
+          "count": 3
+        },
+        {
+          "name": "Alex “SAFFY” Safayan",
+          "count": 3
+        },
+        {
+          "name": "Alexandre Degaud",
+          "count": 3
+        },
+        {
+          "name": "Andy Wood",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "gpoly-tech",
+      "source": "gpoly",
+      "nameTr": "Teknoloji",
+      "nameEn": "Tech",
+      "fullTr": "Tech (Teknoloji)",
+      "count": 497,
+      "glbCount": 497,
+      "subcategories": [
+        {
+          "name": "Poly by Google",
+          "count": 153
+        },
+        {
+          "name": "Jeremy Eyring",
+          "count": 25
+        },
+        {
+          "name": "Silverstone78",
+          "count": 16
+        },
+        {
+          "name": "Alex “SAFFY” Safayan",
+          "count": 9
+        },
+        {
+          "name": "Paul Spooner",
+          "count": 8
+        },
+        {
+          "name": "TRASH - TANUKI",
+          "count": 8
+        },
+        {
+          "name": "Jason Toff",
+          "count": 6
+        },
+        {
+          "name": "Peter Simcoe",
+          "count": 6
+        },
+        {
+          "name": "lovedoll",
+          "count": 6
+        },
+        {
+          "name": "Bruno Oliveira",
+          "count": 5
+        },
+        {
+          "name": "Hoai Nguyen",
+          "count": 5
+        },
+        {
+          "name": "Tech",
+          "count": 5
+        },
+        {
+          "name": "sirkitree",
+          "count": 5
+        },
+        {
+          "name": "Chris Ross",
+          "count": 4
+        },
+        {
+          "name": "Dave404",
+          "count": 4
+        },
+        {
+          "name": "Robbie Cartwright",
+          "count": 4
+        },
+        {
+          "name": "Duckrachnid Guy",
+          "count": 3
+        },
+        {
+          "name": "Jarlan Perez",
+          "count": 3
+        },
+        {
+          "name": "VR Day Minsk",
+          "count": 3
+        },
+        {
+          "name": "Vas Pupin",
+          "count": 3
+        },
+        {
+          "name": "matt bower",
+          "count": 3
+        },
+        {
+          "name": "Aaron Clifford",
+          "count": 2
+        },
+        {
+          "name": "Adam Marc Williams",
+          "count": 2
+        },
+        {
+          "name": "Anonymous",
+          "count": 2
+        },
+        {
+          "name": "Daniel Martel",
+          "count": 2
+        },
+        {
+          "name": "Dave Bolt",
+          "count": 2
+        },
+        {
+          "name": "David Jeffries",
+          "count": 2
+        },
+        {
+          "name": "GD MattArtz",
+          "count": 2
+        },
+        {
+          "name": "J",
+          "count": 2
+        },
+        {
+          "name": "James McCluskey",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "gpoly-scenes",
+      "source": "gpoly",
+      "nameTr": "Sahneler",
+      "nameEn": "Scenes",
+      "fullTr": "Scenes (Sahneler)",
+      "count": 474,
+      "glbCount": 474,
+      "subcategories": [
+        {
+          "name": "Poly by Google",
+          "count": 167
+        },
+        {
+          "name": "Alex “SAFFY” Safayan",
+          "count": 15
+        },
+        {
+          "name": "Jarlan Perez",
+          "count": 15
+        },
+        {
+          "name": "Ian MacGillivray",
+          "count": 12
+        },
+        {
+          "name": "Danny Bittman",
+          "count": 11
+        },
+        {
+          "name": "Thomas DR",
+          "count": 8
+        },
+        {
+          "name": "Thomas de Rivaz",
+          "count": 7
+        },
+        {
+          "name": "sirkitree",
+          "count": 7
+        },
+        {
+          "name": "Anonymous",
+          "count": 6
+        },
+        {
+          "name": "Adrian Hon",
+          "count": 5
+        },
+        {
+          "name": "Don Carson",
+          "count": 5
+        },
+        {
+          "name": "Aimé Tribolet",
+          "count": 4
+        },
+        {
+          "name": "Alan Zimmerman",
+          "count": 4
+        },
+        {
+          "name": "Rodrigo Koshino",
+          "count": 4
+        },
+        {
+          "name": "Aaron Clifford",
+          "count": 3
+        },
+        {
+          "name": "Alex Glidewell",
+          "count": 3
+        },
+        {
+          "name": "Jason Toff",
+          "count": 3
+        },
+        {
+          "name": "Scenes",
+          "count": 3
+        },
+        {
+          "name": "Adam Marc Williams",
+          "count": 2
+        },
+        {
+          "name": "Andy Wood",
+          "count": 2
+        },
+        {
+          "name": "Boneboys Boneboys",
+          "count": 2
+        },
+        {
+          "name": "CHVCK LEONE",
+          "count": 2
+        },
+        {
+          "name": "CJ Gammon",
+          "count": 2
+        },
+        {
+          "name": "Chris Ross",
+          "count": 2
+        },
+        {
+          "name": "Cormac White",
+          "count": 2
+        },
+        {
+          "name": "David Jeffries",
+          "count": 2
+        },
+        {
+          "name": "Grian Talamonti",
+          "count": 2
+        },
+        {
+          "name": "J",
+          "count": 2
+        },
+        {
+          "name": "Jens Kull",
+          "count": 2
+        },
+        {
+          "name": "Jim IIRT",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "gpoly-transport",
+      "source": "gpoly",
+      "nameTr": "Ulaşım & Araç",
+      "nameEn": "Transport",
+      "fullTr": "Transport (Ulaşım & Araç)",
+      "count": 464,
+      "glbCount": 464,
+      "subcategories": [
+        {
+          "name": "Poly by Google",
+          "count": 202
+        },
+        {
+          "name": "Aaron Clifford",
+          "count": 12
+        },
+        {
+          "name": "lovedoll",
+          "count": 12
+        },
+        {
+          "name": "Jeremy Eyring",
+          "count": 7
+        },
+        {
+          "name": "Alex “SAFFY” Safayan",
+          "count": 5
+        },
+        {
+          "name": "Pat Carbin",
+          "count": 5
+        },
+        {
+          "name": "Teh LaughingMan",
+          "count": 5
+        },
+        {
+          "name": "Jarlan Perez",
+          "count": 4
+        },
+        {
+          "name": "Adam Marc Williams",
+          "count": 3
+        },
+        {
+          "name": "Alan Zimmerman",
+          "count": 3
+        },
+        {
+          "name": "Brian Hockenmaier",
+          "count": 3
+        },
+        {
+          "name": "Clint Chilcott",
+          "count": 3
+        },
+        {
+          "name": "Marion Jensen",
+          "count": 3
+        },
+        {
+          "name": "Michał Perzak",
+          "count": 3
+        },
+        {
+          "name": "Paul Spooner",
+          "count": 3
+        },
+        {
+          "name": "Rick Companje",
+          "count": 3
+        },
+        {
+          "name": "Transport",
+          "count": 3
+        },
+        {
+          "name": "Zaw Imagineering",
+          "count": 3
+        },
+        {
+          "name": "Adrian Hon",
+          "count": 2
+        },
+        {
+          "name": "Anonymous",
+          "count": 2
+        },
+        {
+          "name": "Boneboys Boneboys",
+          "count": 2
+        },
+        {
+          "name": "Bruno Oliveira",
+          "count": 2
+        },
+        {
+          "name": "Cheryl Fong",
+          "count": 2
+        },
+        {
+          "name": "Chris Ross",
+          "count": 2
+        },
+        {
+          "name": "Correia Antunes",
+          "count": 2
+        },
+        {
+          "name": "Derek Hall",
+          "count": 2
+        },
+        {
+          "name": "Eric Smith",
+          "count": 2
+        },
+        {
+          "name": "Eric Wilson",
+          "count": 2
+        },
+        {
+          "name": "Jair Trejo",
+          "count": 2
+        },
+        {
+          "name": "Jason Toff",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "gpoly-art",
+      "source": "gpoly",
+      "nameTr": "Sanat",
+      "nameEn": "Art",
+      "fullTr": "Art (Sanat)",
+      "count": 391,
+      "glbCount": 391,
+      "subcategories": [
+        {
+          "name": "Paul Michael",
+          "count": 41
+        },
+        {
+          "name": "VR XRTIST",
+          "count": 21
+        },
+        {
+          "name": "N F",
+          "count": 14
+        },
+        {
+          "name": "Dmitry Vrubel",
+          "count": 11
+        },
+        {
+          "name": "Thomas de Rivaz",
+          "count": 10
+        },
+        {
+          "name": "VR HKACE",
+          "count": 8
+        },
+        {
+          "name": "lovedoll",
+          "count": 7
+        },
+        {
+          "name": "Anonymous",
+          "count": 6
+        },
+        {
+          "name": "Arabic4u App",
+          "count": 6
+        },
+        {
+          "name": "Godfrey Meyer (Boomboxhead)",
+          "count": 6
+        },
+        {
+          "name": "John Doe",
+          "count": 6
+        },
+        {
+          "name": "Max SMoke",
+          "count": 5
+        },
+        {
+          "name": "Jarlan Perez",
+          "count": 4
+        },
+        {
+          "name": "Mike",
+          "count": 4
+        },
+        {
+          "name": "Poly by Google",
+          "count": 4
+        },
+        {
+          "name": "Ronen Horovitz",
+          "count": 4
+        },
+        {
+          "name": "Zach DeBord",
+          "count": 4
+        },
+        {
+          "name": "Ben Mitchell",
+          "count": 3
+        },
+        {
+          "name": "Danny Bittman",
+          "count": 3
+        },
+        {
+          "name": "Don Whitaker",
+          "count": 3
+        },
+        {
+          "name": "Poly Poly",
+          "count": 3
+        },
+        {
+          "name": "Premios IPEL",
+          "count": 3
+        },
+        {
+          "name": "Rayden Smiles",
+          "count": 3
+        },
+        {
+          "name": "Tim Nguyen",
+          "count": 3
+        },
+        {
+          "name": "matt Ostromvr",
+          "count": 3
+        },
+        {
+          "name": "sirkitree",
+          "count": 3
+        },
+        {
+          "name": "xalita pinto",
+          "count": 3
+        },
+        {
+          "name": "Art",
+          "count": 2
+        },
+        {
+          "name": "Daye Kassie",
+          "count": 2
+        },
+        {
+          "name": "Grayson Jacey",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "gpoly-culture",
+      "source": "gpoly",
+      "nameTr": "Kültür, Bilim & Tarih",
+      "nameEn": "Culture, Science & History",
+      "fullTr": "Culture, Science & History (Kültür, Bilim & Tarih)",
+      "count": 98,
+      "glbCount": 98,
+      "subcategories": [
+        {
+          "name": "CorporacionSIPAH",
+          "count": 7
+        },
+        {
+          "name": "spacedogs",
+          "count": 3
+        },
+        {
+          "name": "Andrew Hosmanek",
+          "count": 2
+        },
+        {
+          "name": "Arthur Olson",
+          "count": 2
+        },
+        {
+          "name": "Azrail XIII",
+          "count": 2
+        },
+        {
+          "name": "Conor Forker",
+          "count": 2
+        },
+        {
+          "name": "Mark Creasy",
+          "count": 2
+        },
+        {
+          "name": "Nathan DiPietro",
+          "count": 2
+        },
+        {
+          "name": "Paul Spooner",
+          "count": 2
+        },
+        {
+          "name": "Tecno Latinx",
+          "count": 2
+        },
+        {
+          "name": "evert klaseboer",
+          "count": 2
+        },
+        {
+          "name": "sugamo",
+          "count": 2
+        },
+        {
+          "name": "A M",
+          "count": 1
+        },
+        {
+          "name": "ANA LUCIA TAIPICURI MAMANI",
+          "count": 1
+        },
+        {
+          "name": "Adriano Farina",
+          "count": 1
+        },
+        {
+          "name": "Alejandro Asenjo",
+          "count": 1
+        },
+        {
+          "name": "Alejandro Ybarra Quintero",
+          "count": 1
+        },
+        {
+          "name": "Alex OviumFrost",
+          "count": 1
+        },
+        {
+          "name": "Alex Yeh",
+          "count": 1
+        },
+        {
+          "name": "Anthony Lukas Redgrave",
+          "count": 1
+        },
+        {
+          "name": "Aya Kawa",
+          "count": 1
+        },
+        {
+          "name": "Brady kills the millennials",
+          "count": 1
+        },
+        {
+          "name": "C. Müller",
+          "count": 1
+        },
+        {
+          "name": "Caity Stockstell",
+          "count": 1
+        },
+        {
+          "name": "Chandan Dharwal",
+          "count": 1
+        },
+        {
+          "name": "Cody Stricker",
+          "count": 1
+        },
+        {
+          "name": "Cosotas Inc. Tolima",
+          "count": 1
+        },
+        {
+          "name": "David Hutchinson",
+          "count": 1
+        },
+        {
+          "name": "Derky Sprawl",
+          "count": 1
+        },
+        {
+          "name": "Elliott Richmond",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "objv-architecture",
+      "source": "objaverse",
+      "nameTr": "Mimari & Mekan",
+      "nameEn": "Architecture & Places",
+      "fullTr": "Architecture & Places (Mimari & Mekan)",
+      "count": 956,
+      "glbCount": 956,
+      "subcategories": [
+        {
+          "name": "Architecture",
+          "count": 887
+        },
+        {
+          "name": "Places Travel",
+          "count": 69
+        }
+      ]
+    },
+    {
+      "id": "objv-characters",
+      "source": "objaverse",
+      "nameTr": "Karakter & Yaratık",
+      "nameEn": "Characters & Creatures",
+      "fullTr": "Characters & Creatures (Karakter & Yaratık)",
+      "count": 943,
+      "glbCount": 943,
+      "subcategories": [
+        {
+          "name": "Characters Creatures",
+          "count": 914
+        },
+        {
+          "name": "People",
+          "count": 29
+        }
+      ]
+    },
+    {
+      "id": "objv-other",
+      "source": "objaverse",
+      "nameTr": "Diğer",
+      "nameEn": "Other",
+      "fullTr": "Other (Diğer)",
+      "count": 601,
+      "glbCount": 601,
+      "subcategories": [
+        {
+          "name": "Other",
+          "count": 601
+        }
+      ]
+    },
+    {
+      "id": "objv-animals",
+      "source": "objaverse",
+      "nameTr": "Hayvanlar",
+      "nameEn": "Animals & Pets",
+      "fullTr": "Animals & Pets (Hayvanlar)",
+      "count": 513,
+      "glbCount": 513,
+      "subcategories": [
+        {
+          "name": "Animals Pets",
+          "count": 513
+        }
+      ]
+    },
+    {
+      "id": "objv-art",
+      "source": "objaverse",
+      "nameTr": "Sanat & Müzik",
+      "nameEn": "Art & Music",
+      "fullTr": "Art & Music (Sanat & Müzik)",
+      "count": 502,
+      "glbCount": 502,
+      "subcategories": [
+        {
+          "name": "Art Abstract",
+          "count": 491
+        },
+        {
+          "name": "Music",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "id": "objv-electronics",
+      "source": "objaverse",
+      "nameTr": "Elektronik & Cihaz",
+      "nameEn": "Electronics & Gadgets",
+      "fullTr": "Electronics & Gadgets (Elektronik & Cihaz)",
+      "count": 469,
+      "glbCount": 469,
+      "subcategories": [
+        {
+          "name": "Electronics Gadgets",
+          "count": 469
+        }
+      ]
+    },
+    {
+      "id": "objv-vehicles",
+      "source": "objaverse",
+      "nameTr": "Araçlar",
+      "nameEn": "Cars & Vehicles",
+      "fullTr": "Cars & Vehicles (Araçlar)",
+      "count": 432,
+      "glbCount": 432,
+      "subcategories": [
+        {
+          "name": "Cars Vehicles",
+          "count": 432
+        }
+      ]
+    },
+    {
+      "id": "objv-science",
+      "source": "objaverse",
+      "nameTr": "Bilim, Tarih & Spor",
+      "nameEn": "Science, History & Sports",
+      "fullTr": "Science, History & Sports (Bilim, Tarih & Spor)",
+      "count": 350,
+      "glbCount": 350,
+      "subcategories": [
+        {
+          "name": "Science Technology",
+          "count": 183
+        },
+        {
+          "name": "Cultural Heritage History",
+          "count": 137
+        },
+        {
+          "name": "Sports Fitness",
+          "count": 23
+        },
+        {
+          "name": "News Politics",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "objv-furniture",
+      "source": "objaverse",
+      "nameTr": "Mobilya & Ev",
+      "nameEn": "Furniture & Home",
+      "fullTr": "Furniture & Home (Mobilya & Ev)",
+      "count": 347,
+      "glbCount": 347,
+      "subcategories": [
+        {
+          "name": "Furniture Home",
+          "count": 347
+        }
+      ]
+    },
+    {
+      "id": "objv-weapons",
+      "source": "objaverse",
+      "nameTr": "Silah & Askeri",
+      "nameEn": "Weapons & Military",
+      "fullTr": "Weapons & Military (Silah & Askeri)",
+      "count": 260,
+      "glbCount": 260,
+      "subcategories": [
+        {
+          "name": "Weapons Military",
+          "count": 260
+        }
+      ]
+    },
+    {
+      "id": "objv-nature",
+      "source": "objaverse",
+      "nameTr": "Doğa & Bitki",
+      "nameEn": "Nature & Plants",
+      "fullTr": "Nature & Plants (Doğa & Bitki)",
+      "count": 249,
+      "glbCount": 249,
+      "subcategories": [
+        {
+          "name": "Nature Plants",
+          "count": 249
+        }
+      ]
+    },
+    {
+      "id": "objv-fashion",
+      "source": "objaverse",
+      "nameTr": "Moda & Stil",
+      "nameEn": "Fashion & Style",
+      "fullTr": "Fashion & Style (Moda & Stil)",
+      "count": 200,
+      "glbCount": 200,
+      "subcategories": [
+        {
+          "name": "Fashion Style",
+          "count": 200
+        }
+      ]
+    },
+    {
+      "id": "objv-food",
+      "source": "objaverse",
+      "nameTr": "Gıda & İçecek",
+      "nameEn": "Food & Drink",
+      "fullTr": "Food & Drink (Gıda & İçecek)",
+      "count": 193,
+      "glbCount": 193,
+      "subcategories": [
+        {
+          "name": "Food Drink",
+          "count": 193
+        }
+      ]
     }
   ],
   "sources": [
@@ -2907,6 +5180,63 @@
       "glbBaseUrl": "https://huggingface.co/datasets/codepawl/scanned-objects-glb/resolve/main/",
       "thumbBaseUrl": "https://huggingface.co/datasets/codepawl/scanned-objects-glb/resolve/main/",
       "engineBaseUrl": "https://huggingface.co/datasets/codepawl/scanned-objects-glb/resolve/main/",
+      "opaqueThumb": true,
+      "federated": true
+    },
+    {
+      "id": "abo",
+      "nameTr": "Amazon Berkeley Objects (CC BY 4.0)",
+      "nameEn": "Amazon Berkeley Objects (CC BY 4.0)",
+      "shortName": "Amazon ABO",
+      "mobileShortName": "ABO",
+      "idPrefix": "abo__",
+      "license": "CC-BY-4.0",
+      "count": 7953,
+      "glbBytes": 0,
+      "catalogFile": "/data/catalog.abo.json",
+      "repoUrl": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html",
+      "glbRepoUrl": "https://huggingface.co/datasets/codepawl/abo-glb",
+      "glbBaseUrl": "https://huggingface.co/datasets/codepawl/abo-glb/resolve/main/",
+      "thumbBaseUrl": "https://huggingface.co/datasets/codepawl/abo-glb/resolve/main/",
+      "engineBaseUrl": "https://huggingface.co/datasets/codepawl/abo-glb/resolve/main/",
+      "opaqueThumb": true,
+      "federated": true
+    },
+    {
+      "id": "gpoly",
+      "nameTr": "Google Poly Arşivi (CC BY 3.0)",
+      "nameEn": "Google Poly Archive (CC BY 3.0)",
+      "shortName": "Google Poly",
+      "mobileShortName": "Poly",
+      "idPrefix": "gpoly__",
+      "license": "CC-BY-3.0",
+      "count": 9971,
+      "glbBytes": 0,
+      "catalogFile": "/data/catalog.gpoly.json",
+      "repoUrl": "https://polygone.art/",
+      "glbRepoUrl": "https://huggingface.co/datasets/codepawl/google-poly-glb",
+      "glbBaseUrl": "https://huggingface.co/datasets/codepawl/google-poly-glb/resolve/main/",
+      "thumbBaseUrl": "https://huggingface.co/datasets/codepawl/google-poly-glb/resolve/main/",
+      "engineBaseUrl": "https://huggingface.co/datasets/codepawl/google-poly-glb/resolve/main/",
+      "opaqueThumb": true,
+      "federated": true
+    },
+    {
+      "id": "objaverse",
+      "nameTr": "Objaverse Clean (CC BY 4.0 / CC0)",
+      "nameEn": "Objaverse Clean (CC BY 4.0 / CC0)",
+      "shortName": "Objaverse",
+      "mobileShortName": "Objv",
+      "idPrefix": "objv__",
+      "license": "CC-BY-4.0",
+      "count": 6015,
+      "glbBytes": 0,
+      "catalogFile": "/data/catalog.objaverse.json",
+      "repoUrl": "https://objaverse.allenai.org/",
+      "glbRepoUrl": "https://huggingface.co/datasets/codepawl/objaverse-clean-glb",
+      "glbBaseUrl": "https://huggingface.co/datasets/codepawl/objaverse-clean-glb/resolve/main/",
+      "thumbBaseUrl": "https://huggingface.co/datasets/codepawl/objaverse-clean-glb/resolve/main/",
+      "engineBaseUrl": "https://huggingface.co/datasets/codepawl/objaverse-clean-glb/resolve/main/",
       "opaqueThumb": true,
       "federated": true
     }

@@ -11,7 +11,7 @@ export const TRANSLATIONS = {
     skipToContent: 'Kataloğa geç',
     brandTitle: 'ATELIER',
     brandMarkSuffix: '3D',
-    docTitleDefault: 'ATELIER 3D — 13.795 Açık Kaynak 3D Model Stüdyosu',
+    docTitleDefault: 'ATELIER 3D — 37.734 Açık Kaynak 3D Model Stüdyosu',
     themeLight: 'Açık tema',
     themeDark: 'Koyu tema',
     commandSearchPlaceholder: 'Model, kaynak, CC0 veya paket ara…',
@@ -33,7 +33,7 @@ export const TRANSLATIONS = {
     licenseAll: 'Tümü',
     licenseCc0: 'CC0 · Kamu Malı',
     licenseCc0Short: 'CC0',
-    licenseCcBy: 'CC BY 4.0',
+    licenseCcBy: 'CC BY 3.0 / 4.0',
     licenseCcByShort: 'CC BY',
     animatedOnlyLabel: 'Animasyonlu 3D',
     animationClipLabel: 'Animasyon klibi',
@@ -64,20 +64,20 @@ export const TRANSLATIONS = {
     aboutTooltip: 'Hakkında & Lisans',
     aboutTitle: 'ATELIER 3D Hakkında',
     aboutLead:
-      'Yedi açık kaynak 3D arşivini (NVIDIA SimReady, Kenney 3D, Smithsonian Open Access 3D, Quaternius 3D, Poly Haven, NASA 3D Resources ve Google Scanned Objects) tek bir ferah stüdyoda birleştiren, 13.795 modelin tamamını canlı WebGL ile inceleyebileceğiniz katalog.',
+      'On açık kaynak 3D arşivini (NVIDIA SimReady, Kenney 3D, Smithsonian Open Access 3D, Quaternius 3D, Poly Haven, NASA 3D Resources, Google Scanned Objects, Amazon Berkeley Objects, Google Poly ve Objaverse Clean) tek bir ferah stüdyoda birleştiren, 37.734 modelin tamamını canlı WebGL ile inceleyebileceğiniz katalog.',
     aboutUsageTitle: 'Nasıl Kullanılır?',
     aboutUsageBlender: 'Blender / Unity / Unreal / Godot',
     aboutUsageBlenderDesc:
-      'Hafif web GLB veya Kenney/Smithsonian/Quaternius/NASA/Google GSO için düz (Meshopt\'suz) Engine GLB indirin.',
+      'Hafif web GLB veya SimReady/Poly Haven dışındaki federe ve yerel arşivlerde düz (Meshopt\'suz) Engine GLB indirin.',
     aboutUsageWeb: 'Web / Three.js / model-viewer / MCP',
     aboutUsageWebDesc:
       'İnceleyici içinden Three.js, R3F ve HTML kodunu kopyalayın; AI ajanları için /api/mcp ve /llms.txt uç noktalarını kullanın.',
     aboutUsageUsd: 'Ham OpenUSD & CC0 Arşivleri',
     aboutUsageUsdDesc:
-      'SimReady fizik paketleri (478,8 GB) Hugging Face üzerinde; Kenney, Smithsonian, Quaternius ve Poly Haven CC0 1.0, NASA ise kamu malı olarak sunulur.',
+      'SimReady fizik paketleri (478,8 GB) Hugging Face üzerinde; 9.516 model CC0 1.0 veya ABD kamu malı, diğerleri CC BY 3.0 / 4.0 kapsamındadır.',
     aboutLicenseTitle: 'Lisanslar & Atıf',
     aboutLicenseBody:
-      'NVIDIA SimReady ve Google Scanned Objects (GSO) varlıkları CC BY 4.0 lisansıyla atıf gerektirir. Kenney 3D, Smithsonian Open Access 3D, Quaternius 3D ve Poly Haven modelleri CC0 1.0; NASA 3D Resources ise ABD kamu malı kapsamındadır. Poly Haven API’sine ve codepawl/* açık WebGL GLB paketlerine teşekkürler; Smithsonian adı ve logosu marka hakkı kapsamındadır.',
+      'NVIDIA SimReady, Google GSO, Amazon ABO ve Objaverse Clean (CC0 işaretliler hariç) CC BY 4.0; Google Poly Arşivi CC BY 3.0 atıfı gerektirir. Kenney 3D, Smithsonian Open Access 3D, Quaternius 3D ve Poly Haven CC0 1.0; NASA 3D Resources ABD kamu malı kapsamındadır. Poly Haven API’sine ve codepawl/* açık WebGL GLB paketlerine teşekkürler; Smithsonian ve NASA marka hakları saklıdır.',
     aboutShortcutsTitle: 'Klavye Kısayolları',
     filtersLabel: 'Filtreler',
     closePanel: 'Paneli kapat',
@@ -202,7 +202,7 @@ export const TRANSLATIONS = {
     skipToContent: 'Skip to catalog',
     brandTitle: 'ATELIER',
     brandMarkSuffix: '3D',
-    docTitleDefault: 'ATELIER 3D — 13,795 Open 3D Assets (SimReady + CC0 + NASA)',
+    docTitleDefault: 'ATELIER 3D — 37,734 Open 3D Assets (10 Archives + Live WebGL)',
     themeLight: 'Light theme',
     themeDark: 'Dark theme',
     commandSearchPlaceholder: 'Search model, source, CC0, or kit…',
@@ -224,7 +224,7 @@ export const TRANSLATIONS = {
     licenseAll: 'All',
     licenseCc0: 'CC0 Public Domain',
     licenseCc0Short: 'CC0',
-    licenseCcBy: 'CC BY 4.0',
+    licenseCcBy: 'CC BY 3.0 / 4.0',
     licenseCcByShort: 'CC BY',
     animatedOnlyLabel: 'Animated 3D',
     animationClipLabel: 'Animation clip',
@@ -255,20 +255,20 @@ export const TRANSLATIONS = {
     aboutTooltip: 'About & License',
     aboutTitle: 'About ATELIER 3D',
     aboutLead:
-      'A unified monochrome web studio for browsing 13,795 open-source 3D assets across NVIDIA SimReady, Kenney 3D, Smithsonian Open Access 3D, Quaternius 3D, Poly Haven, NASA 3D Resources, and Google Scanned Objects — all live in WebGL.',
+      'A unified monochrome web studio for browsing 37,734 open-source 3D assets across 10 archives: NVIDIA SimReady, Kenney 3D, Smithsonian Open Access 3D, Quaternius 3D, Poly Haven, NASA 3D Resources, Google Scanned Objects, Amazon Berkeley Objects, Google Poly, and Objaverse Clean — all live in WebGL.',
     aboutUsageTitle: 'How to Use',
     aboutUsageBlender: 'Blender / Unity / Unreal / Godot',
     aboutUsageBlenderDesc:
-      'Download lightweight Web GLB directly, or plain Engine GLB (no meshopt) for Kenney, Smithsonian, Quaternius, NASA & Google GSO.',
+      'Download lightweight Web GLB directly, or plain Engine GLB (no meshopt) for Kenney, Smithsonian, Quaternius, NASA, GSO, ABO, Google Poly & Objaverse.',
     aboutUsageWeb: 'Web / Three.js / model-viewer / MCP',
     aboutUsageWebDesc:
       'Copy Three.js, R3F, or HTML snippets from the inspector, or connect AI agents via /api/mcp and /llms.txt.',
     aboutUsageUsd: 'Raw OpenUSD & CC0 Archives',
     aboutUsageUsdDesc:
-      'SimReady physics zips (478.8 GB) stay on Hugging Face; Kenney, Smithsonian, Quaternius & Poly Haven are CC0 1.0, and NASA is US Public Domain.',
+      'SimReady physics zips (478.8 GB) stay on Hugging Face; 9,516 assets are CC0 1.0 or US Public Domain, while others use CC BY 3.0 / 4.0.',
     aboutLicenseTitle: 'Licenses & Attribution',
     aboutLicenseBody:
-      'NVIDIA SimReady and Google Scanned Objects (GSO) require CC BY 4.0 attribution. Kenney 3D, Smithsonian Open Access 3D, Quaternius 3D, and Poly Haven are CC0 1.0 (Public Domain), and NASA 3D Resources follow NASA media usage guidelines. Credits to the Poly Haven API and codepawl/* WebGL GLB packs. Not endorsed by the Smithsonian Institution.',
+      'NVIDIA SimReady, Google GSO, Amazon ABO, and Objaverse Clean (except 39 CC0 items) require CC BY 4.0 attribution; Google Poly Archive requires CC BY 3.0. Kenney 3D, Smithsonian Open Access 3D, Quaternius 3D, and Poly Haven are CC0 1.0 (Public Domain), and NASA 3D Resources follow NASA media usage guidelines. Credits to the Poly Haven API and codepawl/* WebGL GLB packs.',
     aboutShortcutsTitle: 'Keyboard Shortcuts',
     filtersLabel: 'Filters',
     closePanel: 'Close panel',
@@ -460,6 +460,20 @@ export function buildAssetAttribution(asset: CatalogAsset): string {
   if (src === 'gso') {
     const url = asset.sourceUrl || 'https://huggingface.co/datasets/codepawl/scanned-objects-glb';
     return `"${asset.title}" from Google Scanned Objects (${url}), CC BY 4.0 (Copyright 2020 Google LLC). Web GLB via codepawl/scanned-objects-glb.`;
+  }
+  if (src === 'abo') {
+    const brand = asset.author ? ` (${asset.author})` : '';
+    return `"${asset.title}"${brand} from Amazon Berkeley Objects (https://amazon-berkeley-objects.s3.amazonaws.com/index.html), CC BY 4.0. Web GLB via codepawl/abo-glb.`;
+  }
+  if (src === 'gpoly') {
+    const author = asset.author ? ` by ${asset.author}` : '';
+    const url = asset.sourceUrl || 'https://polygone.art/';
+    return `"${asset.title}"${author} from Google Poly Archive (${url}), CC BY 3.0. Web GLB via codepawl/google-poly-glb.`;
+  }
+  if (src === 'objaverse') {
+    const author = asset.author ? ` by ${asset.author}` : '';
+    const url = asset.sourceUrl || 'https://objaverse.allenai.org/';
+    return `"${asset.title}"${author} via Objaverse Clean (${url}), ${lic}. Web GLB via codepawl/objaverse-clean-glb.`;
   }
   if (src === 'simready') {
     return buildAttributionText(asset.id, asset.hasGlb);

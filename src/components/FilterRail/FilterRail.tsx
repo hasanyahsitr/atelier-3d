@@ -11,6 +11,7 @@ import type {
   SourceFilter,
   StatusFilter,
 } from '../../types/catalog';
+import { formatLicenseShort, getSourceMobileShortLabel } from '../../utils/media';
 import { attachLightDismissFallback, closeTopLayer } from '../../utils/topLayer';
 import { handleSpaLinkClick } from '../../utils/navigation';
 import './FilterRail.css';
@@ -148,12 +149,7 @@ export function FilterRail({
               </li>
               {meta.sources.map((src) => {
                 const active = source === src.id;
-                const tag =
-                  src.license === 'Public-Domain'
-                    ? 'PD'
-                    : src.license === 'CC0-1.0'
-                      ? 'CC0'
-                      : 'CC BY';
+                const tag = formatLicenseShort(src.license);
                 const fullName = lang === 'tr' ? src.nameTr : src.nameEn;
                 const shortLabel = src.shortName ?? fullName;
                 return (
@@ -258,16 +254,20 @@ export function FilterRail({
             {visibleCategories.map((cat) => {
               const isSelected = catId === cat.id;
               const label = lang === 'tr' ? cat.nameTr : cat.nameEn;
+              const catSrc = cat.source ?? 'simready';
               return (
                 <li key={cat.id}>
                   <button
                     type="button"
                     className={`rail-item ${isSelected ? 'is-active' : ''}`}
                     aria-current={isSelected ? 'true' : undefined}
-                    title={`${cat.id} · ${label}`}
+                    title={`${cat.id} · ${label} (${catSrc})`}
                     onClick={() => handleCatSelect(cat.id)}
                   >
                     <span className="rail-item-label">{label}</span>
+                    {source === 'all' && (
+                      <span className="rail-micro-tag">{getSourceMobileShortLabel(catSrc)}</span>
+                    )}
                     <span className="rail-item-count">{formatNumber(cat.count, lang)}</span>
                   </button>
 
@@ -381,7 +381,7 @@ export function FilterRail({
       <footer className="rail-footer">
         <div className="rail-footer-line">
           <span>{t.footerSource}</span>
-          <span>{t.heroArchivesCount(meta?.sources?.length ?? 7)}</span>
+          <span>{t.heroArchivesCount(meta?.sources?.length ?? 10)}</span>
         </div>
         <div className="rail-footer-line">
           <span>{t.footerConverted}</span>

@@ -3,6 +3,7 @@ import { Check, Copy, Download, FileArchive, Loader2, Trash2, X } from 'lucide-r
 import { buildAssetAttribution, formatBytes, TRANSLATIONS } from '../../i18n/translations';
 import type { CatalogAsset, Lang } from '../../types/catalog';
 import {
+  formatLicenseShort,
   getAssetLicense,
   getAssetPrimaryBytes,
   getAssetSource,
@@ -316,7 +317,7 @@ export function CollectionDrawer({
               >
                 <span className="drawer-item-title">{item.title}</span>
                 <span className="drawer-item-meta">
-                  {getAssetLicense(item) === 'CC0-1.0' ? 'CC0' : 'CC BY'} ·{' '}
+                  {formatLicenseShort(getAssetLicense(item))} ·{' '}
                   {formatBytes(getAssetPrimaryBytes(item), lang)}
                 </span>
               </button>

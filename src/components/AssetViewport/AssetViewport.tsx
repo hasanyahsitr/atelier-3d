@@ -139,10 +139,10 @@ export function AssetViewport({
       ? getSourceShortLabel(source)
       : t.allCategories;
 
-  const totalAssets = meta?.totals.assets ?? 13795;
-  const cc0Count = meta?.totals.cc0Count ?? 9477;
-  const animatedCount = meta?.totals.animatedCount ?? 298;
-  const sourceCount = meta?.sources?.length ?? 7;
+  const totalAssets = meta?.totals.assets ?? 37734;
+  const cc0Count = meta?.totals.cc0Count ?? 9516;
+  const animatedCount = meta?.totals.animatedCount ?? 952;
+  const sourceCount = meta?.sources?.length ?? 10;
 
   return (
     <main

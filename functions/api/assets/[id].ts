@@ -1,10 +1,9 @@
 import {
   corsPreflight,
   enrichAsset,
+  findAssetById,
   getMeta,
-  getShard,
   jsonResponse,
-  sourceFromAssetId,
   type PagesContext,
 } from '../_catalog';
 
@@ -22,9 +21,7 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
   try {
     const origin = new URL(context.request.url).origin;
     const meta = await getMeta(context.env, origin);
-    const src = sourceFromAssetId(assetId, meta);
-    const rows = await getShard(context.env, origin, meta, src);
-    const found = rows.find((r) => r.id === assetId);
+    const found = await findAssetById(context.env, origin, meta, assetId);
     if (!found) {
       return jsonResponse({ error: 'Asset not found', id: assetId }, 404, 60);
     }

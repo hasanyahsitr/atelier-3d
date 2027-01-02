@@ -170,6 +170,33 @@ export function InfoDialog({ isOpen, lang, onClose }: InfoDialogProps) {
               <ExternalLink size={12} aria-hidden="true" />
             </a>
             <a
+              href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary btn-compact"
+            >
+              <span>Amazon ABO (CC BY 4.0)</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+            <a
+              href="https://polygone.art/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary btn-compact"
+            >
+              <span>Google Poly (CC BY 3.0)</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+            <a
+              href="https://objaverse.allenai.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary btn-compact"
+            >
+              <span>Objaverse Clean (CC BY / CC0)</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+            <a
               href="https://huggingface.co/codepawl"
               target="_blank"
               rel="noopener noreferrer"

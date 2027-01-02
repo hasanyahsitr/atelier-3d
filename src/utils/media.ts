@@ -26,6 +26,9 @@ const SHORT_LABEL_FALLBACK: Record<string, string> = {
   polyhaven: 'Poly Haven',
   nasa: 'NASA 3D',
   gso: 'Google GSO',
+  abo: 'Amazon ABO',
+  gpoly: 'Google Poly',
+  objaverse: 'Objaverse',
 };
 
 const MOBILE_LABEL_FALLBACK: Record<string, string> = {
@@ -36,6 +39,9 @@ const MOBILE_LABEL_FALLBACK: Record<string, string> = {
   polyhaven: 'PH',
   nasa: 'NASA',
   gso: 'GSO',
+  abo: 'ABO',
+  gpoly: 'Poly',
+  objaverse: 'Objv',
 };
 
 export function setCatalogEndpoints(endpoints: CatalogEndpoints): void {
@@ -98,7 +104,10 @@ export function hasOpaqueThumb(source: AssetSource): boolean {
     source === 'smithsonian' ||
     source === 'quaternius' ||
     source === 'nasa' ||
-    source === 'gso'
+    source === 'gso' ||
+    source === 'abo' ||
+    source === 'gpoly' ||
+    source === 'objaverse'
   );
 }
 
@@ -204,7 +213,13 @@ export function getEngineGlbUrl(asset: CatalogAsset): string | null {
             ? 'https://huggingface.co/datasets/codepawl/nasa-3d-glb/resolve/main/'
             : src === 'gso'
               ? 'https://huggingface.co/datasets/codepawl/scanned-objects-glb/resolve/main/'
-              : '');
+              : src === 'abo'
+                ? 'https://huggingface.co/datasets/codepawl/abo-glb/resolve/main/'
+                : src === 'gpoly'
+                  ? 'https://huggingface.co/datasets/codepawl/google-poly-glb/resolve/main/'
+                  : src === 'objaverse'
+                    ? 'https://huggingface.co/datasets/codepawl/objaverse-clean-glb/resolve/main/'
+                    : '');
   if (!base) return null;
   return `${base.replace(/\/+$/, '')}/${asset.enginePath.replace(/^\/+/, '')}`;
 }
@@ -220,7 +235,11 @@ export function getCollisionGlbUrl(asset: CatalogAsset): string | null {
       ? 'https://huggingface.co/datasets/codepawl/smithsonian-3d-glb/resolve/main/'
       : src === 'nasa'
         ? 'https://huggingface.co/datasets/codepawl/nasa-3d-glb/resolve/main/'
-        : '');
+        : src === 'gpoly'
+          ? 'https://huggingface.co/datasets/codepawl/google-poly-glb/resolve/main/'
+          : src === 'objaverse'
+            ? 'https://huggingface.co/datasets/codepawl/objaverse-clean-glb/resolve/main/'
+            : '');
   if (!base) return null;
   return `${base.replace(/\/+$/, '')}/${asset.collisionPath.replace(/^\/+/, '')}`;
 }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   AssetSource,
   CatalogAsset,
@@ -6,22 +6,14 @@ import type {
   Density,
   Lang,
   LicenseFilter,
+  LicenseId,
   SortMode,
   SourceFilter,
   StatusFilter,
   Theme,
   ViewMode,
 } from '../types/catalog';
-import {
-  getAssetLicense,
-  getAssetPrimaryBytes,
-  getAssetSource,
-  getSourceShortLabel,
-  isCcByLicense,
-  isPublicDomainLicense,
-  setCatalogEndpoints,
-  setCatalogSources,
-} from '../utils/media';
+import { setCatalogEndpoints, setCatalogSources } from '../utils/media';
 import { runViewTransition } from '../utils/topLayer';
 
 const STORAGE_COLLECTION_KEY = 'simready_collection_v1';
@@ -29,8 +21,84 @@ const STORAGE_LANG_KEY = 'atelier_lang_v4';
 const STORAGE_THEME_KEY = 'atelier_theme_v4';
 const STORAGE_DENSITY_KEY = 'atelier_density_v4';
 const STORAGE_VIEW_KEY = 'atelier_view_v4';
-const CATALOG_VERSION = 'v8-federated';
+const CATALOG_VERSION = 'v9-federated';
+const PROD_ORIGIN = 'https://atelier.hasanyahsi.com';
 export const PAGE_SIZE = 60;
+
+interface ApiAssetPayload {
+  id: string;
+  title: string;
+  source: AssetSource;
+  license: LicenseId;
+  catId: string;
+  sub: string;
+  hasGlb?: boolean;
+  author?: string | null;
+  tris?: number | null;
+  dims?: [number, number, number] | null;
+  glbBytes?: number;
+  engineBytes?: number | null;
+  zipBytes?: number | null;
+  srcBytes?: number | null;
+  sha256?: string | null;
+  animated?: boolean;
+  rigged?: boolean;
+  review?: boolean;
+  clips?: string[];
+  glbUrl?: string | null;
+  thumbUrl?: string | null;
+  engineGlbUrl?: string | null;
+  collisionGlbUrl?: string | null;
+  sourceUrl?: string | null;
+}
+
+interface ApiSearchPayload {
+  total: number;
+  limit: number;
+  offset: number;
+  items: ApiAssetPayload[];
+}
+
+function rewriteApiOrigin(url: string | null | undefined): string | undefined {
+  if (!url) return undefined;
+  if (
+    typeof window !== 'undefined' &&
+    window.location.origin !== PROD_ORIGIN &&
+    url.startsWith(`${PROD_ORIGIN}/api/`)
+  ) {
+    return url.slice(PROD_ORIGIN.length);
+  }
+  return url;
+}
+
+function apiItemToCatalogAsset(item: ApiAssetPayload): CatalogAsset {
+  return {
+    id: item.id,
+    title: item.title,
+    catId: item.catId,
+    sub: item.sub,
+    source: item.source,
+    license: item.license,
+    glbPath: rewriteApiOrigin(item.glbUrl),
+    thumbPath: rewriteApiOrigin(item.thumbUrl),
+    enginePath: item.engineGlbUrl ?? undefined,
+    collisionPath: item.collisionGlbUrl ?? undefined,
+    dims: item.dims ?? undefined,
+    glbBytes: item.glbBytes || undefined,
+    engineBytes: item.engineBytes ?? undefined,
+    zipBytes: item.zipBytes ?? undefined,
+    srcBytes: item.srcBytes ?? undefined,
+    sha256: item.sha256 ?? undefined,
+    sourceUrl: item.sourceUrl ?? undefined,
+    author: item.author ?? undefined,
+    tris: item.tris ?? undefined,
+    animated: Boolean(item.animated),
+    rigged: Boolean(item.rigged),
+    review: Boolean(item.review),
+    clips: item.clips && item.clips.length > 0 ? item.clips : undefined,
+    hasGlb: item.hasGlb !== undefined ? item.hasGlb : Boolean(item.glbUrl),
+  };
+}
 
 function readUrlLang(): Lang | null {
   const sp = new URLSearchParams(window.location.search);
@@ -128,37 +196,19 @@ function readUrlParams() {
   };
 }
 
-function interleaveAssets(lists: CatalogAsset[][], heroIds: string[]): CatalogAsset[] {
-  const byId = new Map<string, CatalogAsset>();
-  for (const list of lists) {
-    for (const item of list) byId.set(item.id, item);
-  }
-  const used = new Set<string>();
-  const out: CatalogAsset[] = [];
-  for (const hid of heroIds) {
-    const hero = byId.get(hid);
-    if (hero && !used.has(hid)) {
-      out.push(hero);
-      used.add(hid);
-    }
-  }
-  const queues = lists.map((list) => list.filter((a) => !used.has(a.id)));
-  const maxLen = Math.max(0, ...queues.map((q) => q.length));
-  for (let i = 0; i < maxLen; i += 1) {
-    for (const q of queues) {
-      if (i < q.length) out.push(q[i]);
-    }
-  }
-  return out;
-}
-
 export function useCatalog() {
   const initial = useMemo(() => readUrlParams(), []);
 
   const [meta, setMeta] = useState<CatalogMeta | null>(null);
-  const [assets, setAssets] = useState<CatalogAsset[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [pageAssets, setPageAssets] = useState<CatalogAsset[]>([]);
+  const [filteredCount, setFilteredCount] = useState<number>(0);
+  const [initialLoading, setInitialLoading] = useState(true);
+  const [isFetching, setIsFetching] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [reloadTick, setReloadTick] = useState(0);
+
+  const assetCacheRef = useRef<Map<string, CatalogAsset>>(new Map());
+  const [cacheVersion, setCacheVersion] = useState(0);
 
   const [lang, setLangState] = useState<Lang>(() => readInitialLang());
   const [syncLangInUrl, setSyncLangInUrl] = useState<boolean>(initial.explicitLang);
@@ -177,11 +227,23 @@ export function useCatalog() {
   const [page, setPageState] = useState(initial.page);
   const [activeAssetId, setActiveAssetId] = useState<string | null>(initial.assetId);
   const [collectionIds, setCollectionIds] = useState<string[]>(() => readInitialCollection());
-  const [deepLinkJumped, setDeepLinkJumped] = useState(false);
 
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  const cacheAssets = useCallback((list: CatalogAsset[]) => {
+    if (list.length === 0) return;
+    let changed = false;
+    for (const item of list) {
+      if (!assetCacheRef.current.has(item.id)) {
+        changed = true;
+      }
+      assetCacheRef.current.set(item.id, item);
+    }
+    if (changed) {
+      setCacheVersion((v) => v + 1);
+    }
+  }, []);
+
+  // 1. Load compact meta.json once (~100 KB; zero multi-MB catalog shard downloads)
+  const loadMeta = useCallback(async () => {
     try {
       const metaRes = await fetch(`/data/meta.json?v=${CATALOG_VERSION}`);
       if (!metaRes.ok) {
@@ -194,47 +256,105 @@ export function useCatalog() {
       if (metaJson.sources && metaJson.sources.length > 0) {
         setCatalogSources(metaJson.sources);
       }
-
-      const sourceDefs =
-        metaJson.sources && metaJson.sources.length > 0
-          ? metaJson.sources
-          : [{ id: 'simready' as AssetSource, catalogFile: '/data/catalog.v1.json', license: 'CC-BY-4.0' as const }];
-
-      const shardLists = await Promise.all(
-        sourceDefs.map(async (s) => {
-          const res = await fetch(`${s.catalogFile}?v=${CATALOG_VERSION}`);
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status} (${s.catalogFile})`);
-          }
-          const rows = (await res.json()) as CatalogAsset[];
-          return rows.map((row) => ({
-            ...row,
-            source: row.source ?? s.id,
-            license: row.license ?? s.license,
-          }));
-        })
-      );
-
-      // Interleave shards dynamically in meta.sources order
-      const orderedLists: CatalogAsset[][] = shardLists.filter((list) => list.length > 0);
-
       setMeta(metaJson);
-      setAssets(interleaveAssets(orderedLists, metaJson.heroIds ?? []));
+      setFilteredCount((prev) => (prev > 0 ? prev : metaJson.totals.assets));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unknown error');
-    } finally {
-      setLoading(false);
+      setInitialLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    void loadData();
-  }, [loadData]);
+    void loadMeta();
+  }, [loadMeta, reloadTick]);
+
+  // 2. Server-paginated edge search query (returns <= 60 items, ~25 KB!)
+  useEffect(() => {
+    const ctrl = new AbortController();
+    const sp = new URLSearchParams();
+    sp.set('limit', String(PAGE_SIZE));
+    sp.set('offset', String((page - 1) * PAGE_SIZE));
+    sp.set('sort', sort);
+    if (debouncedQuery.trim()) sp.set('q', debouncedQuery.trim());
+    if (source !== 'all') sp.set('source', source);
+    if (license !== 'all') sp.set('license', license);
+    if (animatedOnly) sp.set('animated', '1');
+    if (catId) sp.set('category', catId);
+    if (sub) sp.set('sub', sub);
+    if (status !== 'all') sp.set('status', status);
+
+    setIsFetching(true);
+    setError(null);
+
+    fetch(`/api/search?${sp.toString()}`, { signal: ctrl.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status} (/api/search)`);
+        return res.json() as Promise<ApiSearchPayload>;
+      })
+      .then((data) => {
+        const mapped = (data.items ?? []).map(apiItemToCatalogAsset);
+        cacheAssets(mapped);
+        setPageAssets(mapped);
+        setFilteredCount(data.total ?? 0);
+        setInitialLoading(false);
+        setIsFetching(false);
+      })
+      .catch((err) => {
+        if (ctrl.signal.aborted) return;
+        setError(err instanceof Error ? err.message : 'Search failed');
+        setInitialLoading(false);
+        setIsFetching(false);
+      });
+
+    return () => ctrl.abort();
+  }, [debouncedQuery, source, license, animatedOnly, catId, sub, status, sort, page, reloadTick, cacheAssets]);
+
+  const reload = useCallback(() => {
+    setInitialLoading(true);
+    setError(null);
+    setReloadTick((v) => v + 1);
+  }, []);
+
+  // 3. Hydrate activeAsset when opened via ?asset=<id> deep link not on the current page
+  useEffect(() => {
+    if (!activeAssetId || assetCacheRef.current.has(activeAssetId)) return;
+    const ctrl = new AbortController();
+    fetch(`/api/assets/${encodeURIComponent(activeAssetId)}`, { signal: ctrl.signal })
+      .then((res) => (res.ok ? (res.json() as Promise<ApiAssetPayload>) : null))
+      .then((data) => {
+        if (data && data.id) {
+          cacheAssets([apiItemToCatalogAsset(data)]);
+        }
+      })
+      .catch(() => {
+        // ignore aborted or missing deep-link id
+      });
+    return () => ctrl.abort();
+  }, [activeAssetId, cacheAssets]);
+
+  // 4. Hydrate saved Collection IDs via batch GET /api/assets?ids=...
+  useEffect(() => {
+    if (collectionIds.length === 0) return;
+    const missing = collectionIds.filter((id) => !assetCacheRef.current.has(id)).slice(0, 100);
+    if (missing.length === 0) return;
+    const ctrl = new AbortController();
+    fetch(`/api/assets?ids=${encodeURIComponent(missing.join(','))}`, { signal: ctrl.signal })
+      .then((res) => (res.ok ? (res.json() as Promise<{ items: ApiAssetPayload[] }>) : null))
+      .then((data) => {
+        if (data && Array.isArray(data.items) && data.items.length > 0) {
+          cacheAssets(data.items.map(apiItemToCatalogAsset));
+        }
+      })
+      .catch(() => {
+        // ignore collection hydration errors
+      });
+    return () => ctrl.abort();
+  }, [collectionIds, cacheAssets]);
 
   useEffect(() => {
     const id = window.setTimeout(() => {
       setDebouncedQuery(queryInput);
-    }, 120);
+    }, 180);
     return () => window.clearTimeout(id);
   }, [queryInput]);
 
@@ -320,7 +440,20 @@ export function useCatalog() {
     if (nextUrl !== `${window.location.pathname}${window.location.search}`) {
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [syncLangInUrl, lang, source, license, animatedOnly, debouncedQuery, catId, sub, status, sort, page, activeAssetId]);
+  }, [
+    syncLangInUrl,
+    lang,
+    source,
+    license,
+    animatedOnly,
+    debouncedQuery,
+    catId,
+    sub,
+    status,
+    sort,
+    page,
+    activeAssetId,
+  ]);
 
   const categoryMap = useMemo(() => {
     const map = new Map<string, CatalogMeta['categories'][number]>();
@@ -330,136 +463,53 @@ export function useCatalog() {
     return map;
   }, [meta]);
 
-  const assetById = useMemo(() => {
-    const map = new Map<string, CatalogAsset>();
-    for (const a of assets) map.set(a.id, a);
-    return map;
-  }, [assets]);
-
-  const searchIndex = useMemo(() => {
-    const locale = lang === 'tr' ? 'tr' : 'en';
-    return assets.map((item) => {
-      const cat = categoryMap.get(item.catId);
-      const src = getAssetSource(item);
-      const lic = getAssetLicense(item);
-      const srcLabel = getSourceShortLabel(src);
-      const licWords = isPublicDomainLicense(lic)
-        ? 'cc0 public domain kamu mali'
-        : isCcByLicense(lic)
-          ? 'cc-by cc by 4.0 attribution'
-          : lic;
-      const animWords = item.animated
-        ? `animated rigged animasyon ${item.clips ? item.clips.join(' ') : ''}`
-        : item.rigged
-          ? 'rigged'
-          : '';
-      return {
-        item,
-        src,
-        lic,
-        hay: `${item.id} ${item.title} ${item.sub} ${item.author ?? ''} ${src} ${srcLabel} ${licWords} ${animWords} ${cat?.nameTr ?? ''} ${cat?.nameEn ?? ''}`.toLocaleLowerCase(
-          locale
-        ),
-      };
-    });
-  }, [assets, categoryMap, lang]);
-
-  const quickSearch = useCallback(
-    (rawQuery: string, limit = 16): CatalogAsset[] => {
-      const q = rawQuery.trim().toLocaleLowerCase(lang === 'tr' ? 'tr' : 'en');
-      if (!q) {
-        const featured: CatalogAsset[] = [];
-        for (let i = 0; i < assets.length && featured.length < limit; i += 1) {
-          if (assets[i].hasGlb) featured.push(assets[i]);
-        }
-        return featured;
-      }
-      const qTokens = q.split(/\s+/).filter(Boolean);
-      const out: CatalogAsset[] = [];
-      for (let i = 0; i < searchIndex.length && out.length < limit; i += 1) {
-        const { item, hay } = searchIndex[i];
-        let matched = true;
-        for (let j = 0; j < qTokens.length; j += 1) {
-          if (!hay.includes(qTokens[j])) {
-            matched = false;
-            break;
-          }
-        }
-        if (matched) out.push(item);
-      }
-      return out;
-    },
-    [assets, searchIndex, lang]
+  const hasActiveFilters = Boolean(
+    debouncedQuery.trim() ||
+      source !== 'all' ||
+      license !== 'all' ||
+      animatedOnly ||
+      catId ||
+      sub ||
+      status !== 'all' ||
+      sort !== 'featured'
   );
 
-  const filteredAssets = useMemo(() => {
-    const q = debouncedQuery.trim().toLocaleLowerCase(lang === 'tr' ? 'tr' : 'en');
-    const qTokens = q ? q.split(/\s+/).filter(Boolean) : [];
-
-    const out: CatalogAsset[] = [];
-    for (let i = 0; i < searchIndex.length; i += 1) {
-      const { item, src, lic, hay } = searchIndex[i];
-      if (source !== 'all' && src !== source) continue;
-      if (license === 'cc0' && !isPublicDomainLicense(lic)) continue;
-      if (license === 'cc-by' && !isCcByLicense(lic)) continue;
-      if (animatedOnly && !item.animated) continue;
-      if (catId && item.catId !== catId) continue;
-      if (sub && item.sub !== sub) continue;
-      if (status === 'glb' && !item.hasGlb) continue;
-      if (status === 'usd' && item.hasGlb) continue;
-      if (qTokens.length > 0) {
-        let matched = true;
-        for (let j = 0; j < qTokens.length; j += 1) {
-          if (!hay.includes(qTokens[j])) {
-            matched = false;
-            break;
-          }
-        }
-        if (!matched) continue;
+  const quickSearch = useCallback(
+    async (rawQuery: string, limit = 16, signal?: AbortSignal): Promise<CatalogAsset[]> => {
+      const q = rawQuery.trim();
+      if (!q && !hasActiveFilters && page === 1 && pageAssets.length > 0) {
+        return pageAssets.slice(0, limit);
       }
-      out.push(item);
-    }
+      const sp = new URLSearchParams();
+      sp.set('limit', String(limit));
+      sp.set('offset', '0');
+      if (q) sp.set('q', q);
+      const res = await fetch(`/api/search?${sp.toString()}`, { signal });
+      if (!res.ok) return [];
+      const data = (await res.json()) as ApiSearchPayload;
+      const mapped = (data.items ?? []).map(apiItemToCatalogAsset);
+      cacheAssets(mapped);
+      return mapped;
+    },
+    [hasActiveFilters, page, pageAssets, cacheAssets]
+  );
 
-    if (sort === 'name_asc') {
-      out.sort((a, b) => a.title.localeCompare(b.title));
-    } else if (sort === 'size_asc') {
-      out.sort((a, b) => getAssetPrimaryBytes(a) - getAssetPrimaryBytes(b));
-    } else if (sort === 'size_desc') {
-      out.sort((a, b) => getAssetPrimaryBytes(b) - getAssetPrimaryBytes(a));
-    }
-
-    return out;
-  }, [searchIndex, source, license, animatedOnly, debouncedQuery, catId, sub, status, sort, lang]);
-
-  // Jump straight to the page containing a deep-linked ?asset=<id> once loaded
-  useEffect(() => {
-    if (deepLinkJumped || loading || !initial.assetId || filteredAssets.length === 0) return;
-    const idx = filteredAssets.findIndex((a) => a.id === initial.assetId);
-    if (idx !== -1) {
-      const targetPage = Math.floor(idx / PAGE_SIZE) + 1;
-      setPageState(targetPage);
-    }
-    setDeepLinkJumped(true);
-  }, [deepLinkJumped, loading, initial.assetId, filteredAssets]);
-
-  const totalPages = Math.max(1, Math.ceil(filteredAssets.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(filteredCount / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
 
   useEffect(() => {
-    if (page !== safePage) setPageState(safePage);
-  }, [page, safePage]);
+    if (!initialLoading && !isFetching && filteredCount > 0 && page > totalPages) {
+      setPageState(totalPages);
+    }
+  }, [initialLoading, isFetching, filteredCount, page, totalPages]);
 
-  const pageAssets = useMemo(() => {
-    const start = (safePage - 1) * PAGE_SIZE;
-    return filteredAssets.slice(start, start + PAGE_SIZE);
-  }, [filteredAssets, safePage]);
+  const activeAsset = useMemo(() => {
+    void cacheVersion;
+    if (!activeAssetId) return null;
+    return assetCacheRef.current.get(activeAssetId) ?? null;
+  }, [activeAssetId, cacheVersion]);
 
-  const activeAsset = activeAssetId ? assetById.get(activeAssetId) ?? null : null;
-
-  const selectedAsset = useMemo(() => {
-    if (activeAsset) return activeAsset;
-    return pageAssets[0] ?? null;
-  }, [activeAsset, pageAssets]);
+  const selectedAsset = activeAsset ?? pageAssets[0] ?? null;
 
   const selectedPageIndex = useMemo(() => {
     if (!selectedAsset) return -1;
@@ -484,28 +534,38 @@ export function useCatalog() {
     [pageAssets, activeAssetId]
   );
 
-  const pickRandomGlbAsset = useCallback((): CatalogAsset | null => {
-    const filteredGlb = filteredAssets.filter((a) => a.hasGlb && a.id !== activeAssetId);
-    const pool =
-      filteredGlb.length > 0
-        ? filteredGlb
-        : assets.filter((a) => a.hasGlb && a.id !== activeAssetId);
-    if (pool.length === 0) return null;
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    const idxInFiltered = filteredAssets.findIndex((a) => a.id === pick.id);
-    if (idxInFiltered !== -1) {
-      setPageState(Math.floor(idxInFiltered / PAGE_SIZE) + 1);
+  const pickRandomGlbAsset = useCallback(async (): Promise<CatalogAsset | null> => {
+    const sp = new URLSearchParams();
+    if (debouncedQuery.trim()) sp.set('q', debouncedQuery.trim());
+    if (source !== 'all') sp.set('source', source);
+    if (license !== 'all') sp.set('license', license);
+    if (animatedOnly) sp.set('animated', '1');
+    if (catId) sp.set('category', catId);
+    if (sub) sp.set('sub', sub);
+    if (activeAssetId) sp.set('exclude', activeAssetId);
+
+    try {
+      const res = await fetch(`/api/random?${sp.toString()}`);
+      if (!res.ok) return null;
+      const data = (await res.json()) as ApiAssetPayload;
+      if (!data?.id) return null;
+      const mapped = apiItemToCatalogAsset(data);
+      cacheAssets([mapped]);
+      setActiveAssetId(mapped.id);
+      return mapped;
+    } catch {
+      return null;
     }
-    setActiveAssetId(pick.id);
-    return pick;
-  }, [filteredAssets, assets, activeAssetId]);
+  }, [debouncedQuery, source, license, animatedOnly, catId, sub, activeAssetId, cacheAssets]);
 
   const collectionSet = useMemo(() => new Set(collectionIds), [collectionIds]);
 
-  const collectionAssets = useMemo(
-    () => collectionIds.map((id) => assetById.get(id)).filter((x): x is CatalogAsset => Boolean(x)),
-    [collectionIds, assetById]
-  );
+  const collectionAssets = useMemo(() => {
+    void cacheVersion;
+    return collectionIds
+      .map((id) => assetCacheRef.current.get(id))
+      .filter((x): x is CatalogAsset => Boolean(x));
+  }, [collectionIds, cacheVersion]);
 
   const setSource = useCallback((next: SourceFilter) => {
     setSourceState(next);
@@ -573,24 +633,13 @@ export function useCatalog() {
     setCollectionIds([]);
   }, []);
 
-  const hasActiveFilters = Boolean(
-    debouncedQuery.trim() ||
-      source !== 'all' ||
-      license !== 'all' ||
-      animatedOnly ||
-      catId ||
-      sub ||
-      status !== 'all' ||
-      sort !== 'featured'
-  );
-
   return {
     meta,
-    allAssets: assets,
     categoryMap,
-    loading,
+    loading: initialLoading,
+    isFetching,
     error,
-    reload: loadData,
+    reload,
     lang,
     setLang,
     theme,
@@ -619,7 +668,7 @@ export function useCatalog() {
     page: safePage,
     setPage: setPageState,
     totalPages,
-    filteredCount: filteredAssets.length,
+    filteredCount,
     pageAssets,
     hasActiveFilters,
     resetFilters,
@@ -633,6 +682,7 @@ export function useCatalog() {
     pickRandomGlbAsset,
     quickSearch,
     collectionSet,
+    collectionIds,
     collectionAssets,
     toggleCollection,
     clearCollection,
