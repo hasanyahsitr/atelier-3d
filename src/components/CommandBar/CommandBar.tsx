@@ -14,7 +14,13 @@ import {
   X,
 } from 'lucide-react';
 import { formatNumber, TRANSLATIONS } from '../../i18n/translations';
-import type { Lang, StatusFilter, Theme, ViewMode } from '../../types/catalog';
+import type {
+  Lang,
+  LicenseFilter,
+  SourceFilter,
+  Theme,
+  ViewMode,
+} from '../../types/catalog';
 import { AtelierLogo } from '../AtelierLogo/AtelierLogo';
 import './CommandBar.css';
 
@@ -26,8 +32,9 @@ interface CommandBarProps {
   totalCount: number;
   searchQuery: string;
   onSearchChange: (q: string) => void;
-  status: StatusFilter;
-  onStatusChange: (s: StatusFilter) => void;
+  source: SourceFilter;
+  license: LicenseFilter;
+  onQuickFilter: (next: 'all' | 'cc0' | 'simready') => void;
   viewMode: ViewMode;
   onViewModeChange: (m: ViewMode) => void;
   collectionCount: number;
@@ -41,7 +48,6 @@ interface CommandBarProps {
   onToggleInspector: () => void;
   isDesktopRail: boolean;
   isDesktopInspector: boolean;
-  hasPendingUsd?: boolean;
   onResetAll: () => void;
   searchInputRef?: React.RefObject<HTMLInputElement | null>;
 }
@@ -54,8 +60,9 @@ export function CommandBar({
   totalCount,
   searchQuery,
   onSearchChange,
-  status,
-  onStatusChange,
+  source,
+  license,
+  onQuickFilter,
   viewMode,
   onViewModeChange,
   collectionCount,
@@ -69,13 +76,20 @@ export function CommandBar({
   onToggleInspector,
   isDesktopRail,
   isDesktopInspector,
-  hasPendingUsd = true,
   onResetAll,
   searchInputRef,
 }: CommandBarProps) {
   const t = TRANSLATIONS[lang];
   const localRef = useRef<HTMLInputElement>(null);
   const inputRef = searchInputRef ?? localRef;
+  const activeQuick =
+    license === 'cc0' && source === 'all'
+      ? 'cc0'
+      : source === 'simready' && license === 'all'
+        ? 'simready'
+        : source === 'all' && license === 'all'
+          ? 'all'
+          : null;
 
   const shortcutRef = useRef('⌘K');
   useEffect(() => {
@@ -150,21 +164,25 @@ export function CommandBar({
       </div>
 
       <div className="cmd-right">
-        {hasPendingUsd && (
-          <div className="cmd-seg cmd-hide-mobile" role="group" aria-label={t.formatLabel}>
-            {(['all', 'glb', 'usd'] as const).map((entry) => (
-              <button
-                key={entry}
-                type="button"
-                className={`cmd-seg-btn ${status === entry ? 'is-active' : ''}`}
-                aria-pressed={status === entry}
-                onClick={() => onStatusChange(entry)}
-              >
-                {entry === 'all' ? t.statusAll : entry === 'glb' ? t.statusGlb : t.statusUsd}
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="cmd-seg cmd-hide-mobile" role="group" aria-label={t.licenseLabel}>
+          {(
+            [
+              { key: 'all', label: t.statusAll },
+              { key: 'cc0', label: t.quickCc0 },
+              { key: 'simready', label: t.quickSimReady },
+            ] as const
+          ).map((entry) => (
+            <button
+              key={entry.key}
+              type="button"
+              className={`cmd-seg-btn ${activeQuick === entry.key ? 'is-active' : ''}`}
+              aria-pressed={activeQuick === entry.key}
+              onClick={() => onQuickFilter(entry.key)}
+            >
+              {entry.label}
+            </button>
+          ))}
+        </div>
 
         <div className="cmd-seg" role="group" aria-label={t.viewGrid}>
           <button

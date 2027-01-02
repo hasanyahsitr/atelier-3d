@@ -1,6 +1,6 @@
 # ATELIER 3D
 
-**An airy, monochrome web studio to inspect 3,285 physically accurate 3D assets (GLB & OpenUSD) live in WebGL.**
+**An airy, monochrome web studio to inspect 11,187 open-source 3D assets (NVIDIA SimReady + Kenney CC0 + Smithsonian CC0) live in WebGL.**
 
 [![Live Demo](https://img.shields.io/badge/Live-atelier.hasanyahsi.com-141518?style=flat-square)](https://atelier.hasanyahsi.com)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-6c707a?style=flat-square)](./LICENSE)
@@ -8,14 +8,24 @@
 
 ![ATELIER 3D preview](./public/og-image.png)
 
+## Libraries Included (11,187 Live WebGL Models)
+
+| Source | License | Models | Web GLB Size | Extra Downloads |
+| --- | --- | ---: | ---: | --- |
+| **NVIDIA SimReady** | CC BY 4.0 | 3,285 | 3.82 GB | Raw OpenUSD (HF) |
+| **Kenney 3D** (46 kits) | **CC0 1.0** | 4,451 | 38.1 MB | Plain Engine GLB |
+| **Smithsonian Open Access 3D** | **CC0 1.0** | 3,451 | 4.97 GB | Plain Engine GLB + Collision GLB |
+| **Total** | CC BY + CC0 | **11,187** | **~8.83 GB** | Cloudflare R2 Free Tier (`$0` egress) |
+
 ## Features
 
 - **Airy Monochrome Light Studio** — Bright `#FFFFFF` / `#F5F4F0` architectural daylight default (with calm slate dark mode toggle), zero neon clutter, generous specimen spacing.
-- **Docked Live 3D Inspector (Three.js + Meshopt + Draco)** — Inspect **all 3,285 GLB-ready assets (100% live WebGL)** directly in the browser with demand-driven `0%` idle GPU rendering, wireframe, bounding box, precision CAD grid, studio backdrop cycle, real-world `Box3` dimensions, triangle/mesh/material counts, and **one-click PNG snapshot export**.
-- **Instant Sub-2ms Search & Navigation** — Pre-indexed search across all **3,285 models** and **12 industrial disciplines**, `⌘K` / `Ctrl K` command palette, `↑↓←→` 2D keyboard navigation, `R` random 3D discovery, and grid ↔ technical table view.
-- **Transparent Download Clarity** — Distinguishes lightweight `.glb` file sizes (e.g. `2.5 MB`) from full raw OpenUSD `.zip` archive volumes (e.g. `1.2 GB`), plus copyable `<model-viewer>` embed snippets and SHA-256 digests.
-- **Responsive Mobile Sheet** — Native `<dialog closedby="any">` top-layer inspector with `Previous / Next` model stepping on mobile and tablet viewports.
-- **Modern Web Standards** — Built with CSS `@layer`, `@container style()`, `@starting-style` + `transition-behavior: allow-discrete`, View Transitions, and `overscroll-behavior: contain` (`modern-web-guidance legacy-scan`: `0` findings).
+- **Multi-Source & One-Click CC0 Filtering** — Filter seamlessly across **NVIDIA SimReady**, **Kenney 3D**, and **Smithsonian 3D**, or switch directly to **7,902 public-domain CC0 assets**.
+- **Docked Live 3D Inspector (Three.js + Meshopt + Draco)** — Inspect **all 11,187 GLB models** directly in the browser with demand-driven `0%` idle GPU rendering, wireframe, bounding box, precision CAD grid, studio backdrop cycle, real-world `Box3` dimensions, triangle/mesh/material counts, and **one-click PNG snapshot export**.
+- **Instant Sub-5ms Sharded Search & Navigation** — Pre-indexed search across all **11,187 models**, `⌘K` / `Ctrl K` command palette, `↑↓←→` 2D keyboard navigation, `R` random 3D discovery, and grid ↔ technical table view.
+- **Transparent Licenses & Downloads** — Source-aware attribution notices (including Smithsonian Terms of Use non-endorsement text), direct Meshopt Web GLB + plain Engine GLB + Collision GLB links, and copyable `<model-viewer>` embeds.
+- **Responsive Mobile Layout** — Document-level touch scrolling with sticky command bar below `1024px`, plus native `<dialog closedby="any">` top-layer inspector sheet.
+- **Modern Web Standards** — Built with CSS `@layer`, `@container style()`, `@starting-style` + `transition-behavior: allow-discrete`, and View Transitions.
 - **Bilingual (TR / EN)** — Automatically adapts to browser language with `?lang=tr` / `?lang=en` support.
 
 ## Keyboard Shortcuts
@@ -83,8 +93,9 @@ python3 scripts/phase3/publish_to_r2.py --sync-from-r2 --version v5-full3d
 ## Dataset Attribution & License
 
 - **Web Application Source Code:** [MIT License](./LICENSE) — © 2027 [Hasan Yahşi](https://hasanyahsi.com)
-- **3D Assets:** [NVIDIA SimReady Assets](https://huggingface.co/datasets/nvidia/simready-assets) — licensed under **CC BY 4.0**.
-- **Web-Optimized GLB Layer:** [codepawl/simready-glb](https://huggingface.co/datasets/codepawl/simready-glb).
+- **NVIDIA SimReady Assets:** [nvidia/simready-assets](https://huggingface.co/datasets/nvidia/simready-assets) — **CC BY 4.0** (keep attribution). GLB pack: [codepawl/simready-glb](https://huggingface.co/datasets/codepawl/simready-glb).
+- **Kenney 3D Kits:** [kenney.nl](https://kenney.nl/assets?q=3d) — **CC0 1.0** (Public Domain). GLB pack: [codepawl/kenney-glb](https://huggingface.co/datasets/codepawl/kenney-glb).
+- **Smithsonian Open Access 3D:** [3d.si.edu](https://3d.si.edu) — **CC0 1.0** (Public Domain). Not endorsed by the Smithsonian Institution; Smithsonian name, logo, and third-party marks remain excluded from CC0 ([Terms of Use](https://www.si.edu/termsofuse)). GLB pack: [codepawl/smithsonian-3d-glb](https://huggingface.co/datasets/codepawl/smithsonian-3d-glb).
 
 ## Author & Support
 

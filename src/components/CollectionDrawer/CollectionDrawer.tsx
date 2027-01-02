@@ -2,7 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, Copy, Download, Trash2, X } from 'lucide-react';
 import { formatBytes, TRANSLATIONS } from '../../i18n/translations';
 import type { CatalogAsset, Lang } from '../../types/catalog';
-import { getGlbUrl, getUsdUrl } from '../../utils/media';
+import {
+  getAssetLicense,
+  getAssetPrimaryBytes,
+  getAssetSource,
+  getEngineGlbUrl,
+  getGlbUrl,
+  getUsdUrl,
+} from '../../utils/media';
 import { attachLightDismissFallback, closeTopLayer } from '../../utils/topLayer';
 import './CollectionDrawer.css';
 
@@ -73,18 +80,21 @@ export function CollectionDrawer({
     const payload = items.map((a) => ({
       id: a.id,
       title: a.title,
+      source: getAssetSource(a),
+      license: getAssetLicense(a),
       catId: a.catId,
       sub: a.sub,
-      zipBytes: a.zipBytes,
-      sha256: a.sha256,
+      glbBytes: getAssetPrimaryBytes(a),
+      sha256: a.sha256 ?? null,
       glbUrl: getGlbUrl(a),
+      engineGlbUrl: getEngineGlbUrl(a),
       usdUrl: getUsdUrl(a),
     }));
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'simready-collection.json';
+    link.download = 'atelier3d-collection.json';
     link.click();
     URL.revokeObjectURL(url);
   }, [items]);
@@ -93,7 +103,12 @@ export function CollectionDrawer({
     const lines = items.map((a) => {
       const glb = getGlbUrl(a);
       const usd = getUsdUrl(a);
-      return glb ? `${a.id}\n  GLB: ${glb}\n  USD: ${usd}` : `${a.id}\n  USD: ${usd}`;
+      const eng = getEngineGlbUrl(a);
+      const parts = [`${a.id} (${getAssetLicense(a)})`];
+      if (glb) parts.push(`  GLB: ${glb}`);
+      if (eng) parts.push(`  Engine GLB: ${eng}`);
+      if (usd) parts.push(`  USD: ${usd}`);
+      return parts.join('\n');
     });
     try {
       await navigator.clipboard.writeText(lines.join('\n\n'));
@@ -149,7 +164,8 @@ export function CollectionDrawer({
               >
                 <span className="drawer-item-title">{item.title}</span>
                 <span className="drawer-item-meta">
-                  {item.hasGlb ? 'GLB' : 'USD'} · {formatBytes(item.zipBytes, lang)}
+                  {getAssetLicense(item) === 'CC0-1.0' ? 'CC0' : 'CC BY'} ·{' '}
+                  {formatBytes(getAssetPrimaryBytes(item), lang)}
                 </span>
               </button>
               <button

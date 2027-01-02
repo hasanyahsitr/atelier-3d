@@ -8,12 +8,12 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
-THUMB_BASE = "https://atelier-assets.hasanyahsi.com/thumbs/"
-THUMB_IDS = [
-    ("engineAssembly_v8_engine_a01", "V8 Engine A01"),
-    ("ultrasound_b01", "Ultrasound B01"),
-    ("powerTool_welding_station_a01", "Welding Station"),
-    ("airSystem_compressor_a01", "Air Compressor"),
+ASSET_ORIGIN = "https://atelier-assets.hasanyahsi.com/"
+THUMB_ITEMS = [
+    ("thumbs/engineAssembly_v8_engine_a01.webp", "SimReady · V8 Engine", False),
+    ("smithsonian/thumbs/command-module-apollo-11-d8c63e8a.webp", "CC0 · Apollo 11", True),
+    ("kenney/thumbs/car-kit__garbage-truck.webp", "CC0 · Kenney Truck", True),
+    ("thumbs/ultrasound_b01.webp", "SimReady · Ultrasound", False),
 ]
 
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -62,8 +62,8 @@ def build_apple_touch_icon():
     print("Saved apple-touch-icon.png")
 
 
-def fetch_thumb(asset_id: str) -> Image.Image:
-    url = f"{THUMB_BASE}{asset_id}.webp"
+def fetch_thumb(rel_path: str) -> Image.Image:
+    url = f"{ASSET_ORIGIN}{rel_path}"
     req = Request(url, headers={"User-Agent": "ATELIER3D-OG-Builder/1.0"})
     with urlopen(req, timeout=20) as resp:
         raw = resp.read()
@@ -122,14 +122,14 @@ def build_og_image():
     )
     draw.text((263, 83), "3D", fill=ink + (255,), font=f_badge)
 
-    draw.text((66, 176), "3.285 Fiziksel", fill=ink + (255,), font=f_title)
-    draw.text((66, 230), "Doğruluklu", fill=ink + (255,), font=f_title)
+    draw.text((66, 176), "11.187 Açık", fill=ink + (255,), font=f_title)
+    draw.text((66, 230), "Kaynak", fill=ink + (255,), font=f_title)
     draw.text((66, 284), "3D Model.", fill=ink + (255,), font=f_title)
 
     draw.text((66, 360), "Tarayıcıda canlı WebGL inceleme,", fill=ink_sec, font=f_sub)
-    draw.text((66, 389), "GLB & OpenUSD indirme · CC BY 4.0", fill=ink_sec, font=f_sub)
+    draw.text((66, 389), "SimReady · Kenney CC0 · Smithsonian CC0", fill=ink_sec, font=f_sub)
 
-    pills = ["3.285 Canlı 3D", "12 Disiplin", "Ücretsiz"]
+    pills = ["11.187 Canlı 3D", "7.902 CC0", "3 Arşiv"]
     px, py = 66, 448
     for label in pills:
         bbox = draw.textbbox((0, 0), label, font=f_pill)
@@ -165,11 +165,11 @@ def build_og_image():
         )
     canvas.alpha_composite(shadow_layer)
 
-    draw = ImageDraw.Draw(canvas)
-    for idx, (asset_id, caption) in enumerate(THUMB_IDS):
+    for idx, (rel_path, caption, is_opaque) in enumerate(THUMB_ITEMS):
         cx = gx0 + (idx % 2) * (card_w + gap)
         cy = gy0 + (idx // 2) * (card_h + gap)
 
+        draw = ImageDraw.Draw(canvas)
         draw.rounded_rectangle(
             [cx, cy, cx + card_w, cy + card_h],
             radius=10,
@@ -177,25 +177,48 @@ def build_og_image():
             outline=border,
             width=1,
         )
-        draw.ellipse([cx + 16, cy + card_h - 24, cx + 22, cy + card_h - 18], fill=ink + (255,))
-        draw.text((cx + 30, cy + card_h - 28), f"GLB · {caption}", fill=ink_muted, font=f_caption)
 
         try:
-            thumb = fetch_thumb(asset_id)
-            bbox = thumb.getbbox()
-            if bbox:
-                thumb = thumb.crop(bbox)
-            max_w, max_h = card_w - 46, card_h - 64
-            thumb.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
-            tx = cx + (card_w - thumb.width) // 2
-            ty = cy + 16 + (max_h - thumb.height) // 2
-            canvas.alpha_composite(thumb, (tx, ty))
+            thumb = fetch_thumb(rel_path)
+            if is_opaque:
+                # Sample corner tone so the opaque studio well seamlessly matches the WebP backdrop
+                bg_rgb = thumb.getpixel((4, 4))[:3]
+                well_h = card_h - 42
+                card_mask = Image.new("L", (card_w - 2, well_h - 1), 0)
+                ImageDraw.Draw(card_mask).rounded_rectangle(
+                    [0, 0, card_w - 3, well_h + 12],
+                    radius=9,
+                    fill=255,
+                )
+                well = Image.new("RGBA", (card_w - 2, well_h - 1), bg_rgb + (255,))
+                tw, th = well_h - 10, well_h - 10
+                thumb.thumbnail((tw, th), Image.Resampling.LANCZOS)
+                tx = (well.width - thumb.width) // 2
+                ty = (well.height - thumb.height) // 2
+                well.paste(thumb, (tx, ty))
+                canvas.paste(well, (cx + 1, cy + 1), card_mask)
+                draw = ImageDraw.Draw(canvas)
+                draw.line([(cx + 1, cy + well_h), (cx + card_w - 2, cy + well_h)], fill=border, width=1)
+            else:
+                bbox = thumb.getbbox()
+                if bbox:
+                    thumb = thumb.crop(bbox)
+                max_w, max_h = card_w - 46, card_h - 64
+                thumb.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
+                tx = cx + (card_w - thumb.width) // 2
+                ty = cy + 16 + (max_h - thumb.height) // 2
+                canvas.alpha_composite(thumb, (tx, ty))
+                draw = ImageDraw.Draw(canvas)
         except Exception as exc:
-            print(f"WARN: failed to fetch {asset_id}: {exc}")
+            print(f"WARN: failed to fetch {rel_path}: {exc}")
+            draw = ImageDraw.Draw(canvas)
+
+        draw.ellipse([cx + 16, cy + card_h - 24, cx + 22, cy + card_h - 18], fill=ink + (255,))
+        draw.text((cx + 30, cy + card_h - 28), caption, fill=ink_muted, font=f_caption)
 
     draw.text(
         (gx0, 586),
-        "Source: NVIDIA SimReady Assets (CC BY 4.0) · codepawl/simready-glb",
+        "Sources: NVIDIA SimReady (CC BY 4.0) · Kenney (CC0) · Smithsonian 3D (CC0)",
         fill=ink_muted,
         font=f_attr,
     )

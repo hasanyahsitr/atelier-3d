@@ -115,12 +115,30 @@ export function InfoDialog({ isOpen, lang, onClose }: InfoDialogProps) {
               <ExternalLink size={12} aria-hidden="true" />
             </a>
             <a
-              href="https://huggingface.co/datasets/codepawl/simready-glb"
+              href="https://kenney.nl/assets?q=3d"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary btn-compact"
             >
-              <span>codepawl/simready-glb</span>
+              <span>Kenney 3D (CC0 1.0)</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+            <a
+              href="https://3d.si.edu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary btn-compact"
+            >
+              <span>Smithsonian 3D (CC0 1.0)</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+            <a
+              href="https://huggingface.co/codepawl"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary btn-compact"
+            >
+              <span>codepawl GLB Packs</span>
               <ExternalLink size={12} aria-hidden="true" />
             </a>
           </div>

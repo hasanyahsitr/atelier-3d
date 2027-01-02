@@ -13,11 +13,12 @@ import {
   X,
 } from 'lucide-react';
 import {
-  buildAttributionText,
+  buildAssetAttribution,
   formatBytes,
   formatCompactTris,
   formatDims,
   formatNumber,
+  getSourceDisplayLabel,
   TRANSLATIONS,
 } from '../../i18n/translations';
 import type {
@@ -27,7 +28,16 @@ import type {
   Theme,
   ViewerMetrics,
 } from '../../types/catalog';
-import { getGlbUrl, getThumbUrl, getUsdUrl, getZipUrl } from '../../utils/media';
+import {
+  getAssetLicense,
+  getAssetSource,
+  getCollisionGlbUrl,
+  getEngineGlbUrl,
+  getGlbUrl,
+  getThumbUrl,
+  getUsdUrl,
+  getZipUrl,
+} from '../../utils/media';
 import { loadViewer3D } from '../../utils/prefetchViewer';
 import { ViewerErrorBoundary } from '../Viewer3D/ViewerErrorBoundary';
 import './InspectorPane.css';
@@ -69,6 +79,8 @@ export function InspectorPane({
   const thumbUrl = asset ? getThumbUrl(asset) : null;
   const zipUrl = asset ? getZipUrl(asset) : null;
   const usdUrl = asset ? getUsdUrl(asset) : null;
+  const engineGlbUrl = asset ? getEngineGlbUrl(asset) : null;
+  const collisionGlbUrl = asset ? getCollisionGlbUrl(asset) : null;
 
   useEffect(() => {
     setMetrics(null);
@@ -103,12 +115,15 @@ export function InspectorPane({
     );
   }
 
+  const src = getAssetSource(asset);
+  const lic = getAssetLicense(asset);
+  const isCc0 = lic === 'CC0-1.0';
   const catLabel = category
     ? lang === 'tr'
-      ? category.fullTr
-      : `${category.id} - ${category.nameEn}`
+      ? category.nameTr
+      : category.nameEn
     : asset.catId;
-  const attribution = buildAttributionText(asset.id, asset.hasGlb);
+  const attribution = buildAssetAttribution(asset);
 
   const metricsSummary = metrics
     ? `${formatDims(metrics.dimensions, lang)} · ${formatCompactTris(metrics.triangles)} ${t.trianglesShort} · GLB`
@@ -274,17 +289,29 @@ export function InspectorPane({
             <dd>
               {metrics
                 ? `${formatNumber(metrics.triangles, lang)} ${t.trianglesShort}`
-                : asset.sub}
+                : asset.tris
+                  ? `${formatNumber(asset.tris, lang)} ${t.trianglesShort}`
+                  : asset.sub}
             </dd>
           </div>
           <div className="spec-cell">
             <dt>{t.specFormat}</dt>
-            <dd>{asset.hasGlb ? 'GLB, OpenUSD' : 'OpenUSD'}</dd>
+            <dd>
+              {src === 'simready'
+                ? asset.hasGlb
+                  ? 'GLB, OpenUSD'
+                  : 'OpenUSD'
+                : asset.enginePath
+                  ? 'Web GLB, Engine GLB'
+                  : 'GLB'}
+            </dd>
           </div>
           <div className="spec-cell">
-            <dt>{t.specPhysics}</dt>
+            <dt>{src === 'simready' ? t.specPhysics : t.specLicenseSource}</dt>
             <dd>
-              {t.simReadyRigidBody} · {formatBytes(asset.zipBytes, lang)}
+              {src === 'simready'
+                ? `${t.simReadyRigidBody} · ${formatBytes(asset.zipBytes ?? 0, lang)}`
+                : `${isCc0 ? 'CC0 1.0' : 'CC BY 4.0'} · ${getSourceDisplayLabel(src)}`}
             </dd>
           </div>
         </dl>
@@ -299,6 +326,22 @@ export function InspectorPane({
             >
               <Download size={14} aria-hidden="true" />
               <span>{glbDownloadLabel}</span>
+            </a>
+          )}
+
+          {engineGlbUrl && (
+            <a
+              href={engineGlbUrl}
+              download={`${asset.id}-engine.glb`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              <Download size={14} aria-hidden="true" />
+              <span>
+                {t.downloadEngineGlb}
+                {asset.engineBytes ? ` (${formatBytes(asset.engineBytes, lang)})` : ''}
+              </span>
             </a>
           )}
 
@@ -322,7 +365,7 @@ export function InspectorPane({
               >
                 <ExternalLink size={13} aria-hidden="true" />
                 <span>
-                  {t.downloadUsd} · {formatBytes(asset.zipBytes, lang)}
+                  {t.downloadUsd} · {formatBytes(asset.zipBytes ?? 0, lang)}
                 </span>
               </a>
             )
@@ -364,6 +407,18 @@ export function InspectorPane({
             )}
 
             <div className="detail-row">
+              <span className="detail-label">{t.sourceLabel}</span>
+              <span className="detail-value">
+                {getSourceDisplayLabel(src)} ({isCc0 ? 'CC0 1.0' : 'CC BY 4.0'})
+              </span>
+            </div>
+            {asset.author && (
+              <div className="detail-row">
+                <span className="detail-label">{t.authorLabel}</span>
+                <span className="detail-value">{asset.author}</span>
+              </div>
+            )}
+            <div className="detail-row">
               <span className="detail-label">{t.category}</span>
               <span className="detail-value">{catLabel}</span>
             </div>
@@ -371,12 +426,24 @@ export function InspectorPane({
               <span className="detail-label">{t.subcategory}</span>
               <span className="detail-value">{asset.sub}</span>
             </div>
-            <div className="detail-row">
-              <span className="detail-label">{t.rawUsdSize} / {t.zipSize}</span>
-              <span className="detail-value">
-                {formatBytes(asset.srcBytes, lang)} / {formatBytes(asset.zipBytes, lang)}
-              </span>
-            </div>
+            {(asset.animated || asset.rigged) && (
+              <div className="detail-row">
+                <span className="detail-label">Rig</span>
+                <span className="detail-value">
+                  {[asset.animated ? t.animatedLabel : '', asset.rigged ? t.riggedLabel : '']
+                    .filter(Boolean)
+                    .join(' · ')}
+                </span>
+              </div>
+            )}
+            {(asset.srcBytes ?? 0) > 0 && (
+              <div className="detail-row">
+                <span className="detail-label">{t.rawUsdSize} / {t.zipSize}</span>
+                <span className="detail-value">
+                  {formatBytes(asset.srcBytes ?? 0, lang)} / {formatBytes(asset.zipBytes ?? 0, lang)}
+                </span>
+              </div>
+            )}
             {metrics && (
               <div className="detail-row">
                 <span className="detail-label">{t.meshesShort} / {t.materialsShort}</span>
@@ -386,24 +453,52 @@ export function InspectorPane({
               </div>
             )}
 
-            <div className="detail-block">
-              <div className="detail-block-head">
-                <span className="detail-label">{t.sha256}</span>
-                <button
-                  type="button"
-                  className="detail-copy-btn"
-                  onClick={() => handleCopy('sha', asset.sha256)}
-                >
-                  {copiedField === 'sha' ? <Check size={10} /> : <Copy size={10} />}
-                  <span>{copiedField === 'sha' ? t.copied : t.copy}</span>
-                </button>
+            {collisionGlbUrl && (
+              <a
+                href={collisionGlbUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                <Download size={13} aria-hidden="true" />
+                <span>{t.downloadCollisionGlb}</span>
+              </a>
+            )}
+
+            {asset.sourceUrl && (
+              <a
+                href={asset.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                <ExternalLink size={13} aria-hidden="true" />
+                <span>{t.openSourcePage}</span>
+              </a>
+            )}
+
+            {asset.sha256 && (
+              <div className="detail-block">
+                <div className="detail-block-head">
+                  <span className="detail-label">{t.sha256}</span>
+                  <button
+                    type="button"
+                    className="detail-copy-btn"
+                    onClick={() => handleCopy('sha', asset.sha256!)}
+                  >
+                    {copiedField === 'sha' ? <Check size={10} /> : <Copy size={10} />}
+                    <span>{copiedField === 'sha' ? t.copied : t.copy}</span>
+                  </button>
+                </div>
+                <code className="detail-code">{asset.sha256}</code>
               </div>
-              <code className="detail-code">{asset.sha256}</code>
-            </div>
+            )}
 
             <div className="detail-block">
               <div className="detail-block-head">
-                <span className="detail-label">{t.attributionTitle}</span>
+                <span className="detail-label">
+                  {isCc0 ? t.attributionTitleCc0 : t.attributionTitle}
+                </span>
                 <button
                   type="button"
                   className="detail-copy-btn"

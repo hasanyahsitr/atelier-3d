@@ -1,14 +1,21 @@
 {
-  "version": "v5-full3d",
-  "generatedAt": "2027-01-01T14:49:03Z",
+  "version": "v6-multi",
+  "generatedAt": "2027-01-02T09:00:17Z",
   "sourceRevision": "c87614185fef57102b9c9dc1d44b5fa7a2a5d844",
   "glbRevision": "c8164c030c555b1fac02f4c4eebecb28e028d4d4",
   "heroIds": [
     "powerTool_welding_station_a01",
-    "drivetrain_transfer_case_a01",
+    "si__1903-wright-flyer-d8c62e5e",
+    "kenney__space-kit__turret_double",
+    "engineAssembly_v8_engine_a01",
+    "si__command-module-apollo-11-d8c63e8a",
+    "kenney__car-kit__garbage-truck",
     "ultrasound_b01",
+    "si__abraham-lincoln-d8c642d6",
+    "kenney__furniture-kit__washerDryerStacked",
     "airSystem_compressor_a01",
-    "engineAssembly_v8_engine_a01"
+    "si__george-washington-d8c63fde",
+    "kenney__mini-dungeon__character-human"
   ],
   "endpoints": {
     "glbBase": "https://atelier-assets.hasanyahsi.com/glb/",
@@ -16,13 +23,15 @@
     "usdBase": "https://huggingface.co/datasets/nvidia/simready-assets/tree/c87614185fef57102b9c9dc1d44b5fa7a2a5d844/"
   },
   "totals": {
-    "assets": 3285,
-    "glbReady": 3285,
+    "assets": 11187,
+    "glbReady": 11187,
     "pendingUsd": 0,
     "reviewFlagged": 392,
+    "cc0Count": 7902,
+    "ccByCount": 3285,
     "sourceBytes": 506142761936,
     "zipBytes": 478771004408,
-    "glbBytes": 3818420212
+    "glbBytes": 8830969964
   },
   "categories": [
     {
@@ -73,7 +82,8 @@
           "name": "wheelChair",
           "count": 1
         }
-      ]
+      ],
+      "source": "simready"
     },
     {
       "id": "02",
@@ -159,7 +169,8 @@
           "name": "carFrame",
           "count": 1
         }
-      ]
+      ],
+      "source": "simready"
     },
     {
       "id": "03",
@@ -253,7 +264,8 @@
           "name": "workstation",
           "count": 1
         }
-      ]
+      ],
+      "source": "simready"
     },
     {
       "id": "04",
@@ -347,7 +359,8 @@
           "name": "stool",
           "count": 1
         }
-      ]
+      ],
+      "source": "simready"
     },
     {
       "id": "05",
@@ -397,7 +410,8 @@
           "name": "refrigerator",
           "count": 6
         }
-      ]
+      ],
+      "source": "simready"
     },
     {
       "id": "06",
@@ -479,7 +493,8 @@
           "name": "tray",
           "count": 2
         }
-      ]
+      ],
+      "source": "simready"
     },
     {
       "id": "07",
@@ -541,7 +556,8 @@
           "name": "security",
           "count": 1
         }
-      ]
+      ],
+      "source": "simready"
     },
     {
       "id": "08",
@@ -615,7 +631,8 @@
           "name": "water",
           "count": 1
         }
-      ]
+      ],
+      "source": "simready"
     },
     {
       "id": "09",
@@ -673,7 +690,8 @@
           "name": "screw",
           "count": 1
         }
-      ]
+      ],
+      "source": "simready"
     },
     {
       "id": "10",
@@ -715,7 +733,8 @@
           "name": "safetyBoard",
           "count": 1
         }
-      ]
+      ],
+      "source": "simready"
     },
     {
       "id": "11",
@@ -781,7 +800,8 @@
           "name": "supply",
           "count": 1
         }
-      ]
+      ],
+      "source": "simready"
     },
     {
       "id": "12",
@@ -815,7 +835,463 @@
           "name": "toys",
           "count": 1
         }
+      ],
+      "source": "simready"
+    },
+    {
+      "id": "k-sci",
+      "source": "kenney",
+      "nameTr": "Bilim Kurgu & Uzay",
+      "nameEn": "Sci-Fi & Space",
+      "fullTr": "Bilim Kurgu & Uzay",
+      "count": 330,
+      "glbCount": 330,
+      "subcategories": [
+        {
+          "name": "Space Kit",
+          "count": 153
+        },
+        {
+          "name": "Space Station Kit",
+          "count": 97
+        },
+        {
+          "name": "Blaster Kit",
+          "count": 40
+        },
+        {
+          "name": "Modular Space Kit",
+          "count": 40
+        }
       ]
+    },
+    {
+      "id": "k-city",
+      "source": "kenney",
+      "nameTr": "Şehir & Ulaşım",
+      "nameEn": "City & Vehicles",
+      "fullTr": "Şehir & Ulaşım",
+      "count": 992,
+      "glbCount": 992,
+      "subcategories": [
+        {
+          "name": "Toy Car Kit",
+          "count": 157
+        },
+        {
+          "name": "Retro Urban Kit",
+          "count": 124
+        },
+        {
+          "name": "Racing Kit",
+          "count": 112
+        },
+        {
+          "name": "Modular Buildings",
+          "count": 108
+        },
+        {
+          "name": "Train Kit",
+          "count": 103
+        },
+        {
+          "name": "City Kit Roads",
+          "count": 95
+        },
+        {
+          "name": "Building Kit",
+          "count": 79
+        },
+        {
+          "name": "Car Kit",
+          "count": 50
+        },
+        {
+          "name": "Watercraft Kit",
+          "count": 46
+        },
+        {
+          "name": "City Kit Commercial",
+          "count": 41
+        },
+        {
+          "name": "City Kit Suburban",
+          "count": 40
+        },
+        {
+          "name": "City Kit Industrial",
+          "count": 37
+        }
+      ]
+    },
+    {
+      "id": "k-nature",
+      "source": "kenney",
+      "nameTr": "Doğa & Hayatta Kalma",
+      "nameEn": "Nature & Survival",
+      "fullTr": "Doğa & Hayatta Kalma",
+      "count": 543,
+      "glbCount": 543,
+      "subcategories": [
+        {
+          "name": "Nature Kit",
+          "count": 329
+        },
+        {
+          "name": "Survival Kit",
+          "count": 80
+        },
+        {
+          "name": "Hexagon Kit",
+          "count": 72
+        },
+        {
+          "name": "Modular Cave Kit",
+          "count": 40
+        },
+        {
+          "name": "Mini Forest",
+          "count": 22
+        }
+      ]
+    },
+    {
+      "id": "k-fantasy",
+      "source": "kenney",
+      "nameTr": "Fantastik & Zindan",
+      "nameEn": "Fantasy & Dungeon",
+      "fullTr": "Fantastik & Zindan",
+      "count": 740,
+      "glbCount": 740,
+      "subcategories": [
+        {
+          "name": "Fantasy Town Kit",
+          "count": 167
+        },
+        {
+          "name": "Tower Defense Kit",
+          "count": 160
+        },
+        {
+          "name": "Retro Fantasy Kit",
+          "count": 105
+        },
+        {
+          "name": "Graveyard Kit",
+          "count": 91
+        },
+        {
+          "name": "Castle Kit",
+          "count": 76
+        },
+        {
+          "name": "Pirate Kit",
+          "count": 72
+        },
+        {
+          "name": "Modular Dungeon Kit",
+          "count": 39
+        },
+        {
+          "name": "Mini Dungeon",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "k-interior",
+      "source": "kenney",
+      "nameTr": "İç Mekan & Yaşam",
+      "nameEn": "Interior & Food",
+      "fullTr": "İç Mekan & Yaşam",
+      "count": 469,
+      "glbCount": 469,
+      "subcategories": [
+        {
+          "name": "Food Kit",
+          "count": 200
+        },
+        {
+          "name": "Furniture Kit",
+          "count": 140
+        },
+        {
+          "name": "Holiday Kit",
+          "count": 99
+        },
+        {
+          "name": "Mini Shop",
+          "count": 30
+        }
+      ]
+    },
+    {
+      "id": "k-chars",
+      "source": "kenney",
+      "nameTr": "Karakter & Yaratıklar",
+      "nameEn": "Characters & Pets",
+      "fullTr": "Karakter & Yaratıklar",
+      "count": 85,
+      "glbCount": 85,
+      "subcategories": [
+        {
+          "name": "Mini Characters",
+          "count": 43
+        },
+        {
+          "name": "Cube Pets",
+          "count": 24
+        },
+        {
+          "name": "Blocky Characters",
+          "count": 18
+        }
+      ]
+    },
+    {
+      "id": "k-arcade",
+      "source": "kenney",
+      "nameTr": "Oyun & Platform",
+      "nameEn": "Arcade & Platformer",
+      "fullTr": "Oyun & Platform",
+      "count": 1004,
+      "glbCount": 1004,
+      "subcategories": [
+        {
+          "name": "Brick Kit",
+          "count": 296
+        },
+        {
+          "name": "Coaster Kit",
+          "count": 183
+        },
+        {
+          "name": "Marble Kit",
+          "count": 162
+        },
+        {
+          "name": "Platformer Kit",
+          "count": 153
+        },
+        {
+          "name": "Minigolf Kit",
+          "count": 126
+        },
+        {
+          "name": "Mini Skate",
+          "count": 42
+        },
+        {
+          "name": "Mini Arena",
+          "count": 22
+        },
+        {
+          "name": "Mini Arcade",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "id": "k-ind",
+      "source": "kenney",
+      "nameTr": "Endüstri & Prototip",
+      "nameEn": "Industry & Prototype",
+      "fullTr": "Endüstri & Prototip",
+      "count": 288,
+      "glbCount": 288,
+      "subcategories": [
+        {
+          "name": "Prototype Kit",
+          "count": 145
+        },
+        {
+          "name": "Factory Kit",
+          "count": 143
+        }
+      ]
+    },
+    {
+      "id": "si-space",
+      "source": "smithsonian",
+      "nameTr": "Uzay & Havacılık",
+      "nameEn": "Air & Space",
+      "fullTr": "Uzay & Havacılık",
+      "count": 14,
+      "glbCount": 14,
+      "subcategories": [
+        {
+          "name": "Smithsonian Astrophysical Observatory",
+          "count": 9
+        },
+        {
+          "name": "National Air and Space Museum",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "si-history",
+      "source": "smithsonian",
+      "nameTr": "Tarih & Kültür",
+      "nameEn": "History & Culture",
+      "fullTr": "Tarih & Kültür",
+      "count": 66,
+      "glbCount": 66,
+      "subcategories": [
+        {
+          "name": "National Museum of American History",
+          "count": 33
+        },
+        {
+          "name": "National Museum of African American History and Culture",
+          "count": 32
+        },
+        {
+          "name": "National Postal Museum",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "si-art",
+      "source": "smithsonian",
+      "nameTr": "Sanat & Tasarım",
+      "nameEn": "Art & Design",
+      "fullTr": "Sanat & Tasarım",
+      "count": 41,
+      "glbCount": 41,
+      "subcategories": [
+        {
+          "name": "National Portrait Gallery",
+          "count": 11
+        },
+        {
+          "name": "National Museum of Asian Art",
+          "count": 11
+        },
+        {
+          "name": "Smithsonian American Art Museum",
+          "count": 9
+        },
+        {
+          "name": "Cooper Hewitt, Smithsonian Design Museum",
+          "count": 6
+        },
+        {
+          "name": "National Museum of African Art",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "si-paleo",
+      "source": "smithsonian",
+      "nameTr": "Fosiller & Botanik",
+      "nameEn": "Fossils & Flora",
+      "fullTr": "Fosiller & Botanik",
+      "count": 236,
+      "glbCount": 236,
+      "subcategories": [
+        {
+          "name": "Paleobiology Dept.",
+          "count": 225
+        },
+        {
+          "name": "Botany Dept.",
+          "count": 5
+        },
+        {
+          "name": "Education & Outreach",
+          "count": 3
+        },
+        {
+          "name": "Smithsonian Gardens",
+          "count": 2
+        },
+        {
+          "name": "Smithsonian Environmental Research Center",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "si-mammals",
+      "source": "smithsonian",
+      "nameTr": "Memeliler & Omurgalılar",
+      "nameEn": "Mammals & Vertebrates",
+      "fullTr": "Memeliler & Omurgalılar",
+      "count": 2145,
+      "glbCount": 2145,
+      "subcategories": [
+        {
+          "name": "Mammals Division",
+          "count": 2138
+        },
+        {
+          "name": "Fishes Division",
+          "count": 4
+        },
+        {
+          "name": "Herpetology Division",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "si-inverts",
+      "source": "smithsonian",
+      "nameTr": "Deniz & Omurgasızlar",
+      "nameEn": "Marine & Invertebrates",
+      "fullTr": "Deniz & Omurgasızlar",
+      "count": 949,
+      "glbCount": 949,
+      "subcategories": [
+        {
+          "name": "Invertebrate Zoology Dept.",
+          "count": 945
+        },
+        {
+          "name": "Entomology Dept.",
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "simready",
+      "nameTr": "NVIDIA SimReady",
+      "nameEn": "NVIDIA SimReady",
+      "license": "CC-BY-4.0",
+      "count": 3285,
+      "glbBytes": 3818420212,
+      "catalogFile": "/data/catalog.v1.json",
+      "repoUrl": "https://huggingface.co/datasets/nvidia/simready-assets",
+      "glbRepoUrl": "https://huggingface.co/datasets/codepawl/simready-glb"
+    },
+    {
+      "id": "kenney",
+      "nameTr": "Kenney 3D",
+      "nameEn": "Kenney 3D",
+      "license": "CC0-1.0",
+      "count": 4451,
+      "glbBytes": 38110572,
+      "catalogFile": "/data/catalog.kenney.json",
+      "repoUrl": "https://kenney.nl/assets?q=3d",
+      "glbRepoUrl": "https://huggingface.co/datasets/codepawl/kenney-glb",
+      "engineBaseUrl": "https://huggingface.co/datasets/codepawl/kenney-glb/resolve/2a5fa8db7313241caa845261ff70cea6b9e5b724/"
+    },
+    {
+      "id": "smithsonian",
+      "nameTr": "Smithsonian 3D",
+      "nameEn": "Smithsonian 3D",
+      "license": "CC0-1.0",
+      "count": 3451,
+      "glbBytes": 4974439180,
+      "catalogFile": "/data/catalog.smithsonian.json",
+      "repoUrl": "https://3d.si.edu",
+      "glbRepoUrl": "https://huggingface.co/datasets/codepawl/smithsonian-3d-glb",
+      "engineBaseUrl": "https://huggingface.co/datasets/codepawl/smithsonian-3d-glb/resolve/60f313bd9895ba9495fa6500e5371b1f7d402684/"
     }
   ]
 }

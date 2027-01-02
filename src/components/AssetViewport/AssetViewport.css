@@ -187,6 +187,22 @@
     transition: transform var(--dur-med) var(--ease-out);
   }
 
+  /* Kenney & Smithsonian WebP thumbs have an opaque studio #e8e8e8 backdrop */
+  .asset-tile[data-source='kenney'] .asset-tile-stage,
+  .asset-tile[data-source='smithsonian'] .asset-tile-stage {
+    padding: 0 0 42px;
+    background: #e8e8e8;
+  }
+
+  .asset-tile[data-source='kenney'] .asset-tile-caption,
+  .asset-tile[data-source='smithsonian'] .asset-tile-caption {
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--bg-tile) 98%, transparent) 68%,
+      transparent 100%
+    );
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .asset-tile:has(.tile-primary-trigger:hover) .asset-tile-stage img {
       transform: scale(1.035);

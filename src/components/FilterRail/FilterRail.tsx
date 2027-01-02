@@ -6,7 +6,9 @@ import type {
   CatalogMeta,
   Density,
   Lang,
+  LicenseFilter,
   SortMode,
+  SourceFilter,
   StatusFilter,
 } from '../../types/catalog';
 import { attachLightDismissFallback, closeTopLayer } from '../../utils/topLayer';
@@ -18,6 +20,10 @@ interface FilterRailProps {
   isDesktop: boolean;
   isOpen: boolean;
   onCloseMobile: () => void;
+  source: SourceFilter;
+  onSourceChange: (source: SourceFilter) => void;
+  license: LicenseFilter;
+  onLicenseChange: (license: LicenseFilter) => void;
   catId: string;
   onCatChange: (catId: string) => void;
   sub: string;
@@ -36,6 +42,10 @@ export function FilterRail({
   isDesktop,
   isOpen,
   onCloseMobile,
+  source,
+  onSourceChange,
+  license,
+  onLicenseChange,
   catId,
   onCatChange,
   sub,
@@ -89,6 +99,11 @@ export function FilterRail({
     };
   }, [isDesktop, isOpen]);
 
+  const handleSourceSelect = (nextSrc: SourceFilter) => {
+    onSourceChange(nextSrc);
+    if (!isDesktop) requestClose();
+  };
+
   const handleCatSelect = (nextCat: string) => {
     onCatChange(nextCat);
     if (!isDesktop) requestClose();
@@ -99,9 +114,96 @@ export function FilterRail({
     if (!isDesktop) requestClose();
   };
 
+  const visibleCategories = (meta?.categories ?? []).filter((cat) => {
+    if (source === 'all') return true;
+    return (cat.source ?? 'simready') === source;
+  });
+
+  const cc0Count = meta?.totals.cc0Count ?? 0;
+  const ccByCount = meta?.totals.ccByCount ?? meta?.totals.assets ?? 0;
+  const hasMultipleSources = (meta?.sources?.length ?? 0) > 1;
+
   const railContent = (
     <div className="rail-inner">
       <div className="rail-scroll">
+        {hasMultipleSources && meta?.sources && (
+          <section className="rail-section" aria-label={t.sourcesLabel}>
+            <h2 className="rail-heading">{t.sourcesLabel}</h2>
+            <ul className="rail-list">
+              <li>
+                <button
+                  type="button"
+                  className={`rail-item ${source === 'all' ? 'is-active' : ''}`}
+                  aria-current={source === 'all' ? 'true' : undefined}
+                  onClick={() => handleSourceSelect('all')}
+                >
+                  <span className="rail-item-label">{t.statusAll}</span>
+                  <span className="rail-item-count">
+                    {formatNumber(meta.totals.assets, lang)}
+                  </span>
+                </button>
+              </li>
+              {meta.sources.map((src) => {
+                const active = source === src.id;
+                const tag = src.license === 'CC0-1.0' ? 'CC0' : 'CC BY';
+                return (
+                  <li key={src.id}>
+                    <button
+                      type="button"
+                      className={`rail-item ${active ? 'is-active' : ''}`}
+                      aria-current={active ? 'true' : undefined}
+                      onClick={() => handleSourceSelect(src.id)}
+                    >
+                      <span className="rail-item-label">
+                        {lang === 'tr' ? src.nameTr : src.nameEn}
+                      </span>
+                      <span className="rail-micro-tag">{tag}</span>
+                      <span className="rail-item-count">{formatNumber(src.count, lang)}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+
+        {hasMultipleSources && (
+          <section className="rail-section" aria-label={t.licenseLabel}>
+            <h2 className="rail-heading">{t.licenseLabel}</h2>
+            <div className="rail-format-list">
+              {(
+                [
+                  { key: 'all', label: t.licenseAll, count: meta?.totals.assets },
+                  { key: 'cc0', label: t.licenseCc0, count: cc0Count },
+                  { key: 'cc-by', label: t.licenseCcBy, count: ccByCount },
+                ] as const
+              ).map((opt) => {
+                const active = license === opt.key;
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    className={`rail-check-row ${active ? 'is-active' : ''}`}
+                    aria-pressed={active}
+                    onClick={() => onLicenseChange(opt.key)}
+                  >
+                    <span
+                      className={`rail-checkbox ${active ? 'is-checked' : ''}`}
+                      aria-hidden="true"
+                    >
+                      {active && <Check size={10} strokeWidth={3} />}
+                    </span>
+                    <span className="rail-item-label">{opt.label}</span>
+                    <span className="rail-item-count">
+                      {opt.count !== undefined ? formatNumber(opt.count, lang) : '—'}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
         <section className="rail-section" aria-label={t.categories}>
           <h2 className="rail-heading">{t.categories}</h2>
           <ul className="rail-list">
@@ -114,12 +216,19 @@ export function FilterRail({
               >
                 <span className="rail-item-label">{t.allCategories}</span>
                 <span className="rail-item-count">
-                  {meta ? formatNumber(meta.totals.assets, lang) : '—'}
+                  {meta
+                    ? formatNumber(
+                        source === 'all'
+                          ? meta.totals.assets
+                          : meta.sources?.find((s) => s.id === source)?.count ?? 0,
+                        lang
+                      )
+                    : '—'}
                 </span>
               </button>
             </li>
 
-            {meta?.categories.map((cat) => {
+            {visibleCategories.map((cat) => {
               const isSelected = catId === cat.id;
               const label = lang === 'tr' ? cat.nameTr : cat.nameEn;
               return (
@@ -146,7 +255,7 @@ export function FilterRail({
                           <span className="rail-item-label">{t.allSubcategories}</span>
                         </button>
                       </li>
-                      {cat.subcategories.slice(0, 14).map((sc) => (
+                      {cat.subcategories.slice(0, 16).map((sc) => (
                         <li key={sc.name}>
                           <button
                             type="button"
@@ -166,39 +275,42 @@ export function FilterRail({
           </ul>
         </section>
 
-        <section className="rail-section" aria-label={t.formatLabel}>
-          <h2 className="rail-heading">{t.formatLabel}</h2>
-          <div className="rail-format-list">
-            {(
-              [
-                { key: 'all', label: t.statusAll, count: meta?.totals.assets },
-                { key: 'glb', label: t.statusGlbLong, count: meta?.totals.glbReady },
-                ...((meta?.totals.pendingUsd ?? 1) > 0
-                  ? [{ key: 'usd' as const, label: t.statusUsdLong, count: meta?.totals.pendingUsd }]
-                  : []),
-              ] as const
-            ).map((opt) => {
-              const active = status === opt.key;
-              return (
-                <button
-                  key={opt.key}
-                  type="button"
-                  className={`rail-check-row ${active ? 'is-active' : ''}`}
-                  aria-pressed={active}
-                  onClick={() => onStatusChange(opt.key)}
-                >
-                  <span className={`rail-checkbox ${active ? 'is-checked' : ''}`} aria-hidden="true">
-                    {active && <Check size={10} strokeWidth={3} />}
-                  </span>
-                  <span className="rail-item-label">{opt.label}</span>
-                  <span className="rail-item-count">
-                    {opt.count !== undefined ? formatNumber(opt.count, lang) : '—'}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
+        {(meta?.totals.pendingUsd ?? 0) > 0 && (
+          <section className="rail-section" aria-label={t.formatLabel}>
+            <h2 className="rail-heading">{t.formatLabel}</h2>
+            <div className="rail-format-list">
+              {(
+                [
+                  { key: 'all', label: t.statusAll, count: meta?.totals.assets },
+                  { key: 'glb', label: t.statusGlbLong, count: meta?.totals.glbReady },
+                  { key: 'usd', label: t.statusUsdLong, count: meta?.totals.pendingUsd },
+                ] as const
+              ).map((opt) => {
+                const active = status === opt.key;
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    className={`rail-check-row ${active ? 'is-active' : ''}`}
+                    aria-pressed={active}
+                    onClick={() => onStatusChange(opt.key)}
+                  >
+                    <span
+                      className={`rail-checkbox ${active ? 'is-checked' : ''}`}
+                      aria-hidden="true"
+                    >
+                      {active && <Check size={10} strokeWidth={3} />}
+                    </span>
+                    <span className="rail-item-label">{opt.label}</span>
+                    <span className="rail-item-count">
+                      {opt.count !== undefined ? formatNumber(opt.count, lang) : '—'}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         <section className="rail-section" aria-label={t.viewAndSortLabel}>
           <h2 className="rail-heading">{t.viewAndSortLabel}</h2>
@@ -242,18 +354,12 @@ export function FilterRail({
       <footer className="rail-footer">
         <div className="rail-footer-line">
           <span>{t.footerSource}</span>
-          <a
-            href="https://huggingface.co/datasets/nvidia/simready-assets"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            NVIDIA CC BY 4.0
-          </a>
+          <span>SimReady · Kenney · SI</span>
         </div>
         <div className="rail-footer-line">
           <span>{t.footerConverted}</span>
           <a
-            href="https://huggingface.co/datasets/codepawl/simready-glb"
+            href="https://huggingface.co/codepawl"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -262,10 +368,8 @@ export function FilterRail({
         </div>
         {meta && (
           <div className="rail-footer-vol">
-            {meta.totals.glbBytes
-              ? `${formatBytes(meta.totals.glbBytes, lang)} GLB · `
-              : ''}
-            {formatBytes(meta.totals.zipBytes, lang)} USD
+            {meta.totals.glbBytes ? `${formatBytes(meta.totals.glbBytes, lang)} GLB · ` : ''}
+            CC BY + CC0
           </div>
         )}
         <div className="rail-maker">

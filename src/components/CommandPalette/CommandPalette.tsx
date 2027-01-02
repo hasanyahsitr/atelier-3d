@@ -1,8 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CornerDownLeft, FileBox, Folder, Search, X } from 'lucide-react';
-import { formatBytes, formatNumber, TRANSLATIONS } from '../../i18n/translations';
+import { formatBytes, formatNumber, getSourceDisplayLabel, TRANSLATIONS } from '../../i18n/translations';
 import type { CatalogAsset, CatalogMeta, Lang } from '../../types/catalog';
-import { getThumbUrl } from '../../utils/media';
+import {
+  getAssetLicense,
+  getAssetPrimaryBytes,
+  getAssetSource,
+  getThumbUrl,
+} from '../../utils/media';
 import { attachLightDismissFallback, closeTopLayer } from '../../utils/topLayer';
 import './CommandPalette.css';
 
@@ -239,7 +244,9 @@ export function CommandPalette({
                       <span className="cmd-row-text">
                         <span className="cmd-row-title">{a.title}</span>
                         <span className="cmd-row-meta">
-                          {a.id} · {a.hasGlb ? 'GLB' : 'USD'} · {formatBytes(a.zipBytes, lang)}
+                          {getSourceDisplayLabel(getAssetSource(a))} ·{' '}
+                          {getAssetLicense(a) === 'CC0-1.0' ? 'CC0' : 'CC BY'} ·{' '}
+                          {formatBytes(getAssetPrimaryBytes(a), lang)}
                         </span>
                       </span>
                       {active && <CornerDownLeft size={12} className="cmd-enter-icon" aria-hidden="true" />}

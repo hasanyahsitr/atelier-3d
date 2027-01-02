@@ -9,7 +9,13 @@ import type {
   Lang,
   ViewMode,
 } from '../../types/catalog';
-import { getGlbUrl, getThumbUrl, getUsdUrl } from '../../utils/media';
+import {
+  getAssetLicense,
+  getAssetPrimaryBytes,
+  getGlbUrl,
+  getThumbUrl,
+  getUsdUrl,
+} from '../../utils/media';
 import { loadViewer3D } from '../../utils/prefetchViewer';
 import { Pagination } from '../Pagination/Pagination';
 import { AssetTile } from './AssetTile';
@@ -222,22 +228,21 @@ export function AssetViewport({
                         <span className="table-cat-text">{catName}</span>
                       </td>
                       <td>
-                        <span className={`status-badge ${asset.hasGlb ? 'is-glb' : 'is-usd'}`}>
-                          {asset.hasGlb ? 'GLB' : 'USD'}
+                        <span
+                          className={`status-badge ${getAssetLicense(asset) === 'CC0-1.0' ? 'is-glb' : 'is-usd'}`}
+                        >
+                          {getAssetLicense(asset) === 'CC0-1.0' ? 'CC0' : 'CC BY'}
                         </span>
                       </td>
                       <td
                         className="col-num table-size"
                         title={
-                          asset.hasGlb && asset.glbBytes
-                            ? `GLB ${formatBytes(asset.glbBytes, lang)} · USD ZIP ${formatBytes(asset.zipBytes, lang)}`
-                            : `USD ZIP ${formatBytes(asset.zipBytes, lang)}`
+                          asset.zipBytes
+                            ? `GLB ${formatBytes(getAssetPrimaryBytes(asset), lang)} · USD ZIP ${formatBytes(asset.zipBytes, lang)}`
+                            : `GLB ${formatBytes(getAssetPrimaryBytes(asset), lang)}`
                         }
                       >
-                        {formatBytes(
-                          asset.hasGlb && asset.glbBytes ? asset.glbBytes : asset.zipBytes,
-                          lang
-                        )}
+                        {formatBytes(getAssetPrimaryBytes(asset), lang)}
                       </td>
                       <td className="col-actions">
                         <div
@@ -268,16 +273,18 @@ export function AssetViewport({
                               <Download size={13} aria-hidden="true" />
                             </a>
                           ) : (
-                            <a
-                              href={getUsdUrl(asset)}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="icon-btn"
-                              aria-label={`${t.downloadUsd}: ${asset.title}`}
-                              title={t.downloadUsd}
-                            >
-                              <ExternalLink size={13} aria-hidden="true" />
-                            </a>
+                            getUsdUrl(asset) && (
+                              <a
+                                href={getUsdUrl(asset)!}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="icon-btn"
+                                aria-label={`${t.downloadUsd}: ${asset.title}`}
+                                title={t.downloadUsd}
+                              >
+                                <ExternalLink size={13} aria-hidden="true" />
+                              </a>
+                            )
                           )}
                         </div>
                       </td>

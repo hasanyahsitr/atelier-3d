@@ -200,11 +200,23 @@ export function App() {
         onLangChange={catalog.setLang}
         theme={catalog.theme}
         onToggleTheme={catalog.toggleTheme}
-        totalCount={catalog.meta?.totals.assets ?? 3285}
+        totalCount={catalog.meta?.totals.assets ?? 11187}
         searchQuery={catalog.queryInput}
         onSearchChange={catalog.setSearch}
-        status={catalog.status}
-        onStatusChange={catalog.setStatus}
+        source={catalog.source}
+        license={catalog.license}
+        onQuickFilter={(next) => {
+          if (next === 'all') {
+            catalog.setSource('all');
+            catalog.setLicense('all');
+          } else if (next === 'cc0') {
+            catalog.setSource('all');
+            catalog.setLicense('cc0');
+          } else {
+            catalog.setLicense('all');
+            catalog.setSource('simready');
+          }
+        }}
         viewMode={catalog.viewMode}
         onViewModeChange={catalog.setViewMode}
         collectionCount={catalog.collectionAssets.length}
@@ -218,7 +230,6 @@ export function App() {
         onToggleInspector={() => setInspectorOpen((v) => !v)}
         isDesktopRail={isDesktopRail}
         isDesktopInspector={isDesktopInspector}
-        hasPendingUsd={(catalog.meta?.totals.pendingUsd ?? 1) > 0}
         onResetAll={catalog.resetFilters}
         searchInputRef={searchInputRef}
       />
@@ -234,6 +245,10 @@ export function App() {
           isDesktop={isDesktopRail}
           isOpen={railOpen}
           onCloseMobile={() => setRailOpen(false)}
+          source={catalog.source}
+          onSourceChange={catalog.setSource}
+          license={catalog.license}
+          onLicenseChange={catalog.setLicense}
           catId={catalog.catId}
           onCatChange={catalog.setCatId}
           sub={catalog.sub}

@@ -97,6 +97,19 @@
     white-space: nowrap;
   }
 
+  .rail-micro-tag {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 1px 4px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-input);
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
   .rail-item-count {
     font-family: var(--font-mono);
     font-size: 0.6875rem;

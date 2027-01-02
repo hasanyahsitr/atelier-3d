@@ -1,7 +1,12 @@
 import { Bookmark, Box, FileBox } from 'lucide-react';
-import { formatBytes, TRANSLATIONS } from '../../i18n/translations';
+import { formatBytes, getSourceDisplayLabel, TRANSLATIONS } from '../../i18n/translations';
 import type { CatalogAsset, Lang } from '../../types/catalog';
-import { getThumbUrl } from '../../utils/media';
+import {
+  getAssetLicense,
+  getAssetPrimaryBytes,
+  getAssetSource,
+  getThumbUrl,
+} from '../../utils/media';
 import { loadViewer3D } from '../../utils/prefetchViewer';
 
 interface AssetTileProps {
@@ -25,16 +30,21 @@ export function AssetTile({
 }: AssetTileProps) {
   const t = TRANSLATIONS[lang];
   const thumbUrl = getThumbUrl(asset);
+  const src = getAssetSource(asset);
+  const lic = getAssetLicense(asset);
+  const bytes = getAssetPrimaryBytes(asset);
+  const licShort = lic === 'CC0-1.0' ? 'CC0' : 'CC BY';
   const metaLine = asset.hasGlb
-    ? asset.glbBytes
-      ? `GLB · ${formatBytes(asset.glbBytes, lang)}`
-      : `GLB · USD ${formatBytes(asset.zipBytes, lang)}`
-    : `USD · ${formatBytes(asset.zipBytes, lang)}`;
+    ? src === 'simready'
+      ? `${licShort} · ${formatBytes(bytes, lang)}`
+      : `${licShort} · ${getSourceDisplayLabel(src)} · ${formatBytes(bytes, lang)}`
+    : `USD · ${formatBytes(bytes, lang)}`;
 
   return (
     <article
       className={`asset-tile ${isSelected ? 'is-selected' : ''}`}
       data-asset-id={asset.id}
+      data-source={src}
       onMouseEnter={() => {
         if (asset.hasGlb) void loadViewer3D();
       }}
