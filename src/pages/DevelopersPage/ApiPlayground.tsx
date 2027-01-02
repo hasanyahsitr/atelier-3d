@@ -353,7 +353,7 @@ export function ApiPlayground({ lang }: ApiPlaygroundProps) {
                   <article key={item.id} className="dev-result-tile">
                     <div className="dev-result-thumb" data-source={item.source}>
                       {item.thumbUrl && (
-                        <img src={item.thumbUrl} alt={item.title} loading="lazy" decoding="async" />
+                        <img src={item.thumbUrl} alt={item.title} loading="eager" decoding="async" />
                       )}
                     </div>
                     <div className="dev-result-body">
