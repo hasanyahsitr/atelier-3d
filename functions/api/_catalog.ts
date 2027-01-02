@@ -946,10 +946,12 @@ export async function searchCatalog(
 
   if (sort === 'featured') {
     const endTarget = offset + limit;
+    let matchIdx = 0;
     const scanRes = scanMatchingOffsets(hay, tsv, meta, params, (tsvOff) => {
-      if (total >= offset && total < endTarget) {
+      if (matchIdx >= offset && matchIdx < endTarget) {
         selectedOffsets.push(tsvOff);
       }
+      matchIdx += 1;
     });
     total = scanRes.total;
   } else {
