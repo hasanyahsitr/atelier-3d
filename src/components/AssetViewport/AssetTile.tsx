@@ -1,4 +1,4 @@
-import { Bookmark, Box, FileBox } from 'lucide-react';
+import { Bookmark, Box, FileBox, Play } from 'lucide-react';
 import { formatBytes, getSourceDisplayLabel, TRANSLATIONS } from '../../i18n/translations';
 import type { CatalogAsset, Lang } from '../../types/catalog';
 import {
@@ -39,6 +39,8 @@ export function AssetTile({
       ? `${licShort} · ${formatBytes(bytes, lang)}`
       : `${licShort} · ${getSourceDisplayLabel(src)} · ${formatBytes(bytes, lang)}`
     : `USD · ${formatBytes(bytes, lang)}`;
+  const shortSource =
+    src === 'smithsonian' ? 'SI' : src === 'quaternius' ? 'Quat' : 'Kenney';
 
   return (
     <article
@@ -66,6 +68,13 @@ export function AssetTile({
           </div>
         )}
       </div>
+
+      {asset.animated && (
+        <span className="tile-anim-badge" title={t.animatedLabel} aria-label={t.animatedLabel}>
+          <Play size={8} fill="currentColor" aria-hidden="true" />
+          <span>ANIM</span>
+        </span>
+      )}
 
       <button
         type="button"
@@ -101,7 +110,7 @@ export function AssetTile({
               {licShort} ·{' '}
               <span className="tile-src-full">{getSourceDisplayLabel(src)}</span>
               <span className="tile-src-short" aria-hidden="true">
-                {src === 'smithsonian' ? 'SI' : 'Kenney'}
+                {shortSource}
               </span>{' '}
               · {formatBytes(bytes, lang)}
             </span>

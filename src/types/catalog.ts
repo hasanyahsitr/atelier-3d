@@ -8,7 +8,7 @@ export type ViewMode = 'grid' | 'list';
 
 export type StatusFilter = 'all' | 'glb' | 'usd';
 
-export type AssetSource = 'simready' | 'kenney' | 'smithsonian';
+export type AssetSource = 'simready' | 'kenney' | 'smithsonian' | 'quaternius';
 
 export type SourceFilter = 'all' | AssetSource;
 
@@ -36,6 +36,7 @@ export interface CatalogAsset {
   tris?: number;
   animated?: boolean;
   rigged?: boolean;
+  clips?: string[];
   sha256?: string;
   hasGlb: boolean;
   review?: boolean;
@@ -91,6 +92,7 @@ export interface CatalogMeta {
     reviewFlagged: number;
     cc0Count?: number;
     ccByCount?: number;
+    animatedCount?: number;
     sourceBytes: number;
     zipBytes: number;
     glbBytes?: number;
@@ -102,6 +104,7 @@ export interface ViewerMetrics {
   triangles: number;
   meshes: number;
   materials: number;
+  animations?: number;
   glbBytes?: number;
   dimensions: {
     x: number;

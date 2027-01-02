@@ -24,6 +24,8 @@ interface FilterRailProps {
   onSourceChange: (source: SourceFilter) => void;
   license: LicenseFilter;
   onLicenseChange: (license: LicenseFilter) => void;
+  animatedOnly: boolean;
+  onAnimatedOnlyChange: (next: boolean) => void;
   catId: string;
   onCatChange: (catId: string) => void;
   sub: string;
@@ -46,6 +48,8 @@ export function FilterRail({
   onSourceChange,
   license,
   onLicenseChange,
+  animatedOnly,
+  onAnimatedOnlyChange,
   catId,
   onCatChange,
   sub,
@@ -121,6 +125,7 @@ export function FilterRail({
 
   const cc0Count = meta?.totals.cc0Count ?? 0;
   const ccByCount = meta?.totals.ccByCount ?? meta?.totals.assets ?? 0;
+  const animatedCount = meta?.totals.animatedCount ?? 0;
   const hasMultipleSources = (meta?.sources?.length ?? 0) > 1;
 
   const railContent = (
@@ -154,7 +159,9 @@ export function FilterRail({
                       ? 'Kenney 3D'
                       : src.id === 'smithsonian'
                         ? 'Smithsonian'
-                        : fullName;
+                        : src.id === 'quaternius'
+                          ? 'Quaternius'
+                          : fullName;
                 return (
                   <li key={src.id}>
                     <button
@@ -208,6 +215,24 @@ export function FilterRail({
                   </button>
                 );
               })}
+              {animatedCount > 0 && (
+                <button
+                  type="button"
+                  className={`rail-check-row ${animatedOnly ? 'is-active' : ''}`}
+                  aria-pressed={animatedOnly}
+                  onClick={() => onAnimatedOnlyChange(!animatedOnly)}
+                  style={{ marginBlockStart: '4px' }}
+                >
+                  <span
+                    className={`rail-checkbox ${animatedOnly ? 'is-checked' : ''}`}
+                    aria-hidden="true"
+                  >
+                    {animatedOnly && <Check size={10} strokeWidth={3} />}
+                  </span>
+                  <span className="rail-item-label">{t.animatedOnlyLabel}</span>
+                  <span className="rail-item-count">{formatNumber(animatedCount, lang)}</span>
+                </button>
+              )}
             </div>
           </section>
         )}
@@ -362,7 +387,7 @@ export function FilterRail({
       <footer className="rail-footer">
         <div className="rail-footer-line">
           <span>{t.footerSource}</span>
-          <span>SimReady · Kenney · SI</span>
+          <span>SimReady · Kenney · SI · Quat</span>
         </div>
         <div className="rail-footer-line">
           <span>{t.footerConverted}</span>
@@ -407,6 +432,9 @@ export function FilterRail({
               rel="noopener noreferrer"
             >
               <span>GitHub</span>
+            </a>
+            <a href="/llms.txt" target="_blank" rel="noopener noreferrer">
+              <span>API / MCP</span>
             </a>
             <a
               href={AUTHOR_LINKS.sponsors}

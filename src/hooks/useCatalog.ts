@@ -26,7 +26,7 @@ const STORAGE_LANG_KEY = 'atelier_lang_v4';
 const STORAGE_THEME_KEY = 'atelier_theme_v4';
 const STORAGE_DENSITY_KEY = 'atelier_density_v4';
 const STORAGE_VIEW_KEY = 'atelier_view_v4';
-const CATALOG_VERSION = 'v6-multi';
+const CATALOG_VERSION = 'v7-multi';
 export const PAGE_SIZE = 60;
 
 function readUrlLang(): Lang | null {
@@ -99,12 +99,16 @@ function readUrlParams() {
     statusRaw === 'glb' || statusRaw === 'usd' ? statusRaw : 'all';
   const sourceRaw = sp.get('source');
   const source: SourceFilter =
-    sourceRaw === 'simready' || sourceRaw === 'kenney' || sourceRaw === 'smithsonian'
+    sourceRaw === 'simready' ||
+    sourceRaw === 'kenney' ||
+    sourceRaw === 'smithsonian' ||
+    sourceRaw === 'quaternius'
       ? sourceRaw
       : 'all';
   const licRaw = sp.get('license');
   const license: LicenseFilter =
     licRaw === 'cc0' || licRaw === 'cc-by' ? licRaw : 'all';
+  const animatedOnly = sp.get('animated') === '1';
   const sortRaw = sp.get('sort');
   const sort: SortMode =
     sortRaw === 'name_asc' || sortRaw === 'size_asc' || sortRaw === 'size_desc'
@@ -118,6 +122,7 @@ function readUrlParams() {
     sub: sp.get('sub') || '',
     source,
     license,
+    animatedOnly,
     status,
     sort,
     page,
@@ -167,6 +172,7 @@ export function useCatalog() {
   const [debouncedQuery, setDebouncedQuery] = useState(initial.query);
   const [source, setSourceState] = useState<SourceFilter>(initial.source);
   const [license, setLicenseState] = useState<LicenseFilter>(initial.license);
+  const [animatedOnly, setAnimatedOnlyState] = useState<boolean>(initial.animatedOnly);
   const [catId, setCatIdState] = useState(initial.catId);
   const [sub, setSubState] = useState(initial.sub);
   const [status, setStatusState] = useState<StatusFilter>(initial.status);
@@ -212,11 +218,11 @@ export function useCatalog() {
         })
       );
 
-      // Reorder shard order for balanced interleaving: simready, smithsonian, kenney
+      // Reorder shard order for balanced 4-source interleaving
       const bySrc = new Map<AssetSource, CatalogAsset[]>();
       sourceDefs.forEach((s, idx) => bySrc.set(s.id, shardLists[idx]));
       const orderedLists: CatalogAsset[][] = [];
-      for (const sid of ['simready', 'smithsonian', 'kenney'] as AssetSource[]) {
+      for (const sid of ['simready', 'quaternius', 'smithsonian', 'kenney'] as AssetSource[]) {
         const list = bySrc.get(sid);
         if (list && list.length > 0) orderedLists.push(list);
       }
@@ -310,6 +316,7 @@ export function useCatalog() {
     if (syncLangInUrl) sp.set('lang', lang);
     if (source !== 'all') sp.set('source', source);
     if (license !== 'all') sp.set('license', license);
+    if (animatedOnly) sp.set('animated', '1');
     if (debouncedQuery.trim()) sp.set('q', debouncedQuery.trim());
     if (catId) sp.set('cat', catId);
     if (sub) sp.set('sub', sub);
@@ -322,7 +329,7 @@ export function useCatalog() {
     if (nextUrl !== `${window.location.pathname}${window.location.search}`) {
       window.history.replaceState(null, '', nextUrl);
     }
-  }, [syncLangInUrl, lang, source, license, debouncedQuery, catId, sub, status, sort, page, activeAssetId]);
+  }, [syncLangInUrl, lang, source, license, animatedOnly, debouncedQuery, catId, sub, status, sort, page, activeAssetId]);
 
   const categoryMap = useMemo(() => {
     const map = new Map<string, CatalogMeta['categories'][number]>();
@@ -345,11 +352,16 @@ export function useCatalog() {
       const src = getAssetSource(item);
       const lic = getAssetLicense(item);
       const licWords = lic === 'CC0-1.0' ? 'cc0 public domain kamu mali' : 'cc-by cc by 4.0 nvidia';
+      const animWords = item.animated
+        ? `animated rigged animasyon ${item.clips ? item.clips.join(' ') : ''}`
+        : item.rigged
+          ? 'rigged'
+          : '';
       return {
         item,
         src,
         lic,
-        hay: `${item.id} ${item.title} ${item.sub} ${item.author ?? ''} ${src} ${licWords} ${cat?.nameTr ?? ''} ${cat?.nameEn ?? ''}`.toLocaleLowerCase(
+        hay: `${item.id} ${item.title} ${item.sub} ${item.author ?? ''} ${src} ${licWords} ${animWords} ${cat?.nameTr ?? ''} ${cat?.nameEn ?? ''}`.toLocaleLowerCase(
           locale
         ),
       };
@@ -394,6 +406,7 @@ export function useCatalog() {
       if (source !== 'all' && src !== source) continue;
       if (license === 'cc0' && lic !== 'CC0-1.0') continue;
       if (license === 'cc-by' && lic !== 'CC-BY-4.0') continue;
+      if (animatedOnly && !item.animated) continue;
       if (catId && item.catId !== catId) continue;
       if (sub && item.sub !== sub) continue;
       if (status === 'glb' && !item.hasGlb) continue;
@@ -420,7 +433,7 @@ export function useCatalog() {
     }
 
     return out;
-  }, [searchIndex, source, license, debouncedQuery, catId, sub, status, sort, lang]);
+  }, [searchIndex, source, license, animatedOnly, debouncedQuery, catId, sub, status, sort, lang]);
 
   // Jump straight to the page containing a deep-linked ?asset=<id> once loaded
   useEffect(() => {
@@ -510,6 +523,11 @@ export function useCatalog() {
     setPageState(1);
   }, []);
 
+  const setAnimatedOnly = useCallback((next: boolean) => {
+    setAnimatedOnlyState(next);
+    setPageState(1);
+  }, []);
+
   const setCatId = useCallback((next: string) => {
     setCatIdState(next);
     setSubState('');
@@ -541,6 +559,7 @@ export function useCatalog() {
     setDebouncedQuery('');
     setSourceState('all');
     setLicenseState('all');
+    setAnimatedOnlyState(false);
     setCatIdState('');
     setSubState('');
     setStatusState('all');
@@ -562,6 +581,7 @@ export function useCatalog() {
     debouncedQuery.trim() ||
       source !== 'all' ||
       license !== 'all' ||
+      animatedOnly ||
       catId ||
       sub ||
       status !== 'all' ||
@@ -590,6 +610,8 @@ export function useCatalog() {
     setSource,
     license,
     setLicense,
+    animatedOnly,
+    setAnimatedOnly,
     catId,
     setCatId,
     sub,

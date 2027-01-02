@@ -1,19 +1,23 @@
 {
-  "version": "v6-multi",
-  "generatedAt": "2027-01-02T09:00:17Z",
+  "version": "v7-multi",
+  "generatedAt": "2027-01-02T10:05:33Z",
   "sourceRevision": "c87614185fef57102b9c9dc1d44b5fa7a2a5d844",
   "glbRevision": "c8164c030c555b1fac02f4c4eebecb28e028d4d4",
   "heroIds": [
     "powerTool_welding_station_a01",
+    "quat__animatedalien__Alien",
     "si__1903-wright-flyer-d8c62e5e",
     "kenney__space-kit__turret_double",
     "engineAssembly_v8_engine_a01",
+    "quat__animatedmech__George",
     "si__command-module-apollo-11-d8c63e8a",
     "kenney__car-kit__garbage-truck",
     "ultrasound_b01",
+    "quat__animateddinosaurs__Apatosaurus",
     "si__abraham-lincoln-d8c642d6",
     "kenney__furniture-kit__washerDryerStacked",
     "airSystem_compressor_a01",
+    "quat__knightcharacter__KnightCharacter",
     "si__george-washington-d8c63fde",
     "kenney__mini-dungeon__character-human"
   ],
@@ -23,15 +27,16 @@
     "usdBase": "https://huggingface.co/datasets/nvidia/simready-assets/tree/c87614185fef57102b9c9dc1d44b5fa7a2a5d844/"
   },
   "totals": {
-    "assets": 11187,
-    "glbReady": 11187,
+    "assets": 11984,
+    "glbReady": 11984,
     "pendingUsd": 0,
     "reviewFlagged": 392,
-    "cc0Count": 7902,
+    "cc0Count": 8699,
     "ccByCount": 3285,
+    "animatedCount": 298,
     "sourceBytes": 506142761936,
     "zipBytes": 478771004408,
-    "glbBytes": 8830969964
+    "glbBytes": 8863976608
   },
   "categories": [
     {
@@ -1255,6 +1260,244 @@
           "count": 4
         }
       ]
+    },
+    {
+      "id": "q-chars",
+      "source": "quaternius",
+      "nameTr": "Animasyonlu Karakterler",
+      "nameEn": "Animated Characters",
+      "fullTr": "Animasyonlu Karakterler",
+      "count": 80,
+      "glbCount": 80,
+      "subcategories": [
+        {
+          "name": "Cute Animated Monsters Pack",
+          "count": 21
+        },
+        {
+          "name": "RPG Character Pack",
+          "count": 11
+        },
+        {
+          "name": "Animated Knight Pack",
+          "count": 9
+        },
+        {
+          "name": "Animated Men Pack",
+          "count": 8
+        },
+        {
+          "name": "Animated Women Pack",
+          "count": 8
+        },
+        {
+          "name": "Easy Enemy Pack",
+          "count": 6
+        },
+        {
+          "name": "Animated Mech Pack",
+          "count": 4
+        },
+        {
+          "name": "Animated Monster Pack",
+          "count": 4
+        },
+        {
+          "name": "Animated Alien Pack",
+          "count": 2
+        },
+        {
+          "name": "Animated Man Pack",
+          "count": 2
+        },
+        {
+          "name": "Animated Woman Pack",
+          "count": 2
+        },
+        {
+          "name": "Animated Zombie Pack",
+          "count": 2
+        },
+        {
+          "name": "Animated Robot Pack",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "q-creatures",
+      "source": "quaternius",
+      "nameTr": "Hayvanlar & Dinozorlar",
+      "nameEn": "Animals & Dinosaurs",
+      "fullTr": "Hayvanlar & Dinozorlar",
+      "count": 72,
+      "glbCount": 72,
+      "subcategories": [
+        {
+          "name": "Animated Cute Fish Pack",
+          "count": 52
+        },
+        {
+          "name": "Animated Fish Pack",
+          "count": 7
+        },
+        {
+          "name": "Farm Animal Pack",
+          "count": 7
+        },
+        {
+          "name": "Animated Dinosaur Pack",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "q-fantasy",
+      "source": "quaternius",
+      "nameTr": "Orta Çağ & Zindan",
+      "nameEn": "Medieval & Dungeons",
+      "fullTr": "Orta Çağ & Zindan",
+      "count": 181,
+      "glbCount": 181,
+      "subcategories": [
+        {
+          "name": "Modular Dungeons Pack",
+          "count": 48
+        },
+        {
+          "name": "Modular Dungeon Pack",
+          "count": 41
+        },
+        {
+          "name": "Modular Medieval Building Pack",
+          "count": 30
+        },
+        {
+          "name": "Medieval Village Pack",
+          "count": 25
+        },
+        {
+          "name": "Modular Weapons Pack",
+          "count": 24
+        },
+        {
+          "name": "RPG Essentials Pack",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "id": "q-scifi",
+      "source": "quaternius",
+      "nameTr": "Bilim Kurgu & Cyberpunk",
+      "nameEn": "Sci-Fi & Cyberpunk",
+      "fullTr": "Bilim Kurgu & Cyberpunk",
+      "count": 130,
+      "glbCount": 130,
+      "subcategories": [
+        {
+          "name": "Cyberpunk Game Kit",
+          "count": 71
+        },
+        {
+          "name": "Steampunk Turret Pack",
+          "count": 37
+        },
+        {
+          "name": "Sci-Fi Gun Pack",
+          "count": 7
+        },
+        {
+          "name": "Animated Guns Pack",
+          "count": 6
+        },
+        {
+          "name": "Spaceships Pack",
+          "count": 5
+        },
+        {
+          "name": "Animated Tanks Pack",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "q-world",
+      "source": "quaternius",
+      "nameTr": "Doğa, Çiftlik & Hayatta Kalma",
+      "nameEn": "Nature, Farm & Survival",
+      "fullTr": "Doğa, Çiftlik & Hayatta Kalma",
+      "count": 168,
+      "glbCount": 168,
+      "subcategories": [
+        {
+          "name": "Ultimate Crops Pack",
+          "count": 78
+        },
+        {
+          "name": "Survival Pack",
+          "count": 53
+        },
+        {
+          "name": "Farm Buildings Pack",
+          "count": 13
+        },
+        {
+          "name": "Simple Nature Pack",
+          "count": 13
+        },
+        {
+          "name": "Texture Fantasy Nature Pack",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "id": "q-city",
+      "source": "quaternius",
+      "nameTr": "Şehir, Ulaşım & Eşyalar",
+      "nameEn": "City, Vehicles & Props",
+      "fullTr": "Şehir, Ulaşım & Eşyalar",
+      "count": 166,
+      "glbCount": 166,
+      "subcategories": [
+        {
+          "name": "Modular Platformer Pack",
+          "count": 53
+        },
+        {
+          "name": "Modular Streets Pack",
+          "count": 25
+        },
+        {
+          "name": "Furniture Pack",
+          "count": 23
+        },
+        {
+          "name": "Junk Food Pack",
+          "count": 16
+        },
+        {
+          "name": "Modular Train Pack",
+          "count": 15
+        },
+        {
+          "name": "Public Transport Pack",
+          "count": 12
+        },
+        {
+          "name": "Buildings Pack",
+          "count": 9
+        },
+        {
+          "name": "Cars Pack",
+          "count": 7
+        },
+        {
+          "name": "Ships Pack",
+          "count": 6
+        }
+      ]
     }
   ],
   "sources": [
@@ -1292,6 +1535,18 @@
       "repoUrl": "https://3d.si.edu",
       "glbRepoUrl": "https://huggingface.co/datasets/codepawl/smithsonian-3d-glb",
       "engineBaseUrl": "https://huggingface.co/datasets/codepawl/smithsonian-3d-glb/resolve/60f313bd9895ba9495fa6500e5371b1f7d402684/"
+    },
+    {
+      "id": "quaternius",
+      "nameTr": "Quaternius 3D",
+      "nameEn": "Quaternius 3D",
+      "license": "CC0-1.0",
+      "count": 797,
+      "glbBytes": 33006644,
+      "catalogFile": "/data/catalog.quaternius.json",
+      "repoUrl": "https://quaternius.com",
+      "glbRepoUrl": "https://huggingface.co/datasets/codepawl/quaternius-glb",
+      "engineBaseUrl": "https://huggingface.co/datasets/codepawl/quaternius-glb/resolve/4f4ad38960aafc5918fd039e32b081953d956dcd/"
     }
   ]
 }

@@ -61,6 +61,10 @@ export function getGlbUrl(asset: CatalogAsset): string | null {
     const stem = asset.id.replace(/^si__/, '');
     return `${getAssetsOrigin()}/smithsonian/glb/${encodeURIComponent(stem)}.glb`;
   }
+  if (src === 'quaternius') {
+    const stem = asset.id.replace(/^quat__/, '');
+    return `${getAssetsOrigin()}/quaternius/glb/${encodeURIComponent(stem)}.glb`;
+  }
   if (MEDIA_BASE) return `${MEDIA_BASE}/glb/${encodeURIComponent(asset.id)}.glb`;
   return `${activeEndpoints.glbBase}${encodeURIComponent(asset.id)}.glb`;
 }
@@ -75,6 +79,10 @@ export function getThumbUrl(asset: CatalogAsset): string | null {
   if (src === 'smithsonian') {
     const stem = asset.id.replace(/^si__/, '');
     return `${getAssetsOrigin()}/smithsonian/thumbs/${encodeURIComponent(stem)}.webp`;
+  }
+  if (src === 'quaternius') {
+    const stem = asset.id.replace(/^quat__/, '');
+    return `${getAssetsOrigin()}/quaternius/thumbs/${encodeURIComponent(stem)}.webp`;
   }
   if (MEDIA_BASE) return `${MEDIA_BASE}/thumbs/${encodeURIComponent(asset.id)}.webp`;
   return `${activeEndpoints.thumbBase}${encodeURIComponent(asset.id)}.webp`;
@@ -99,7 +107,9 @@ export function getEngineGlbUrl(asset: CatalogAsset): string | null {
       ? 'https://huggingface.co/datasets/codepawl/kenney-glb/resolve/main/'
       : src === 'smithsonian'
         ? 'https://huggingface.co/datasets/codepawl/smithsonian-3d-glb/resolve/main/'
-        : '');
+        : src === 'quaternius'
+          ? 'https://huggingface.co/datasets/codepawl/quaternius-glb/resolve/main/'
+          : '');
   if (!base) return null;
   return `${base.replace(/\/+$/, '')}/${asset.enginePath.replace(/^\/+/, '')}`;
 }

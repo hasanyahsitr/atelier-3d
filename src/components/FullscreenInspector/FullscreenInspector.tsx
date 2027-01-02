@@ -386,7 +386,14 @@ export function FullscreenInspector({
             <div className="detail-row">
               <span className="detail-label">Rig</span>
               <span className="detail-value">
-                {[asset.animated ? t.animatedLabel : '', asset.rigged ? t.riggedLabel : '']
+                {[
+                  asset.animated
+                    ? asset.clips && asset.clips.length > 0
+                      ? `${t.animatedLabel} (${asset.clips.length})`
+                      : t.animatedLabel
+                    : '',
+                  asset.rigged ? t.riggedLabel : '',
+                ]
                   .filter(Boolean)
                   .join(' · ')}
               </span>

@@ -6,7 +6,7 @@ export const TRANSLATIONS = {
     skipToContent: 'Kataloğa geç',
     brandTitle: 'ATELIER',
     brandMarkSuffix: '3D',
-    docTitleDefault: 'ATELIER 3D — 11.187 Açık Kaynak 3D Model Stüdyosu',
+    docTitleDefault: 'ATELIER 3D — 11.984 Açık Kaynak 3D Model Stüdyosu',
     themeLight: 'Açık tema',
     themeDark: 'Koyu tema',
     commandSearchPlaceholder: 'Model, kaynak, CC0 veya paket ara…',
@@ -30,6 +30,11 @@ export const TRANSLATIONS = {
     licenseCc0Short: 'CC0',
     licenseCcBy: 'CC BY 4.0',
     licenseCcByShort: 'CC BY',
+    animatedOnlyLabel: 'Animasyonlu 3D',
+    animationClipLabel: 'Animasyon klibi',
+    playAnimation: 'Oynat',
+    pauseAnimation: 'Duraklat',
+    animationSpeed: 'Oynatma hızı',
     quickCc0: 'CC0',
     quickSimReady: 'SimReady',
     collection: 'Koleksiyon',
@@ -54,17 +59,20 @@ export const TRANSLATIONS = {
     aboutTooltip: 'Hakkında & Lisans',
     aboutTitle: 'ATELIER 3D Hakkında',
     aboutLead:
-      'Üç açık kaynak 3D arşivini (NVIDIA SimReady, Kenney 3D ve Smithsonian Open Access 3D) tek bir hızlı stüdyoda birleştiren, 11.187 modelin tamamını tarayıcıda canlı WebGL ile inceleyebileceğiniz katalog.',
+      'Dört açık kaynak 3D arşivini (NVIDIA SimReady, Kenney 3D, Smithsonian Open Access 3D ve Quaternius 3D) tek bir hızlı stüdyoda birleştiren, 11.984 modelin tamamını tarayıcıda canlı WebGL ile inceleyebileceğiniz katalog.',
     aboutUsageTitle: 'Nasıl Kullanılır?',
     aboutUsageBlender: 'Blender / Unity / Unreal / Godot',
-    aboutUsageBlenderDesc: 'Hafif web GLB veya Kenney/Smithsonian için düz (Meshopt\'suz) Engine GLB indirin.',
-    aboutUsageWeb: 'Web / Three.js / model-viewer',
-    aboutUsageWebDesc: 'İnceleyici altındaki geliştirici bölümünden doğrudan GLB URL ve embed kodunu kopyalayın.',
+    aboutUsageBlenderDesc:
+      'Hafif web GLB veya Kenney/Smithsonian/Quaternius için düz (Meshopt\'suz) Engine GLB indirin.',
+    aboutUsageWeb: 'Web / Three.js / model-viewer / MCP',
+    aboutUsageWebDesc:
+      'İnceleyici içinden Three.js, R3F ve HTML kodunu kopyalayın; AI ajanları için /api/mcp ve /llms.txt uç noktalarını kullanın.',
     aboutUsageUsd: 'Ham OpenUSD & CC0 Arşivleri',
-    aboutUsageUsdDesc: 'SimReady fizik paketleri (478,8 GB) Hugging Face üzerinde, Kenney ve Smithsonian ise CC0 1.0 kamu malı lisansıyla sunulur.',
+    aboutUsageUsdDesc:
+      'SimReady fizik paketleri (478,8 GB) Hugging Face üzerinde; Kenney, Smithsonian ve Quaternius ise CC0 1.0 kamu malı lisansıyla sunulur.',
     aboutLicenseTitle: 'Lisanslar & Atıf',
     aboutLicenseBody:
-      'NVIDIA SimReady varlıkları CC BY 4.0 lisansıyla atıf gerektirir. Kenney 3D ve Smithsonian Open Access 3D taramaları CC0 1.0 (Kamu Malı) lisanslıdır. WebGL GLB katmanları codepawl/simready-glb, kenney-glb ve smithsonian-3d-glb paketleriyle sunulmaktadır; Smithsonian adı ve logosu marka hakkı kapsamındadır.',
+      'NVIDIA SimReady varlıkları CC BY 4.0 lisansıyla atıf gerektirir. Kenney 3D, Smithsonian Open Access 3D ve Quaternius 3D modelleri CC0 1.0 (Kamu Malı) lisanslıdır. WebGL GLB katmanları codepawl/simready-glb, kenney-glb, smithsonian-3d-glb ve quaternius-glb paketleriyle sunulmaktadır; Smithsonian adı ve logosu marka hakkı kapsamındadır.',
     aboutShortcutsTitle: 'Klavye Kısayolları',
     filtersLabel: 'Filtreler',
     closePanel: 'Paneli kapat',
@@ -182,7 +190,7 @@ export const TRANSLATIONS = {
     skipToContent: 'Skip to catalog',
     brandTitle: 'ATELIER',
     brandMarkSuffix: '3D',
-    docTitleDefault: 'ATELIER 3D — 11,187 Open 3D Assets (SimReady + CC0)',
+    docTitleDefault: 'ATELIER 3D — 11,984 Open 3D Assets (SimReady + CC0)',
     themeLight: 'Light theme',
     themeDark: 'Dark theme',
     commandSearchPlaceholder: 'Search model, source, CC0, or kit…',
@@ -206,6 +214,11 @@ export const TRANSLATIONS = {
     licenseCc0Short: 'CC0',
     licenseCcBy: 'CC BY 4.0',
     licenseCcByShort: 'CC BY',
+    animatedOnlyLabel: 'Animated 3D',
+    animationClipLabel: 'Animation clip',
+    playAnimation: 'Play',
+    pauseAnimation: 'Pause',
+    animationSpeed: 'Playback speed',
     quickCc0: 'CC0',
     quickSimReady: 'SimReady',
     collection: 'Collection',
@@ -230,17 +243,20 @@ export const TRANSLATIONS = {
     aboutTooltip: 'About & License',
     aboutTitle: 'About ATELIER 3D',
     aboutLead:
-      'A unified monochrome web studio for browsing 11,187 open-source 3D assets across NVIDIA SimReady, Kenney 3D (CC0), and Smithsonian Open Access 3D (CC0)—all live in WebGL.',
+      'A unified monochrome web studio for browsing 11,984 open-source 3D assets across NVIDIA SimReady, Kenney 3D (CC0), Smithsonian Open Access 3D (CC0), and Quaternius 3D (CC0)—all live in WebGL.',
     aboutUsageTitle: 'How to Use',
     aboutUsageBlender: 'Blender / Unity / Unreal / Godot',
-    aboutUsageBlenderDesc: 'Download lightweight Web GLB directly, or plain Engine GLB (no meshopt) for Kenney & Smithsonian.',
-    aboutUsageWeb: 'Web / Three.js / model-viewer',
-    aboutUsageWebDesc: 'Copy the direct GLB URL and ready-to-use embed snippet from the asset inspector.',
+    aboutUsageBlenderDesc:
+      'Download lightweight Web GLB directly, or plain Engine GLB (no meshopt) for Kenney, Smithsonian & Quaternius.',
+    aboutUsageWeb: 'Web / Three.js / model-viewer / MCP',
+    aboutUsageWebDesc:
+      'Copy Three.js, R3F, or HTML snippets from the inspector, or connect AI agents via /api/mcp and /llms.txt.',
     aboutUsageUsd: 'Raw OpenUSD & CC0 Archives',
-    aboutUsageUsdDesc: 'SimReady physics zips (478.8 GB) stay on Hugging Face; Kenney & Smithsonian are public-domain CC0 1.0.',
+    aboutUsageUsdDesc:
+      'SimReady physics zips (478.8 GB) stay on Hugging Face; Kenney, Smithsonian & Quaternius are public-domain CC0 1.0.',
     aboutLicenseTitle: 'Licenses & Attribution',
     aboutLicenseBody:
-      'NVIDIA SimReady assets are CC BY 4.0 (keep attribution). Kenney 3D and Smithsonian Open Access 3D scans are CC0 1.0 (Public Domain). WebGL GLB packs are served from codepawl/simready-glb, kenney-glb, and smithsonian-3d-glb. Not endorsed by the Smithsonian Institution; Smithsonian name and logos remain trademarked.',
+      'NVIDIA SimReady assets are CC BY 4.0 (keep attribution). Kenney 3D, Smithsonian Open Access 3D, and Quaternius 3D assets are CC0 1.0 (Public Domain). WebGL GLB packs are served from codepawl/simready-glb, kenney-glb, smithsonian-3d-glb, and quaternius-glb. Not endorsed by the Smithsonian Institution; Smithsonian name and logos remain trademarked.',
     aboutShortcutsTitle: 'Keyboard Shortcuts',
     filtersLabel: 'Filters',
     closePanel: 'Close panel',
@@ -405,6 +421,10 @@ export function buildAssetAttribution(asset: CatalogAsset): string {
     const url = asset.sourceUrl || 'https://kenney.nl/assets?q=3d';
     return `"${asset.title}" from ${asset.sub} by Kenney (${url}), ${lic} (Public Domain — crediting Kenney is appreciated, not required). Web GLB via codepawl/kenney-glb.`;
   }
+  if (src === 'quaternius') {
+    const url = asset.sourceUrl || 'https://quaternius.com';
+    return `"${asset.title}" from ${asset.sub} by Quaternius (${url}), ${lic} (Public Domain — crediting Quaternius is appreciated, not required). Web GLB via codepawl/quaternius-glb.`;
+  }
   if (src === 'smithsonian') {
     const author = asset.author || 'Smithsonian Institution';
     return `"${asset.title}" — ${author}, Smithsonian Open Access (https://3d.si.edu), ${lic}. Not endorsed by the Smithsonian Institution; Smithsonian name, logo, and any depicted third-party marks remain excluded from CC0 (see https://www.si.edu/termsofuse). Web GLB via codepawl/smithsonian-3d-glb.`;
@@ -412,8 +432,11 @@ export function buildAssetAttribution(asset: CatalogAsset): string {
   return buildAttributionText(asset.id, asset.hasGlb);
 }
 
-export function getSourceDisplayLabel(source: 'simready' | 'kenney' | 'smithsonian'): string {
+export function getSourceDisplayLabel(
+  source: 'simready' | 'kenney' | 'smithsonian' | 'quaternius'
+): string {
   if (source === 'kenney') return 'Kenney';
   if (source === 'smithsonian') return 'Smithsonian';
+  if (source === 'quaternius') return 'Quaternius';
   return 'SimReady';
 }

@@ -200,7 +200,7 @@ export function App() {
         onLangChange={catalog.setLang}
         theme={catalog.theme}
         onToggleTheme={catalog.toggleTheme}
-        totalCount={catalog.meta?.totals.assets ?? 11187}
+        totalCount={catalog.meta?.totals.assets ?? 11984}
         searchQuery={catalog.queryInput}
         onSearchChange={catalog.setSearch}
         source={catalog.source}
@@ -249,6 +249,8 @@ export function App() {
           onSourceChange={catalog.setSource}
           license={catalog.license}
           onLicenseChange={catalog.setLicense}
+          animatedOnly={catalog.animatedOnly}
+          onAnimatedOnlyChange={catalog.setAnimatedOnly}
           catId={catalog.catId}
           onCatChange={catalog.setCatId}
           sub={catalog.sub}

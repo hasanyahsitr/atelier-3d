@@ -1,0 +1,63 @@
+# ATELIER 3D
+
+> Free, no-signup studio and open API for 11,984 open-source 3D GLB assets across NVIDIA SimReady (CC BY 4.0), Kenney 3D (CC0), Smithsonian Open Access 3D (CC0), and Quaternius 3D (CC0) — including 298 animated 3D models.
+
+- Website: https://atelier.hasanyahsi.com
+- Source (MIT): https://github.com/hasanyahsitr/atelier-3d
+- Asset CDN (CORS `*`, immutable cache): https://atelier-assets.hasanyahsi.com
+
+## Catalog Summary
+- Total live WebGL GLB assets: 11,984
+- Public domain (CC0-1.0): 8,699 (Kenney: 4,451, Smithsonian: 3,451, Quaternius: 797)
+- Attribution required (CC BY 4.0): 3,285 (NVIDIA SimReady)
+- Animated / rigged assets with embedded glTF clips: 298 (140 Quaternius + 158 Kenney)
+
+## Public REST API (CORS `*`, no API key required)
+- `GET https://atelier.hasanyahsi.com/api/stats` — Catalog version, totals, 4 sources, categories, and API endpoints.
+- `GET https://atelier.hasanyahsi.com/api/search?q=alien&source=quaternius&license=cc0&animated=1&limit=10&offset=0`
+  - Query params: `q`, `source` (`simready|kenney|smithsonian|quaternius`), `license` (`cc0|cc-by`), `category`, `animated` (`1|true`), `limit` (1–100, default 20), `offset` (default 0).
+- `GET https://atelier.hasanyahsi.com/api/assets/{id}` — Full asset record with direct CDN URLs, attribution notice, and copy-ready Three.js / R3F / `<model-viewer>` snippets.
+
+Example IDs:
+- `engineAssembly_v8_engine_a01` (SimReady V8 Engine, CC BY 4.0)
+- `si__command-module-apollo-11-d8c63e8a` (Smithsonian Apollo 11 Command Module, CC0)
+- `quat__animatedalien__Alien` (Quaternius Animated Alien, 15 clips, CC0)
+- `kenney__space-kit__turret_double` (Kenney Space Kit Turret Double, CC0)
+
+## Remote MCP Server (Streamable HTTP, JSON-RPC 2.0)
+- Endpoint: `https://atelier.hasanyahsi.com/api/mcp`
+- Tools:
+  - `search_3d_assets` (`query?`, `source?`, `license?`, `animated?`, `limit?`)
+  - `get_3d_asset` (`id`)
+  - `list_3d_sources`
+  - `random_3d_asset` (`source?`, `license?`, `animated?`)
+
+Client config example (Cursor / Claude / Antigravity / MCP hosts):
+```json
+{
+  "mcpServers": {
+    "atelier-3d": {
+      "url": "https://atelier.hasanyahsi.com/api/mcp"
+    }
+  }
+}
+```
+
+## Local Stdio MCP Bridge (optional, zero dependencies)
+Run from the repo clone using Node.js 20+:
+```json
+{
+  "mcpServers": {
+    "atelier-3d": {
+      "command": "node",
+      "args": ["/path/to/atelier-3d/mcp/atelier-3d-mcp.mjs"]
+    }
+  }
+}
+```
+
+## Licensing & Usage Notes
+- Always preserve `attribution` text for NVIDIA SimReady assets (`CC BY 4.0`).
+- Kenney, Smithsonian, and Quaternius assets are `CC0-1.0` (Public Domain); crediting creators is appreciated.
+- Not endorsed by the Smithsonian Institution; Smithsonian name and logo remain trademarked.
+- Web GLB files use `EXT_meshopt_compression` (and WebP textures on SimReady/Smithsonian). Use `MeshoptDecoder` in Three.js, or grab `engineGlbUrl` for plain uncompressed GLBs on Kenney, Smithsonian, and Quaternius.

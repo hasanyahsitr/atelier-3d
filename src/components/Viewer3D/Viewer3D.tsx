@@ -5,6 +5,8 @@ import {
   Grid3X3,
   Maximize2,
   Minimize2,
+  Pause,
+  Play,
   RotateCcw,
   RotateCw,
   SunMedium,
@@ -30,6 +32,18 @@ const BACKDROPS: Record<BackdropPreset, string> = {
 };
 
 const BACKDROP_ORDER: BackdropPreset[] = ['light', 'neutral', 'dark'];
+const ANIM_SPEEDS: Array<0.5 | 1 | 1.5> = [0.5, 1, 1.5];
+
+interface AnimClipInfo {
+  index: number;
+  name: string;
+  duration: number;
+}
+
+function formatClipLabel(name: string): string {
+  const cleaned = name.replace(/[_|]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return cleaned || 'Clip';
+}
 
 interface Viewer3DProps {
   glbUrl: string;
@@ -102,6 +116,11 @@ export function Viewer3D({
   const [isBrowserFullscreen, setIsBrowserFullscreen] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
 
+  const [animClips, setAnimClips] = useState<AnimClipInfo[]>([]);
+  const [activeClipIdx, setActiveClipIdx] = useState(0);
+  const [animPlaying, setAnimPlaying] = useState(true);
+  const [animSpeed, setAnimSpeed] = useState<0.5 | 1 | 1.5>(1);
+
   const [progress, setProgress] = useState<{ loaded: number; total: number } | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -115,8 +134,18 @@ export function Viewer3D({
   const resetCamFnRef = useRef<(() => void) | null>(null);
   const captureFnRef = useRef<(() => void) | null>(null);
   const requestRenderRef = useRef<((durationMs?: number) => void) | null>(null);
+
+  const mixerRef = useRef<THREE.AnimationMixer | null>(null);
+  const actionsRef = useRef<THREE.AnimationAction[]>([]);
+  const activeActionRef = useRef<THREE.AnimationAction | null>(null);
+  const lastTickTimeRef = useRef<number>(0);
+
   const autoRotateRef = useRef(autoRotate);
   autoRotateRef.current = autoRotate;
+  const animPlayingRef = useRef(animPlaying);
+  animPlayingRef.current = animPlaying;
+  const animSpeedRef = useRef(animSpeed);
+  animSpeedRef.current = animSpeed;
   const wireframeRef = useRef(wireframe);
   wireframeRef.current = wireframe;
   const showBoxRef = useRef(showBox);
@@ -149,6 +178,10 @@ export function Viewer3D({
     setLoading(true);
     setLoadError(null);
     setProgress(null);
+    setAnimClips([]);
+    setActiveClipIdx(0);
+    setAnimPlaying(true);
+    animPlayingRef.current = true;
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -206,6 +239,8 @@ export function Viewer3D({
     gridRef.current = grid;
     gridScaleRef.current = 1;
 
+    lastTickTimeRef.current = performance.now();
+
     // Synchronous snapshot without preserveDrawingBuffer performance penalty
     captureFnRef.current = () => {
       try {
@@ -225,9 +260,18 @@ export function Viewer3D({
         isLoopRunning = false;
         return;
       }
+      const now = performance.now();
+      const dt = Math.min(Math.max((now - lastTickTimeRef.current) / 1000, 0), 0.05);
+      lastTickTimeRef.current = now;
+
+      const hasActiveAnim = Boolean(mixerRef.current) && animPlayingRef.current;
+      if (hasActiveAnim && mixerRef.current) {
+        mixerRef.current.update(dt);
+      }
+
       const changed = controls.update();
       renderer.render(scene, camera);
-      if (autoRotateRef.current || changed || performance.now() < keepAliveUntil) {
+      if (autoRotateRef.current || hasActiveAnim || changed || now < keepAliveUntil) {
         rafId = window.requestAnimationFrame(tick);
       } else {
         isLoopRunning = false;
@@ -238,6 +282,7 @@ export function Viewer3D({
       if (cancelled) return;
       keepAliveUntil = Math.max(keepAliveUntil, performance.now() + durationMs);
       if (!isLoopRunning) {
+        lastTickTimeRef.current = performance.now();
         isLoopRunning = true;
         rafId = window.requestAnimationFrame(tick);
       }
@@ -298,6 +343,15 @@ export function Viewer3D({
             const wrapper = new THREE.Group();
             const model = gltf.scene;
             wrapper.add(model);
+
+            // Prevent animated skinned characters from frustum-culling mid-clip
+            if (gltf.animations && gltf.animations.length > 0) {
+              model.traverse((obj) => {
+                if ((obj as THREE.SkinnedMesh).isSkinnedMesh) {
+                  obj.frustumCulled = false;
+                }
+              });
+            }
 
             model.updateMatrixWorld(true);
             const rawBox = new THREE.Box3().setFromObject(model);
@@ -361,15 +415,57 @@ export function Viewer3D({
               setAutoRotate(false);
             }
 
+            // Initialize live glTF animation playback if embedded clips exist
+            if (gltf.animations && gltf.animations.length > 0) {
+              const mixer = new THREE.AnimationMixer(model);
+              mixer.timeScale = animSpeedRef.current;
+              const actions = gltf.animations.map((clip) => mixer.clipAction(clip));
+
+              const clipsMeta: AnimClipInfo[] = gltf.animations.map((clip, index) => ({
+                index,
+                name: clip.name || `Clip ${index + 1}`,
+                duration: clip.duration,
+              }));
+
+              let defaultIdx = clipsMeta.findIndex((c) => /idle/i.test(c.name));
+              if (defaultIdx === -1) defaultIdx = clipsMeta.findIndex((c) => /walk/i.test(c.name));
+              if (defaultIdx === -1) defaultIdx = clipsMeta.findIndex((c) => /run/i.test(c.name));
+              if (defaultIdx === -1) defaultIdx = 0;
+
+              const initialAction = actions[defaultIdx];
+              initialAction.reset().play();
+              mixer.update(0);
+
+              mixerRef.current = mixer;
+              actionsRef.current = actions;
+              activeActionRef.current = initialAction;
+              animPlayingRef.current = true;
+              setAnimClips(clipsMeta);
+              setActiveClipIdx(defaultIdx);
+              setAnimPlaying(true);
+            } else {
+              mixerRef.current = null;
+              actionsRef.current = [];
+              activeActionRef.current = null;
+              setAnimClips([]);
+            }
+
             resetCamFnRef.current = () => fitCameraToBox(positionedBox);
             fitCameraToBox(positionedBox);
-            requestRender(triangles > 150000 ? 120 : 900);
+            requestRender(
+              gltf.animations && gltf.animations.length > 0
+                ? 1200
+                : triangles > 150000
+                  ? 120
+                  : 900
+            );
 
             setLoading(false);
             onLoadedRef.current({
               triangles,
               meshes,
               materials: matSet.size,
+              animations: gltf.animations?.length ?? 0,
               glbBytes: latestTotalBytes > 0 ? latestTotalBytes : undefined,
               dimensions: { x: rawSize.x, y: rawSize.y, z: rawSize.z },
             });
@@ -414,6 +510,12 @@ export function Viewer3D({
       controls.removeEventListener('change', onControlsWake);
       controls.dispose();
       dracoLoader.dispose();
+      if (mixerRef.current) {
+        mixerRef.current.stopAllAction();
+        mixerRef.current = null;
+      }
+      actionsRef.current = [];
+      activeActionRef.current = null;
       if (modelGroupRef.current) {
         disposeSceneResources(modelGroupRef.current);
         modelGroupRef.current = null;
@@ -493,6 +595,47 @@ export function Viewer3D({
     if (controlsRef.current) controlsRef.current.autoRotate = autoRotate;
     if (autoRotate) requestRenderRef.current?.(300);
   }, [autoRotate]);
+
+  useEffect(() => {
+    if (mixerRef.current) {
+      mixerRef.current.timeScale = animSpeed;
+    }
+    if (animPlaying) requestRenderRef.current?.(300);
+  }, [animSpeed, animPlaying]);
+
+  useEffect(() => {
+    if (animPlaying) {
+      lastTickTimeRef.current = performance.now();
+      requestRenderRef.current?.(500);
+    }
+  }, [animPlaying]);
+
+  const handleSelectClip = useCallback((nextIdx: number) => {
+    const actions = actionsRef.current;
+    const mixer = mixerRef.current;
+    const nextAction = actions[nextIdx];
+    if (!nextAction || !mixer) return;
+    const prevAction = activeActionRef.current;
+    if (prevAction && prevAction !== nextAction) {
+      prevAction.fadeOut(0.2);
+      nextAction.reset().fadeIn(0.2).play();
+    } else {
+      nextAction.reset().play();
+    }
+    activeActionRef.current = nextAction;
+    setActiveClipIdx(nextIdx);
+    if (!animPlayingRef.current) {
+      mixer.update(0);
+    }
+    requestRenderRef.current?.(400);
+  }, []);
+
+  const cycleAnimSpeed = useCallback(() => {
+    setAnimSpeed((prev) => {
+      const idx = ANIM_SPEEDS.indexOf(prev);
+      return ANIM_SPEEDS[(idx + 1) % ANIM_SPEEDS.length];
+    });
+  }, []);
 
   useEffect(() => {
     const onFs = () => setIsBrowserFullscreen(Boolean(document.fullscreenElement));
@@ -643,6 +786,48 @@ export function Viewer3D({
           )}
         </button>
       </div>
+
+      {!loading && !loadError && animClips.length > 0 && (
+        <div className="viewer-anim-bar" role="group" aria-label={t.animationClipLabel}>
+          <button
+            type="button"
+            className={`viewer-anim-btn ${animPlaying ? 'is-active' : ''}`}
+            aria-pressed={animPlaying}
+            aria-label={animPlaying ? t.pauseAnimation : t.playAnimation}
+            title={animPlaying ? t.pauseAnimation : t.playAnimation}
+            onClick={() => setAnimPlaying((v) => !v)}
+          >
+            {animPlaying ? (
+              <Pause size={12} fill="currentColor" aria-hidden="true" />
+            ) : (
+              <Play size={12} fill="currentColor" aria-hidden="true" />
+            )}
+          </button>
+
+          <select
+            className="viewer-anim-select"
+            aria-label={t.animationClipLabel}
+            value={activeClipIdx}
+            onChange={(e) => handleSelectClip(Number(e.target.value))}
+          >
+            {animClips.map((clip) => (
+              <option key={clip.index} value={clip.index}>
+                {formatClipLabel(clip.name)} ({clip.duration.toFixed(1)}s)
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            className="viewer-anim-speed"
+            aria-label={t.animationSpeed}
+            title={t.animationSpeed}
+            onClick={cycleAnimSpeed}
+          >
+            {animSpeed}×
+          </button>
+        </div>
+      )}
 
       {(loading || metricsSummary || !isWorkbench) && !loadError && (
         <div className="viewer-hud-telemetry" aria-live="polite">

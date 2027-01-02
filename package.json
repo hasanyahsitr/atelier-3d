@@ -2,7 +2,7 @@
   "name": "atelier-3d",
   "private": true,
   "version": "1.0.0",
-  "description": "Airy monochrome web studio to inspect 11,187 open-source 3D assets (NVIDIA SimReady, Kenney CC0 & Smithsonian CC0) in live WebGL.",
+  "description": "Airy monochrome web studio to inspect 11,984 open-source 3D assets (NVIDIA SimReady, Kenney, Smithsonian & Quaternius CC0) with live WebGL, animation player, REST API & MCP.",
   "homepage": "https://atelier.hasanyahsi.com",
   "repository": {
     "type": "git",

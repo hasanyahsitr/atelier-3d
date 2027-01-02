@@ -186,4 +186,88 @@
     max-width: 280px;
     opacity: 0.75;
   }
+
+  /* Compact monochrome animation player bar above telemetry HUD */
+  .viewer-anim-bar {
+    position: absolute;
+    inset-block-end: 42px;
+    inset-inline-start: 12px;
+    max-width: calc(100% - 24px);
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(20, 21, 24, 0.12);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    color: #141518;
+  }
+
+  .viewer-shell.is-dark-bg .viewer-anim-bar {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(20, 21, 24, 0.82);
+    color: #ececf0;
+  }
+
+  .viewer-anim-btn,
+  .viewer-anim-speed {
+    height: 24px;
+    min-width: 24px;
+    padding-inline: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: inherit;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+
+  .viewer-anim-btn:hover,
+  .viewer-anim-speed:hover {
+    background: rgba(20, 21, 24, 0.08);
+  }
+
+  .viewer-shell.is-dark-bg .viewer-anim-btn:hover,
+  .viewer-shell.is-dark-bg .viewer-anim-speed:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .viewer-anim-btn.is-active {
+    background: #141518;
+    color: #ffffff;
+  }
+
+  .viewer-shell.is-dark-bg .viewer-anim-btn.is-active {
+    background: #ececf0;
+    color: #141518;
+  }
+
+  .viewer-anim-select {
+    height: 24px;
+    max-width: 196px;
+    min-width: 0;
+    padding-inline: 6px;
+    border: 1px solid rgba(20, 21, 24, 0.12);
+    border-radius: var(--radius-xs);
+    background: rgba(255, 255, 255, 0.72);
+    color: #141518;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    outline: none;
+  }
+
+  .viewer-shell.is-dark-bg .viewer-anim-select {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(28, 30, 36, 0.92);
+    color: #ececf0;
+  }
 }

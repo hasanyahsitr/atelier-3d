@@ -189,35 +189,61 @@
     transition: transform var(--dur-med) var(--ease-out);
   }
 
-  /* Kenney & Smithsonian WebP thumbs have an opaque studio #e8e8e8 backdrop */
+  /* Kenney, Smithsonian & Quaternius WebP thumbs have an opaque studio #e8e8e8 backdrop */
   .asset-tile[data-source='kenney'] .asset-tile-stage,
-  .asset-tile[data-source='smithsonian'] .asset-tile-stage {
+  .asset-tile[data-source='smithsonian'] .asset-tile-stage,
+  .asset-tile[data-source='quaternius'] .asset-tile-stage {
     padding: 0 0 42px;
     background: #e8e8e8;
   }
 
   .asset-tile[data-source='kenney'] .asset-tile-stage img,
-  .asset-tile[data-source='smithsonian'] .asset-tile-stage img {
+  .asset-tile[data-source='smithsonian'] .asset-tile-stage img,
+  .asset-tile[data-source='quaternius'] .asset-tile-stage img {
     filter: brightness(0.96) contrast(1.1);
   }
 
   [data-theme='dark'] .asset-tile[data-source='kenney'] .asset-tile-stage,
-  [data-theme='dark'] .asset-tile[data-source='smithsonian'] .asset-tile-stage {
+  [data-theme='dark'] .asset-tile[data-source='smithsonian'] .asset-tile-stage,
+  [data-theme='dark'] .asset-tile[data-source='quaternius'] .asset-tile-stage {
     background: #cdcdcd;
   }
 
   [data-theme='dark'] .asset-tile[data-source='kenney'] .asset-tile-stage img,
-  [data-theme='dark'] .asset-tile[data-source='smithsonian'] .asset-tile-stage img {
+  [data-theme='dark'] .asset-tile[data-source='smithsonian'] .asset-tile-stage img,
+  [data-theme='dark'] .asset-tile[data-source='quaternius'] .asset-tile-stage img {
     filter: brightness(0.86) contrast(1.08);
   }
 
   .asset-tile[data-source='kenney'] .asset-tile-caption,
-  .asset-tile[data-source='smithsonian'] .asset-tile-caption {
+  .asset-tile[data-source='smithsonian'] .asset-tile-caption,
+  .asset-tile[data-source='quaternius'] .asset-tile-caption {
     background: linear-gradient(
       to top,
       color-mix(in srgb, var(--bg-tile) 98%, transparent) 68%,
       transparent 100%
     );
+  }
+
+  .tile-anim-badge {
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-start: 10px;
+    z-index: 2;
+    pointer-events: none;
+    height: 19px;
+    padding-inline: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-xs);
+    background: var(--bg-hud);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
   }
 
   @media (prefers-reduced-motion: no-preference) {

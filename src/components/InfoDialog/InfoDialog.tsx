@@ -133,12 +133,30 @@ export function InfoDialog({ isOpen, lang, onClose }: InfoDialogProps) {
               <ExternalLink size={12} aria-hidden="true" />
             </a>
             <a
+              href="https://quaternius.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary btn-compact"
+            >
+              <span>Quaternius 3D (CC0 1.0)</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+            <a
               href="https://huggingface.co/codepawl"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary btn-compact"
             >
               <span>codepawl GLB Packs</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+            <a
+              href="/llms.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary btn-compact"
+            >
+              <span>AI Agents API &amp; MCP</span>
               <ExternalLink size={12} aria-hidden="true" />
             </a>
           </div>

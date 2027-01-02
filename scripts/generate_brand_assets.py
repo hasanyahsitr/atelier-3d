@@ -12,8 +12,8 @@ ASSET_ORIGIN = "https://atelier-assets.hasanyahsi.com/"
 THUMB_ITEMS = [
     ("thumbs/engineAssembly_v8_engine_a01.webp", "SimReady · V8 Engine", False),
     ("smithsonian/thumbs/command-module-apollo-11-d8c63e8a.webp", "CC0 · Apollo 11", True),
+    ("quaternius/thumbs/animatedalien__Alien.webp", "CC0 · Alien (15 Clips)", True),
     ("kenney/thumbs/car-kit__garbage-truck.webp", "CC0 · Kenney Truck", True),
-    ("thumbs/ultrasound_b01.webp", "SimReady · Ultrasound", False),
 ]
 
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -106,7 +106,7 @@ def build_og_image():
     f_brand = ImageFont.truetype(FONT_BOLD, 24)
     f_badge = ImageFont.truetype(FONT_MONO, 13)
     f_title = ImageFont.truetype(FONT_BOLD, 44)
-    f_sub = ImageFont.truetype(FONT_REG, 19)
+    f_sub = ImageFont.truetype(FONT_REG, 18)
     f_pill = ImageFont.truetype(FONT_MONO, 14)
     f_url = ImageFont.truetype(FONT_MONO, 17)
     f_caption = ImageFont.truetype(FONT_MONO, 12)
@@ -122,14 +122,14 @@ def build_og_image():
     )
     draw.text((263, 83), "3D", fill=ink + (255,), font=f_badge)
 
-    draw.text((66, 176), "11.187 Açık", fill=ink + (255,), font=f_title)
+    draw.text((66, 176), "11.984 Açık", fill=ink + (255,), font=f_title)
     draw.text((66, 230), "Kaynak", fill=ink + (255,), font=f_title)
     draw.text((66, 284), "3D Model.", fill=ink + (255,), font=f_title)
 
-    draw.text((66, 360), "Tarayıcıda canlı WebGL inceleme,", fill=ink_sec, font=f_sub)
-    draw.text((66, 389), "SimReady · Kenney CC0 · Smithsonian CC0", fill=ink_sec, font=f_sub)
+    draw.text((66, 360), "Canlı WebGL · Animasyon · REST API & MCP", fill=ink_sec, font=f_sub)
+    draw.text((66, 389), "SimReady · Kenney · Smithsonian · Quaternius", fill=ink_sec, font=f_sub)
 
-    pills = ["11.187 Canlı 3D", "7.902 CC0", "3 Arşiv"]
+    pills = ["11.984 Canlı 3D", "8.699 CC0", "4 Arşiv"]
     px, py = 66, 448
     for label in pills:
         bbox = draw.textbbox((0, 0), label, font=f_pill)
@@ -218,7 +218,7 @@ def build_og_image():
 
     draw.text(
         (gx0, 586),
-        "Sources: NVIDIA SimReady (CC BY 4.0) · Kenney (CC0) · Smithsonian 3D (CC0)",
+        "NVIDIA SimReady (CC BY 4.0) · Kenney · Smithsonian · Quaternius (CC0)",
         fill=ink_muted,
         font=f_attr,
     )

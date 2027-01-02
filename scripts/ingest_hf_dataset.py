@@ -50,6 +50,17 @@ SOURCES_CFG = {
         "repo_url": "https://huggingface.co/datasets/codepawl/smithsonian-3d-glb",
         "origin_url": "https://3d.si.edu",
     },
+    "quaternius": {
+        "repo_id": "codepawl/quaternius-glb",
+        "prefix": "quaternius",
+        "id_prefix": "quat__",
+        "catalog_file": "catalog.quaternius.json",
+        "name_tr": "Quaternius 3D",
+        "name_en": "Quaternius 3D",
+        "license": "CC0-1.0",
+        "repo_url": "https://huggingface.co/datasets/codepawl/quaternius-glb",
+        "origin_url": "https://quaternius.com",
+    },
 }
 
 KENNEY_CAT_DEFS = [
@@ -64,6 +75,18 @@ KENNEY_CAT_DEFS = [
 ]
 KENNEY_KIT_TO_CAT = {
     slug: cat_id for cat_id, _tr, _en, slugs in KENNEY_CAT_DEFS for slug in slugs
+}
+
+QUATERNIUS_CAT_DEFS = [
+    ("q-chars", "Animasyonlu Karakterler", "Animated Characters", {"animatedalien", "animatedman", "animatedmen", "animatedwoman", "animatedwomen", "animatedzombie", "animatedrobot", "animatedmech", "knightcharacter", "rpgcharacters", "easyenemy", "animatedmonster", "cutemonsters"}),
+    ("q-creatures", "Hayvanlar & Dinozorlar", "Animals & Dinosaurs", {"animateddinosaurs", "farmanimal", "cutefish", "animatedfish"}),
+    ("q-fantasy", "Orta Çağ & Zindan", "Medieval & Dungeons", {"modulardungeon", "medievaldungeon", "modularmedievalbuildings", "medievalvillage", "medievalweapons", "rpg"}),
+    ("q-scifi", "Bilim Kurgu & Cyberpunk", "Sci-Fi & Cyberpunk", {"cyberpunkgamekit", "spaceships", "scifigun", "turretpack", "animatedguns", "animatedtanks"}),
+    ("q-world", "Doğa, Çiftlik & Hayatta Kalma", "Nature, Farm & Survival", {"ultimatecrops", "survival", "farmbuildings", "simplenature", "texturedfantasynature"}),
+    ("q-city", "Şehir, Ulaşım & Eşyalar", "City, Vehicles & Props", {"modularplatformer", "modularstreets", "furniture", "junkfood", "modulartrain", "publictransport", "buildings", "cars", "ships"}),
+]
+QUATERNIUS_KIT_TO_CAT = {
+    slug: cat_id for cat_id, _tr, _en, slugs in QUATERNIUS_CAT_DEFS for slug in slugs
 }
 
 SMITHSONIAN_CAT_DEFS = [
@@ -346,13 +369,18 @@ def build_and_validate_pairs(source: str, local_dir: Path, rows: list[dict]) -> 
     tasks: list[tuple[str, Path, str]] = []
     bad = 0
     for row in rows:
-        stem = row["id"].replace("/", "__") if source == "kenney" else row["id"]
         glb_rel = (row.get("files") or {}).get("web")
         thumb_rel = row.get("thumbnail")
         if not glb_rel or not thumb_rel:
             bad += 1
             print(f"  [MISSING REF] {source} {row.get('id')}", flush=True)
             continue
+        if source == "kenney":
+            stem = row["id"].replace("/", "__")
+        elif source == "quaternius":
+            stem = Path(glb_rel).stem
+        else:
+            stem = row["id"]
         glb_path = local_dir / glb_rel
         thumb_path = local_dir / thumb_rel
         if not validate_magic(glb_path, is_glb=True):
@@ -573,9 +601,96 @@ def build_smithsonian_catalog(rows: list[dict], rev_sha: str) -> tuple[list[dict
     return items, cats, hero_ids, total_glb_bytes
 
 
+def build_quaternius_catalog(rows: list[dict], rev_sha: str) -> tuple[list[dict], list[dict], list[str], int]:
+    items = []
+    cat_counts: dict[str, int] = collections.Counter()
+    cat_subs: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    total_glb_bytes = 0
+
+    for row in rows:
+        files = row.get("files") or {}
+        glb_rel = files.get("web") or ""
+        stem = Path(glb_rel).stem if glb_rel else row["id"].replace("/", "__")
+        kit_slug = (row.get("kit_slug") or "").strip()
+        sub = (row.get("kit") or kit_slug or "Quaternius").strip()
+        cat_id = QUATERNIUS_KIT_TO_CAT.get(kit_slug, "q-city")
+        wb = int(row.get("web_bytes") or 0)
+        eb = int(row.get("engine_bytes") or 0)
+        total_glb_bytes += wb
+        cat_counts[cat_id] += 1
+        cat_subs[cat_id][sub] += 1
+
+        entry: dict = {
+            "id": f"quat__{stem}",
+            "source": "quaternius",
+            "license": "CC0-1.0",
+            "title": (row.get("title") or stem).strip(),
+            "catId": cat_id,
+            "sub": sub,
+            "glbBytes": wb,
+            "engineBytes": eb,
+            "enginePath": files.get("engine", ""),
+            "tris": int(row.get("triangles") or 0),
+            "author": (row.get("authors") or "Quaternius").strip(),
+            "sourceUrl": row.get("source_url") or "https://quaternius.com",
+            "hasGlb": True,
+        }
+        if row.get("animated"):
+            entry["animated"] = True
+        if row.get("rigged"):
+            entry["rigged"] = True
+        clips = row.get("clips")
+        if clips:
+            entry["clips"] = list(clips)
+        items.append(entry)
+
+    cat_rank = {"q-chars": 0, "q-creatures": 1, "q-scifi": 2, "q-fantasy": 3, "q-city": 4, "q-world": 5}
+    items.sort(key=lambda it: (0 if it.get("animated") else 1, cat_rank.get(it["catId"], 9), it["title"]))
+
+    id_set = {x["id"] for x in items}
+    hero_ids: list[str] = []
+    for preferred in ("quat__animatedalien__Alien", "quat__animatedmech__George"):
+        if preferred in id_set:
+            hero_ids.append(preferred)
+    for kit_prefix in ("quat__animateddinosaurs__", "quat__knightcharacter__", "quat__cutemonsters__"):
+        if len(hero_ids) >= 4:
+            break
+        cand = next((x["id"] for x in items if x["id"].startswith(kit_prefix) and x.get("animated") and x["id"] not in hero_ids), None)
+        if cand:
+            hero_ids.append(cand)
+    for it in items:
+        if len(hero_ids) >= 4:
+            break
+        if it.get("animated") and it["id"] not in hero_ids:
+            hero_ids.append(it["id"])
+
+    cats = []
+    for cat_id, name_tr, name_en, _slugs in QUATERNIUS_CAT_DEFS:
+        cnt = cat_counts.get(cat_id, 0)
+        if cnt == 0:
+            continue
+        cats.append({
+            "id": cat_id,
+            "source": "quaternius",
+            "nameTr": name_tr,
+            "nameEn": name_en,
+            "fullTr": name_tr,
+            "count": cnt,
+            "glbCount": cnt,
+            "subcategories": [{"name": k, "count": v} for k, v in cat_subs[cat_id].most_common()],
+        })
+
+    out_path = DATA_DIR / SOURCES_CFG["quaternius"]["catalog_file"]
+    out_path.write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    anim_cnt = sum(1 for x in items if x.get("animated"))
+    print(f"[quaternius] Wrote {out_path} ({len(items)} items, animated={anim_cnt}, {out_path.stat().st_size/1e6:.2f} MB, heroes={hero_ids})", flush=True)
+    return items, cats, hero_ids, total_glb_bytes
+
+
 def update_meta_json(
     kenney_meta: tuple[int, int, list[dict], list[str], str] | None,
     smith_meta: tuple[int, int, list[dict], list[str], str] | None,
+    quat_meta: tuple[int, int, list[dict], list[str], str] | None,
 ) -> None:
     meta_path = DATA_DIR / "meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
@@ -613,6 +728,7 @@ def update_meta_json(
     ]
     k_heroes: list[str] = []
     si_heroes: list[str] = []
+    q_heroes: list[str] = []
     total_assets = sim_count
     total_glb_bytes = sim_glb_bytes
     cc0_count = 0
@@ -655,17 +771,46 @@ def update_meta_json(
             "engineBaseUrl": f"https://huggingface.co/datasets/codepawl/smithsonian-3d-glb/resolve/{s_sha}/",
         })
 
-    # Interleave 12 heroes across all 3 libraries so Page 1 feels immediately multi-source
+    if quat_meta:
+        q_cnt, q_bytes, q_cats, q_heroes, q_sha = quat_meta
+        all_cats.extend(q_cats)
+        total_assets += q_cnt
+        total_glb_bytes += q_bytes
+        cc0_count += q_cnt
+        sources.append({
+            "id": "quaternius",
+            "nameTr": "Quaternius 3D",
+            "nameEn": "Quaternius 3D",
+            "license": "CC0-1.0",
+            "count": q_cnt,
+            "glbBytes": q_bytes,
+            "catalogFile": f"/data/{SOURCES_CFG['quaternius']['catalog_file']}",
+            "repoUrl": SOURCES_CFG["quaternius"]["origin_url"],
+            "glbRepoUrl": SOURCES_CFG["quaternius"]["repo_url"],
+            "engineBaseUrl": f"https://huggingface.co/datasets/codepawl/quaternius-glb/resolve/{q_sha}/",
+        })
+
+    # Compute animatedCount across all catalog shards
+    animated_count = 0
+    for s_def in sources:
+        shard_path = DATA_DIR / Path(s_def["catalogFile"]).name
+        if shard_path.is_file():
+            shard_rows = json.loads(shard_path.read_text(encoding="utf-8"))
+            animated_count += sum(1 for r in shard_rows if r.get("animated"))
+
+    # Interleave 16 heroes across all 4 libraries so Page 1 row 1 shows all archives
     interleaved_heroes: list[str] = []
     for i in range(4):
         if i < len(sim_heroes):
             interleaved_heroes.append(sim_heroes[i])
+        if i < len(q_heroes):
+            interleaved_heroes.append(q_heroes[i])
         if i < len(si_heroes):
             interleaved_heroes.append(si_heroes[i])
         if i < len(k_heroes):
             interleaved_heroes.append(k_heroes[i])
 
-    meta["version"] = "v6-multi"
+    meta["version"] = "v7-multi"
     meta["generatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     meta["heroIds"] = interleaved_heroes
     meta["sources"] = sources
@@ -676,6 +821,7 @@ def update_meta_json(
         "reviewFlagged": meta["totals"].get("reviewFlagged", 0),
         "cc0Count": cc0_count,
         "ccByCount": sim_count,
+        "animatedCount": animated_count,
         "sourceBytes": sim_src_bytes,
         "zipBytes": sim_zip_bytes,
         "glbBytes": total_glb_bytes,
@@ -683,12 +829,12 @@ def update_meta_json(
     meta["categories"] = all_cats
 
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[meta] Updated {meta_path} -> v6-multi, total={total_assets}, cc0={cc0_count}, glbBytes={total_glb_bytes/1e9:.3f} GB", flush=True)
+    print(f"[meta] Updated {meta_path} -> v7-multi, total={total_assets}, cc0={cc0_count}, animated={animated_count}, glbBytes={total_glb_bytes/1e9:.3f} GB", flush=True)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--source", choices=["kenney", "smithsonian", "both"], required=True)
+    parser.add_argument("--source", choices=["kenney", "smithsonian", "quaternius", "both", "all"], required=True)
     parser.add_argument("--worker-url", default="")
     parser.add_argument("--secret-file", default="")
     parser.add_argument("--workers", type=int, default=24)
@@ -702,9 +848,16 @@ def main() -> None:
             sys.exit("--worker-url and --secret-file are required unless --skip-upload is set")
         secret = Path(args.secret_file).read_text(encoding="utf-8").strip()
 
-    targets = ["kenney", "smithsonian"] if args.source == "both" else [args.source]
+    if args.source == "both":
+        targets = ["kenney", "smithsonian"]
+    elif args.source == "all":
+        targets = ["kenney", "smithsonian", "quaternius"]
+    else:
+        targets = [args.source]
+
     kenney_meta = None
     smith_meta = None
+    quat_meta = None
 
     for src in targets:
         local_dir, rows, sha = fetch_source(src)
@@ -714,9 +867,12 @@ def main() -> None:
         if src == "kenney":
             items, cats, heroes, gb = build_kenney_catalog(rows, sha)
             kenney_meta = (len(items), gb, cats, heroes, sha)
-        else:
+        elif src == "smithsonian":
             items, cats, heroes, gb = build_smithsonian_catalog(rows, sha)
             smith_meta = (len(items), gb, cats, heroes, sha)
+        else:
+            items, cats, heroes, gb = build_quaternius_catalog(rows, sha)
+            quat_meta = (len(items), gb, cats, heroes, sha)
         if not args.keep_download:
             shutil.rmtree(local_dir, ignore_errors=True)
             print(f"[{src}] Cleaned local cache {local_dir}", flush=True)
@@ -739,8 +895,15 @@ def main() -> None:
         s_heroes = [h for h in existing_meta.get("heroIds", []) if h.startswith("si__")]
         s_sha = s.get("engineBaseUrl", "").rstrip("/").split("/")[-1] or "main"
         smith_meta = (len(s_items), s["glbBytes"], s_cats, s_heroes, s_sha)
+    if quat_meta is None and (DATA_DIR / "catalog.quaternius.json").exists() and "quaternius" in existing_sources:
+        s = existing_sources["quaternius"]
+        q_items = json.loads((DATA_DIR / "catalog.quaternius.json").read_text(encoding="utf-8"))
+        q_cats = [c for c in existing_meta["categories"] if c.get("source") == "quaternius"]
+        q_heroes = [h for h in existing_meta.get("heroIds", []) if h.startswith("quat__")]
+        q_sha = s.get("engineBaseUrl", "").rstrip("/").split("/")[-1] or "main"
+        quat_meta = (len(q_items), s["glbBytes"], q_cats, q_heroes, q_sha)
 
-    update_meta_json(kenney_meta, smith_meta)
+    update_meta_json(kenney_meta, smith_meta, quat_meta)
 
 
 if __name__ == "__main__":
