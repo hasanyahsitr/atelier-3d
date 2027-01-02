@@ -194,6 +194,21 @@
     background: #e8e8e8;
   }
 
+  .asset-tile[data-source='kenney'] .asset-tile-stage img,
+  .asset-tile[data-source='smithsonian'] .asset-tile-stage img {
+    filter: brightness(0.96) contrast(1.1);
+  }
+
+  [data-theme='dark'] .asset-tile[data-source='kenney'] .asset-tile-stage,
+  [data-theme='dark'] .asset-tile[data-source='smithsonian'] .asset-tile-stage {
+    background: #cdcdcd;
+  }
+
+  [data-theme='dark'] .asset-tile[data-source='kenney'] .asset-tile-stage img,
+  [data-theme='dark'] .asset-tile[data-source='smithsonian'] .asset-tile-stage img {
+    filter: brightness(0.86) contrast(1.08);
+  }
+
   .asset-tile[data-source='kenney'] .asset-tile-caption,
   .asset-tile[data-source='smithsonian'] .asset-tile-caption {
     background: linear-gradient(
@@ -315,6 +330,31 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .tile-meta-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tile-src-short {
+    display: none;
+  }
+
+  @container (max-width: 196px) {
+    .tile-src-full {
+      display: none;
+    }
+
+    .tile-src-short {
+      display: inline;
+    }
+
+    .asset-tile-meta {
+      gap: 4px;
+      font-size: 0.625rem;
+    }
   }
 
   @container (max-width: 168px) {

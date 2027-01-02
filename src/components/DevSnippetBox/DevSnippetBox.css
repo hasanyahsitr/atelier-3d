@@ -1,0 +1,64 @@
+@layer components {
+  .dev-snippet-box {
+    gap: 8px;
+  }
+
+  .dev-snippet-tabs {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 2px;
+    width: fit-content;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-xs);
+    background: var(--bg-chrome);
+  }
+
+  .dev-snippet-tab {
+    height: 22px;
+    padding-inline: 8px;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+
+  .dev-snippet-tab:hover {
+    color: var(--ink-primary);
+  }
+
+  .dev-snippet-tab.is-active {
+    background: var(--cta-bg);
+    color: var(--cta-ink);
+  }
+
+  .dev-snippet-panel {
+    min-width: 0;
+  }
+
+  .dev-snippet-pre {
+    margin: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-xs);
+    background: var(--bg-chrome);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.65625rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+    white-space: pre;
+  }
+
+  .dev-snippet-pre code {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+}

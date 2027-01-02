@@ -34,7 +34,7 @@
   }
 
   .rail-heading {
-    padding-inline: 16px;
+    padding-inline: 14px;
     padding-block-end: 6px;
     font-family: var(--font-mono);
     font-size: 0.625rem;
@@ -55,11 +55,11 @@
     position: relative;
     width: 100%;
     height: 34px;
-    padding-inline: 16px;
+    padding-inline: 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 7px;
     border: 0;
     background: transparent;
     color: var(--ink-secondary);

@@ -146,17 +146,25 @@ export function FilterRail({
               {meta.sources.map((src) => {
                 const active = source === src.id;
                 const tag = src.license === 'CC0-1.0' ? 'CC0' : 'CC BY';
+                const fullName = lang === 'tr' ? src.nameTr : src.nameEn;
+                const shortLabel =
+                  src.id === 'simready'
+                    ? 'SimReady'
+                    : src.id === 'kenney'
+                      ? 'Kenney 3D'
+                      : src.id === 'smithsonian'
+                        ? 'Smithsonian'
+                        : fullName;
                 return (
                   <li key={src.id}>
                     <button
                       type="button"
                       className={`rail-item ${active ? 'is-active' : ''}`}
                       aria-current={active ? 'true' : undefined}
+                      title={fullName}
                       onClick={() => handleSourceSelect(src.id)}
                     >
-                      <span className="rail-item-label">
-                        {lang === 'tr' ? src.nameTr : src.nameEn}
-                      </span>
+                      <span className="rail-item-label">{shortLabel}</span>
                       <span className="rail-micro-tag">{tag}</span>
                       <span className="rail-item-count">{formatNumber(src.count, lang)}</span>
                     </button>

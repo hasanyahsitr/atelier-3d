@@ -39,6 +39,7 @@ import {
 } from '../../utils/media';
 import { loadViewer3D } from '../../utils/prefetchViewer';
 import { attachLightDismissFallback, closeTopLayer } from '../../utils/topLayer';
+import { DevSnippetBox } from '../DevSnippetBox/DevSnippetBox';
 import { ViewerErrorBoundary } from '../Viewer3D/ViewerErrorBoundary';
 import './FullscreenInspector.css';
 
@@ -102,9 +103,6 @@ export function FullscreenInspector({
     : null;
 
   const shareUrl = `https://atelier.hasanyahsi.com/?asset=${encodeURIComponent(asset.id)}`;
-  const embedSnippet = glbUrl
-    ? `<model-viewer src="${glbUrl}" camera-controls auto-rotate ar></model-viewer>`
-    : '';
   const effectiveGlbBytes = asset.glbBytes ?? metrics?.glbBytes;
   const glbDownloadLabel =
     effectiveGlbBytes && effectiveGlbBytes > 0
@@ -356,30 +354,12 @@ export function FullscreenInspector({
 
         <div className="fs-meta-section">
           {glbUrl && (
-            <div className="detail-block">
-              <div className="detail-block-head">
-                <span className="detail-label">{t.devSnippetLabel}</span>
-                <div className="detail-btn-row">
-                  <button
-                    type="button"
-                    className="detail-copy-btn"
-                    onClick={() => handleCopy('glburl', glbUrl)}
-                  >
-                    {copiedField === 'glburl' ? <Check size={10} /> : <Copy size={10} />}
-                    <span>{copiedField === 'glburl' ? t.copied : t.copyGlbUrl}</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="detail-copy-btn"
-                    onClick={() => handleCopy('embed', embedSnippet)}
-                  >
-                    {copiedField === 'embed' ? <Check size={10} /> : <Copy size={10} />}
-                    <span>{copiedField === 'embed' ? t.copied : t.copyEmbedCode}</span>
-                  </button>
-                </div>
-              </div>
-              <code className="detail-code">{embedSnippet}</code>
-            </div>
+            <DevSnippetBox
+              glbUrl={glbUrl}
+              engineGlbUrl={engineGlbUrl}
+              assetTitle={asset.title}
+              lang={lang}
+            />
           )}
 
           <div className="detail-row">

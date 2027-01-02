@@ -96,7 +96,18 @@ export function AssetTile({
             className={`status-dot ${asset.hasGlb ? 'is-glb' : 'is-usd'}`}
             aria-hidden="true"
           />
-          <span>{metaLine}</span>
+          {asset.hasGlb && src !== 'simready' ? (
+            <span className="tile-meta-text">
+              {licShort} ·{' '}
+              <span className="tile-src-full">{getSourceDisplayLabel(src)}</span>
+              <span className="tile-src-short" aria-hidden="true">
+                {src === 'smithsonian' ? 'SI' : 'Kenney'}
+              </span>{' '}
+              · {formatBytes(bytes, lang)}
+            </span>
+          ) : (
+            <span className="tile-meta-text">{metaLine}</span>
+          )}
           {!asset.hasGlb && <Box size={10} className="sr-only" aria-hidden="true" />}
         </div>
       </div>
