@@ -16,16 +16,90 @@ let activeEndpoints: CatalogEndpoints = {
     'https://huggingface.co/datasets/nvidia/simready-assets/tree/c87614185fef57102b9c9dc1d44b5fa7a2a5d844/',
 };
 
-let sourceRegistry: Partial<Record<AssetSource, SourceMeta>> = {};
+let sourceRegistry: Record<string, SourceMeta> = {};
+
+const SHORT_LABEL_FALLBACK: Record<string, string> = {
+  simready: 'SimReady',
+  kenney: 'Kenney',
+  smithsonian: 'Smithsonian',
+  quaternius: 'Quaternius',
+  polyhaven: 'Poly Haven',
+  nasa: 'NASA 3D',
+  gso: 'Google GSO',
+};
+
+const MOBILE_LABEL_FALLBACK: Record<string, string> = {
+  simready: 'SimReady',
+  kenney: 'Kenney',
+  smithsonian: 'SI',
+  quaternius: 'Quat',
+  polyhaven: 'PH',
+  nasa: 'NASA',
+  gso: 'GSO',
+};
 
 export function setCatalogEndpoints(endpoints: CatalogEndpoints): void {
   activeEndpoints = endpoints;
 }
 
 export function setCatalogSources(sources: SourceMeta[]): void {
-  const next: Partial<Record<AssetSource, SourceMeta>> = {};
+  const next: Record<string, SourceMeta> = {};
   for (const s of sources) next[s.id] = s;
   sourceRegistry = next;
+}
+
+export function getSourceMeta(source: AssetSource): SourceMeta | undefined {
+  return sourceRegistry[source];
+}
+
+export function getSourceShortLabel(source: AssetSource): string {
+  return sourceRegistry[source]?.shortName || SHORT_LABEL_FALLBACK[source] || source;
+}
+
+export function getSourceMobileShortLabel(source: AssetSource): string {
+  return (
+    sourceRegistry[source]?.mobileShortName ||
+    MOBILE_LABEL_FALLBACK[source] ||
+    getSourceShortLabel(source)
+  );
+}
+
+export function isPublicDomainLicense(lic: LicenseId): boolean {
+  return lic === 'CC0-1.0' || lic === 'Public-Domain' || lic === 'MIT';
+}
+
+export function isCcByLicense(lic: LicenseId): boolean {
+  return lic.startsWith('CC-BY');
+}
+
+export function formatLicenseShort(lic: LicenseId): string {
+  if (lic === 'Public-Domain') return 'PD';
+  if (lic === 'CC0-1.0') return 'CC0';
+  if (lic === 'MIT') return 'MIT';
+  if (lic.startsWith('CC-BY-SA')) return 'CC BY-SA';
+  return 'CC BY';
+}
+
+export function formatLicenseLabel(lic: LicenseId): string {
+  if (lic === 'Public-Domain') return 'Public Domain';
+  if (lic === 'CC0-1.0') return 'CC0 1.0';
+  if (lic === 'CC-BY-4.0') return 'CC BY 4.0';
+  if (lic === 'CC-BY-3.0') return 'CC BY 3.0';
+  if (lic === 'CC-BY-SA-4.0') return 'CC BY-SA 4.0';
+  if (lic === 'CC-BY-SA-3.0') return 'CC BY-SA 3.0';
+  return lic;
+}
+
+export function hasOpaqueThumb(source: AssetSource): boolean {
+  const meta = sourceRegistry[source];
+  if (meta && typeof meta.opaqueThumb === 'boolean') return meta.opaqueThumb;
+  return (
+    source === 'kenney' ||
+    source === 'smithsonian' ||
+    source === 'quaternius' ||
+    source === 'nasa' ||
+    source === 'gso'
+  );
 }
 
 export function getAssetSource(asset: CatalogAsset): AssetSource {
@@ -34,7 +108,8 @@ export function getAssetSource(asset: CatalogAsset): AssetSource {
 
 export function getAssetLicense(asset: CatalogAsset): LicenseId {
   if (asset.license) return asset.license;
-  return getAssetSource(asset) === 'simready' ? 'CC-BY-4.0' : 'CC0-1.0';
+  const src = getAssetSource(asset);
+  return sourceRegistry[src]?.license ?? (src === 'simready' ? 'CC-BY-4.0' : 'CC0-1.0');
 }
 
 export function getAssetPrimaryBytes(asset: CatalogAsset): number {
@@ -53,6 +128,13 @@ function getAssetsOrigin(): string {
 export function getGlbUrl(asset: CatalogAsset): string | null {
   if (!asset.hasGlb) return null;
   const src = getAssetSource(asset);
+  if (asset.glbPath) {
+    if (/^(https?:)?\//i.test(asset.glbPath)) return asset.glbPath;
+    const base = sourceRegistry[src]?.glbBaseUrl;
+    if (base) {
+      return `${base.replace(/\/+$/, '')}/${asset.glbPath.replace(/^\/+/, '')}`;
+    }
+  }
   if (src === 'kenney') {
     const stem = asset.id.replace(/^kenney__/, '');
     return `${getAssetsOrigin()}/kenney/glb/${encodeURIComponent(stem)}.glb`;
@@ -72,6 +154,13 @@ export function getGlbUrl(asset: CatalogAsset): string | null {
 export function getThumbUrl(asset: CatalogAsset): string | null {
   if (!asset.hasGlb) return null;
   const src = getAssetSource(asset);
+  if (asset.thumbPath) {
+    if (/^(https?:)?\//i.test(asset.thumbPath)) return asset.thumbPath;
+    const base = sourceRegistry[src]?.thumbBaseUrl;
+    if (base) {
+      return `${base.replace(/\/+$/, '')}/${asset.thumbPath.replace(/^\/+/, '')}`;
+    }
+  }
   if (src === 'kenney') {
     const stem = asset.id.replace(/^kenney__/, '');
     return `${getAssetsOrigin()}/kenney/thumbs/${encodeURIComponent(stem)}.webp`;
@@ -100,28 +189,38 @@ export function getZipUrl(asset: CatalogAsset): string | null {
 
 export function getEngineGlbUrl(asset: CatalogAsset): string | null {
   if (!asset.enginePath) return null;
+  if (/^(https?:)?\//i.test(asset.enginePath)) return asset.enginePath;
   const src = getAssetSource(asset);
   const base =
     sourceRegistry[src]?.engineBaseUrl ||
+    sourceRegistry[src]?.glbBaseUrl ||
     (src === 'kenney'
       ? 'https://huggingface.co/datasets/codepawl/kenney-glb/resolve/main/'
       : src === 'smithsonian'
         ? 'https://huggingface.co/datasets/codepawl/smithsonian-3d-glb/resolve/main/'
         : src === 'quaternius'
           ? 'https://huggingface.co/datasets/codepawl/quaternius-glb/resolve/main/'
-          : '');
+          : src === 'nasa'
+            ? 'https://huggingface.co/datasets/codepawl/nasa-3d-glb/resolve/main/'
+            : src === 'gso'
+              ? 'https://huggingface.co/datasets/codepawl/scanned-objects-glb/resolve/main/'
+              : '');
   if (!base) return null;
   return `${base.replace(/\/+$/, '')}/${asset.enginePath.replace(/^\/+/, '')}`;
 }
 
 export function getCollisionGlbUrl(asset: CatalogAsset): string | null {
   if (!asset.collisionPath) return null;
+  if (/^(https?:)?\//i.test(asset.collisionPath)) return asset.collisionPath;
   const src = getAssetSource(asset);
   const base =
     sourceRegistry[src]?.engineBaseUrl ||
+    sourceRegistry[src]?.glbBaseUrl ||
     (src === 'smithsonian'
       ? 'https://huggingface.co/datasets/codepawl/smithsonian-3d-glb/resolve/main/'
-      : '');
+      : src === 'nasa'
+        ? 'https://huggingface.co/datasets/codepawl/nasa-3d-glb/resolve/main/'
+        : '');
   if (!base) return null;
   return `${base.replace(/\/+$/, '')}/${asset.collisionPath.replace(/^\/+/, '')}`;
 }

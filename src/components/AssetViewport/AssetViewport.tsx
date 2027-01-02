@@ -13,9 +13,8 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { AUTHOR_LINKS } from '../../config/author';
-import { formatBytes, formatNumber, TRANSLATIONS } from '../../i18n/translations';
+import { formatBytes, formatCompactTris, formatNumber, TRANSLATIONS } from '../../i18n/translations';
 import type {
-  AssetSource,
   CatalogAsset,
   CatalogMeta,
   CategoryMeta,
@@ -27,11 +26,14 @@ import type {
   ViewMode,
 } from '../../types/catalog';
 import {
+  formatLicenseShort,
   getAssetLicense,
   getAssetPrimaryBytes,
   getGlbUrl,
+  getSourceShortLabel,
   getThumbUrl,
   getUsdUrl,
+  isPublicDomainLicense,
 } from '../../utils/media';
 import { handleSpaLinkClick } from '../../utils/navigation';
 import { loadViewer3D } from '../../utils/prefetchViewer';
@@ -74,19 +76,6 @@ interface AssetViewportProps {
   page: number;
   totalPages: number;
   onPageChange: (page: number) => void;
-}
-
-function getSourceChipLabel(id: AssetSource): string {
-  switch (id) {
-    case 'simready':
-      return 'SimReady';
-    case 'kenney':
-      return 'Kenney';
-    case 'smithsonian':
-      return 'Smithsonian';
-    case 'quaternius':
-      return 'Quaternius';
-  }
 }
 
 export function AssetViewport({
@@ -147,13 +136,13 @@ export function AssetViewport({
       ? activeCategory.nameTr
       : activeCategory.nameEn
     : source !== 'all'
-      ? getSourceChipLabel(source)
+      ? getSourceShortLabel(source)
       : t.allCategories;
 
-  const totalAssets = meta?.totals.assets ?? 11984;
-  const cc0Count = meta?.totals.cc0Count ?? 8699;
+  const totalAssets = meta?.totals.assets ?? 13795;
+  const cc0Count = meta?.totals.cc0Count ?? 9477;
   const animatedCount = meta?.totals.animatedCount ?? 298;
-  const sourceCount = meta?.sources?.length ?? 4;
+  const sourceCount = meta?.sources?.length ?? 7;
 
   return (
     <main
@@ -170,7 +159,7 @@ export function AssetViewport({
               <p className="gallery-intro-sub">{t.heroSubtitle(totalAssets)}</p>
             </div>
             <div className="gallery-intro-metrics">
-              <span>{formatNumber(cc0Count, lang)} CC0</span>
+              <span>{formatNumber(cc0Count, lang)} CC0 / PD</span>
               <span aria-hidden="true" className="intro-dot">·</span>
               <span>
                 {formatNumber(animatedCount, lang)} {t.animatedChip}
@@ -233,7 +222,7 @@ export function AssetViewport({
                   aria-pressed={active}
                   onClick={() => onSourceChange(active ? 'all' : src.id)}
                 >
-                  {getSourceChipLabel(src.id)}
+                  {src.shortName ?? getSourceShortLabel(src.id)}
                 </button>
               );
             })}
@@ -433,9 +422,9 @@ export function AssetViewport({
                         </td>
                         <td>
                           <span
-                            className={`status-badge ${getAssetLicense(asset) === 'CC0-1.0' ? 'is-glb' : 'is-usd'}`}
+                            className={`status-badge ${isPublicDomainLicense(getAssetLicense(asset)) ? 'is-glb' : 'is-usd'}`}
                           >
-                            {getAssetLicense(asset) === 'CC0-1.0' ? 'CC0' : 'CC BY'}
+                            {formatLicenseShort(getAssetLicense(asset))}
                           </span>
                         </td>
                         <td
@@ -443,10 +432,18 @@ export function AssetViewport({
                           title={
                             asset.zipBytes
                               ? `GLB ${formatBytes(getAssetPrimaryBytes(asset), lang)} · USD ZIP ${formatBytes(asset.zipBytes, lang)}`
-                              : `GLB ${formatBytes(getAssetPrimaryBytes(asset), lang)}`
+                              : getAssetPrimaryBytes(asset) > 0
+                                ? `GLB ${formatBytes(getAssetPrimaryBytes(asset), lang)}`
+                                : asset.tris
+                                  ? `${formatNumber(asset.tris, lang)} ${t.trianglesShort}`
+                                  : ''
                           }
                         >
-                          {formatBytes(getAssetPrimaryBytes(asset), lang)}
+                          {getAssetPrimaryBytes(asset) > 0
+                            ? formatBytes(getAssetPrimaryBytes(asset), lang)
+                            : asset.tris
+                              ? `${formatCompactTris(asset.tris)} ${t.trianglesShort}`
+                              : '—'}
                         </td>
                         <td className="col-actions">
                           <div
@@ -521,9 +518,13 @@ export function AssetViewport({
           <div className="studio-footer-group">
             <span className="studio-footer-brand">ATELIER 3D</span>
             <span aria-hidden="true">·</span>
-            <span>SimReady · Kenney · Smithsonian · Quaternius</span>
+            <span>{t.heroArchivesCount(sourceCount)}</span>
             <span aria-hidden="true">·</span>
-            <span>CC BY + CC0</span>
+            <span>CC0 + PD + CC BY</span>
+            <span aria-hidden="true">·</span>
+            <a href="https://polyhaven.com" target="_blank" rel="noopener noreferrer">
+              Poly Haven
+            </a>
             <span aria-hidden="true">·</span>
             <a href="https://huggingface.co/codepawl" target="_blank" rel="noopener noreferrer">
               codepawl/glb

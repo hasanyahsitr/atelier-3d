@@ -1,6 +1,6 @@
 # ATELIER 3D
 
-**11,984 open-source 3D models** in a calm, distraction-free monochrome web studio — live WebGL previews, built-in **animation playback**, copy-ready **Three.js / R3F / `<model-viewer>`** snippets, client-side **batch ZIP downloads**, **REST API**, and a **remote MCP server** for AI agents.
+**13,795 open-source 3D models** across 7 archives in an airy, distraction-free monochrome web studio — live WebGL previews, built-in **animation playback**, copy-ready **Three.js / R3F / `<model-viewer>`** snippets, client-side **batch ZIP downloads**, **REST API**, and a **remote MCP server** for AI agents.
 
 - **Live Studio:** https://atelier.hasanyahsi.com
 - **Interactive API & MCP Portal:** https://atelier.hasanyahsi.com/developers (alias: `/mcp`)
@@ -10,15 +10,18 @@
 
 ---
 
-## Archives Indexed (11,984 / 11,984 live WebGL GLBs)
+## Archives Indexed (13,795 / 13,795 live WebGL GLBs)
 
-| Source | License | Models | Animated | Highlights |
+| Source | License | Models | Animated | Hosting |
 | :--- | :--- | ---: | ---: | :--- |
-| **NVIDIA SimReady** | `CC BY 4.0` | `3,285` | — | Metric-scaled robotics, industrial, automotive, medical & kitchen props (+ OpenUSD links) |
-| **Kenney 3D** | `CC0-1.0` | `4,451` | `158` | Clean game-ready low-poly kits across 8 categories (+ Plain Engine GLB) |
-| **Smithsonian Open Access 3D** | `CC0-1.0` | `3,451` | — | Museum photogrammetry scans (Apollo 11, Wright Flyer, fossils, sculptures) + Collision GLB |
-| **Quaternius 3D** | `CC0-1.0` | `797` | `140` | Rigged & animated game characters, dinosaurs, mechs, cyberpunk & modular packs |
-| **Total** | **`8,699` CC0 + `3,285` CC BY** | **`11,984`** | **`298`** | **`~8.93 GB` on Cloudflare R2 (`$0/mo` free tier, `$0` egress)** |
+| **NVIDIA SimReady** | `CC BY 4.0` | `3,285` | — | Cloudflare R2 (`3.82 GB`) + OpenUSD links |
+| **Kenney 3D** | `CC0-1.0` | `4,451` | `158` | Cloudflare R2 (`38 MB`) + Engine GLB |
+| **Smithsonian Open Access 3D** | `CC0-1.0` | `3,451` | — | Cloudflare R2 (`4.97 GB`) + Collision GLB |
+| **Quaternius 3D** | `CC0-1.0` | `797` | `140` | Cloudflare R2 (`33 MB`) + Engine GLB |
+| **Poly Haven** | `CC0-1.0` | `522` | — | Federated Edge GLB Packer (`/api/polyhaven/:id.glb`, `0 B` R2) |
+| **NASA 3D Resources** | `Public Domain` | `256` | — | Federated HF CORS CDN (`0 B` R2) + Engine/Collision GLB |
+| **Google Scanned Objects (GSO)** | `CC BY 4.0` | `1,033` | — | Federated HF CORS CDN (`0 B` R2) + Engine GLB |
+| **Total** | **`9,477` CC0/PD + `4,318` CC BY** | **`13,795`** | **`298`** | **Hybrid R2 (`~8.93 GB`, `$0/mo`) + Zero-Cost Federated CDNs** |
 
 ---
 

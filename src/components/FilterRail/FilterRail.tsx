@@ -148,18 +148,14 @@ export function FilterRail({
               </li>
               {meta.sources.map((src) => {
                 const active = source === src.id;
-                const tag = src.license === 'CC0-1.0' ? 'CC0' : 'CC BY';
+                const tag =
+                  src.license === 'Public-Domain'
+                    ? 'PD'
+                    : src.license === 'CC0-1.0'
+                      ? 'CC0'
+                      : 'CC BY';
                 const fullName = lang === 'tr' ? src.nameTr : src.nameEn;
-                const shortLabel =
-                  src.id === 'simready'
-                    ? 'SimReady'
-                    : src.id === 'kenney'
-                      ? 'Kenney 3D'
-                      : src.id === 'smithsonian'
-                        ? 'Smithsonian'
-                        : src.id === 'quaternius'
-                          ? 'Quaternius'
-                          : fullName;
+                const shortLabel = src.shortName ?? fullName;
                 return (
                   <li key={src.id}>
                     <button
@@ -385,7 +381,7 @@ export function FilterRail({
       <footer className="rail-footer">
         <div className="rail-footer-line">
           <span>{t.footerSource}</span>
-          <span>SimReady · Kenney · SI · Quat</span>
+          <span>{t.heroArchivesCount(meta?.sources?.length ?? 7)}</span>
         </div>
         <div className="rail-footer-line">
           <span>{t.footerConverted}</span>
@@ -399,8 +395,8 @@ export function FilterRail({
         </div>
         {meta && (
           <div className="rail-footer-vol">
-            {meta.totals.glbBytes ? `${formatBytes(meta.totals.glbBytes, lang)} GLB · ` : ''}
-            CC BY + CC0
+            {meta.totals.glbBytes ? `${formatBytes(meta.totals.glbBytes, lang)} R2 + Fed · ` : ''}
+            CC0 + PD + CC BY
           </div>
         )}
         <div className="rail-maker">

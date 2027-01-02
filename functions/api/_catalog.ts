@@ -1,5 +1,12 @@
-export type AssetSource = 'simready' | 'kenney' | 'smithsonian' | 'quaternius';
-export type LicenseId = 'CC-BY-4.0' | 'CC0-1.0';
+export type AssetSource = string;
+export type LicenseId =
+  | 'CC-BY-4.0'
+  | 'CC0-1.0'
+  | 'CC-BY-3.0'
+  | 'CC-BY-SA-4.0'
+  | 'CC-BY-SA-3.0'
+  | 'MIT'
+  | 'Public-Domain';
 
 export interface PagesEnv {
   ASSETS: {
@@ -20,6 +27,9 @@ export interface RawAsset {
   sub: string;
   source?: AssetSource;
   license?: LicenseId;
+  glbPath?: string;
+  thumbPath?: string;
+  dims?: [number, number, number];
   srcBytes?: number;
   zipBytes?: number;
   glbBytes?: number;
@@ -40,13 +50,20 @@ export interface SourceMeta {
   id: AssetSource;
   nameTr: string;
   nameEn: string;
+  shortName?: string;
+  mobileShortName?: string;
+  idPrefix?: string;
   license: LicenseId;
   count: number;
   glbBytes: number;
   catalogFile: string;
   repoUrl: string;
   glbRepoUrl?: string;
+  glbBaseUrl?: string;
+  thumbBaseUrl?: string;
   engineBaseUrl?: string;
+  opaqueThumb?: boolean;
+  federated?: boolean;
 }
 
 export interface CategoryMeta {
@@ -112,7 +129,6 @@ export interface EnrichedAsset {
 
 export const SITE_ORIGIN = 'https://atelier.hasanyahsi.com';
 export const ASSET_ORIGIN = 'https://atelier-assets.hasanyahsi.com';
-export const ALL_SOURCES: AssetSource[] = ['simready', 'quaternius', 'smithsonian', 'kenney'];
 
 export const CORS_HEADERS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
@@ -135,6 +151,18 @@ export function jsonResponse(data: unknown, status = 200, cacheSeconds = 300): R
   });
 }
 
+export function isPublicDomainLicense(lic: LicenseId): boolean {
+  return lic === 'CC0-1.0' || lic === 'Public-Domain' || lic === 'MIT';
+}
+
+export function isCcByLicense(lic: LicenseId): boolean {
+  return lic.startsWith('CC-BY');
+}
+
+export function getAllSources(meta: CatalogMeta): AssetSource[] {
+  return meta.sources.map((s) => s.id);
+}
+
 let cachedMeta: Promise<CatalogMeta> | null = null;
 const cachedShards = new Map<AssetSource, Promise<RawAsset[]>>();
 
@@ -152,10 +180,18 @@ export function getMeta(env: PagesEnv, origin: string): Promise<CatalogMeta> {
   return cachedMeta;
 }
 
-export function sourceFromAssetId(id: string): AssetSource {
+export function sourceFromAssetId(id: string, meta?: CatalogMeta): AssetSource {
+  if (meta) {
+    for (const s of meta.sources) {
+      if (s.idPrefix && id.startsWith(s.idPrefix)) return s.id;
+    }
+  }
   if (id.startsWith('kenney__')) return 'kenney';
   if (id.startsWith('si__')) return 'smithsonian';
   if (id.startsWith('quat__')) return 'quaternius';
+  if (id.startsWith('ph__')) return 'polyhaven';
+  if (id.startsWith('nasa__')) return 'nasa';
+  if (id.startsWith('gso__')) return 'gso';
   return 'simready';
 }
 
@@ -187,7 +223,7 @@ export function getShard(
   return promise;
 }
 
-function buildAttribution(asset: RawAsset, src: AssetSource, lic: LicenseId): string {
+function buildAttribution(asset: RawAsset, src: AssetSource, lic: LicenseId, srcMeta?: SourceMeta): string {
   if (src === 'kenney') {
     const url = asset.sourceUrl || 'https://kenney.nl/assets?q=3d';
     return `"${asset.title}" from ${asset.sub} by Kenney (${url}), ${lic} (Public Domain). Web GLB via codepawl/kenney-glb.`;
@@ -200,7 +236,31 @@ function buildAttribution(asset: RawAsset, src: AssetSource, lic: LicenseId): st
     const author = asset.author || 'Smithsonian Institution';
     return `"${asset.title}" — ${author}, Smithsonian Open Access (https://3d.si.edu), ${lic}. Not endorsed by the Smithsonian Institution; Smithsonian name and logo remain trademarked. Web GLB via codepawl/smithsonian-3d-glb.`;
   }
-  return `"${asset.id}" from NVIDIA SimReady Assets (https://huggingface.co/datasets/nvidia/simready-assets), licensed under CC BY 4.0. Web GLB via codepawl/simready-glb.`;
+  if (src === 'polyhaven') {
+    const author = asset.author ? ` by ${asset.author}` : '';
+    const url = asset.sourceUrl || 'https://polyhaven.com/models';
+    return `"${asset.title}"${author} from Poly Haven (${url}), CC0 1.0 (Public Domain). Served via the free Poly Haven API (https://polyhaven.com/our-api).`;
+  }
+  if (src === 'nasa') {
+    const url = asset.sourceUrl || 'https://science.nasa.gov/3d-resources/';
+    return `"${asset.title}" — NASA 3D Resources (${url}), Public Domain (NASA media usage guidelines). Web GLB via codepawl/nasa-3d-glb.`;
+  }
+  if (src === 'gso') {
+    const url = asset.sourceUrl || 'https://huggingface.co/datasets/codepawl/scanned-objects-glb';
+    return `"${asset.title}" from Google Scanned Objects (${url}), CC BY 4.0 (Copyright 2020 Google LLC). Web GLB via codepawl/scanned-objects-glb.`;
+  }
+  if (src === 'simready') {
+    return `"${asset.id}" from NVIDIA SimReady Assets (https://huggingface.co/datasets/nvidia/simready-assets), licensed under CC BY 4.0. Web GLB via codepawl/simready-glb.`;
+  }
+  return `"${asset.title}" from ${srcMeta?.nameEn || src} (${asset.sourceUrl || srcMeta?.repoUrl || SITE_ORIGIN}), ${lic}.`;
+}
+
+function resolveAbsoluteUrl(baseUrl: string | undefined, path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  if (path.startsWith('/')) return `${SITE_ORIGIN}${path}`;
+  const cleanBase = (baseUrl || '').replace(/\/+$/, '');
+  const joined = cleanBase ? `${cleanBase}/${path.replace(/^\/+/, '')}` : `/${path.replace(/^\/+/, '')}`;
+  return joined.startsWith('/') ? `${SITE_ORIGIN}${joined}` : joined;
 }
 
 export function enrichAsset(
@@ -208,38 +268,54 @@ export function enrichAsset(
   meta: CatalogMeta,
   includeSnippets = false
 ): EnrichedAsset {
-  const src: AssetSource = asset.source ?? sourceFromAssetId(asset.id);
-  const lic: LicenseId = asset.license ?? (src === 'simready' ? 'CC-BY-4.0' : 'CC0-1.0');
+  const src: AssetSource = asset.source ?? sourceFromAssetId(asset.id, meta);
   const srcMeta = meta.sources.find((s) => s.id === src);
+  const lic: LicenseId = asset.license ?? srcMeta?.license ?? (src === 'simready' ? 'CC-BY-4.0' : 'CC0-1.0');
 
   let glbUrl: string | null = null;
   let thumbUrl: string | null = null;
   if (asset.hasGlb) {
-    if (src === 'kenney') {
+    if (asset.glbPath) {
+      glbUrl = resolveAbsoluteUrl(srcMeta?.glbBaseUrl, asset.glbPath);
+    } else if (src === 'kenney') {
       const stem = encodeURIComponent(asset.id.replace(/^kenney__/, ''));
       glbUrl = `${ASSET_ORIGIN}/kenney/glb/${stem}.glb`;
-      thumbUrl = `${ASSET_ORIGIN}/kenney/thumbs/${stem}.webp`;
     } else if (src === 'smithsonian') {
       const stem = encodeURIComponent(asset.id.replace(/^si__/, ''));
       glbUrl = `${ASSET_ORIGIN}/smithsonian/glb/${stem}.glb`;
-      thumbUrl = `${ASSET_ORIGIN}/smithsonian/thumbs/${stem}.webp`;
     } else if (src === 'quaternius') {
       const stem = encodeURIComponent(asset.id.replace(/^quat__/, ''));
       glbUrl = `${ASSET_ORIGIN}/quaternius/glb/${stem}.glb`;
-      thumbUrl = `${ASSET_ORIGIN}/quaternius/thumbs/${stem}.webp`;
     } else {
       const stem = encodeURIComponent(asset.id);
       glbUrl = `${meta.endpoints.glbBase}${stem}.glb`;
+    }
+
+    if (asset.thumbPath) {
+      thumbUrl = resolveAbsoluteUrl(srcMeta?.thumbBaseUrl, asset.thumbPath);
+    } else if (src === 'kenney') {
+      const stem = encodeURIComponent(asset.id.replace(/^kenney__/, ''));
+      thumbUrl = `${ASSET_ORIGIN}/kenney/thumbs/${stem}.webp`;
+    } else if (src === 'smithsonian') {
+      const stem = encodeURIComponent(asset.id.replace(/^si__/, ''));
+      thumbUrl = `${ASSET_ORIGIN}/smithsonian/thumbs/${stem}.webp`;
+    } else if (src === 'quaternius') {
+      const stem = encodeURIComponent(asset.id.replace(/^quat__/, ''));
+      thumbUrl = `${ASSET_ORIGIN}/quaternius/thumbs/${stem}.webp`;
+    } else {
+      const stem = encodeURIComponent(asset.id);
       thumbUrl = `${meta.endpoints.thumbBase}${stem}.webp`;
     }
   }
 
-  const engineBase = srcMeta?.engineBaseUrl?.replace(/\/+$/, '') || '';
+  const engineBase = (srcMeta?.engineBaseUrl || srcMeta?.glbBaseUrl || '').replace(/\/+$/, '');
   const engineGlbUrl =
-    asset.enginePath && engineBase ? `${engineBase}/${asset.enginePath.replace(/^\/+/, '')}` : null;
+    asset.enginePath && (engineBase || /^https?:\/\//i.test(asset.enginePath))
+      ? resolveAbsoluteUrl(engineBase, asset.enginePath)
+      : null;
   const collisionGlbUrl =
-    asset.collisionPath && engineBase
-      ? `${engineBase}/${asset.collisionPath.replace(/^\/+/, '')}`
+    asset.collisionPath && (engineBase || /^https?:\/\//i.test(asset.collisionPath))
+      ? resolveAbsoluteUrl(engineBase, asset.collisionPath)
       : null;
   const usdUrl =
     src === 'simready' ? `${meta.endpoints.usdBase}${encodeURIComponent(asset.id)}` : null;
@@ -265,7 +341,7 @@ export function enrichAsset(
     usdUrl,
     sourceUrl: asset.sourceUrl ?? srcMeta?.repoUrl ?? null,
     viewerUrl: `${SITE_ORIGIN}/?asset=${encodeURIComponent(asset.id)}`,
-    attribution: buildAttribution(asset, src, lic),
+    attribution: buildAttribution(asset, src, lic, srcMeta),
   };
 
   if (includeSnippets && glbUrl) {
@@ -300,20 +376,29 @@ export interface SearchParams {
   offset?: number;
 }
 
-export function normalizeSource(raw?: string | null): AssetSource | null {
+export function normalizeSource(raw?: string | null, meta?: CatalogMeta): AssetSource | null {
   if (!raw) return null;
   const v = raw.trim().toLowerCase();
-  if (v === 'simready' || v === 'kenney' || v === 'smithsonian' || v === 'quaternius') {
-    return v;
+  const aliases: Record<string, string> = {
+    'poly-haven': 'polyhaven',
+    'poly_haven': 'polyhaven',
+    'google-scanned-objects': 'gso',
+    'scanned-objects': 'gso',
+    'nasa-3d': 'nasa',
+    'nasa3d': 'nasa',
+  };
+  const resolved = aliases[v] ?? v;
+  if (meta) {
+    return meta.sources.some((s) => s.id === resolved) ? resolved : null;
   }
-  return null;
+  return resolved;
 }
 
 export function normalizeLicense(raw?: string | null): 'cc0' | 'cc-by' | null {
   if (!raw) return null;
   const v = raw.trim().toLowerCase();
-  if (v === 'cc0' || v === 'cc0-1.0') return 'cc0';
-  if (v === 'cc-by' || v === 'cc-by-4.0') return 'cc-by';
+  if (v === 'cc0' || v === 'cc0-1.0' || v === 'public-domain' || v === 'pd') return 'cc0';
+  if (v === 'cc-by' || v === 'cc-by-4.0' || v === 'cc-by-3.0') return 'cc-by';
   return null;
 }
 
@@ -335,7 +420,7 @@ export async function searchCatalog(
   items: EnrichedAsset[];
 }> {
   const meta = await getMeta(env, origin);
-  const srcFilter = normalizeSource(params.source);
+  const srcFilter = normalizeSource(params.source, meta);
   const licFilter = normalizeLicense(params.license);
   const category = params.category?.trim() || null;
   const animatedOnly = Boolean(params.animated);
@@ -343,7 +428,7 @@ export async function searchCatalog(
   const limit = Math.max(1, Math.min(100, Math.floor(params.limit ?? 20)));
   const offset = Math.max(0, Math.floor(params.offset ?? 0));
 
-  const targetSources: AssetSource[] = srcFilter ? [srcFilter] : ALL_SOURCES;
+  const targetSources: AssetSource[] = srcFilter ? [srcFilter] : getAllSources(meta);
   const shardArrays = await Promise.all(
     targetSources.map((s) => getShard(env, origin, meta, s))
   );
@@ -364,10 +449,11 @@ export async function searchCatalog(
   const matched: RawAsset[] = [];
 
   for (const item of combined) {
-    const src = item.source ?? sourceFromAssetId(item.id);
-    const lic = item.license ?? (src === 'simready' ? 'CC-BY-4.0' : 'CC0-1.0');
-    if (licFilter === 'cc0' && lic !== 'CC0-1.0') continue;
-    if (licFilter === 'cc-by' && lic !== 'CC-BY-4.0') continue;
+    const src = item.source ?? sourceFromAssetId(item.id, meta);
+    const srcMeta = meta.sources.find((s) => s.id === src);
+    const lic = item.license ?? srcMeta?.license ?? (src === 'simready' ? 'CC-BY-4.0' : 'CC0-1.0');
+    if (licFilter === 'cc0' && !isPublicDomainLicense(lic)) continue;
+    if (licFilter === 'cc-by' && !isCcByLicense(lic)) continue;
     if (category && item.catId !== category) continue;
     if (animatedOnly && !item.animated) continue;
 
@@ -379,7 +465,8 @@ export async function searchCatalog(
         item.sub,
         item.author ?? '',
         src,
-        lic === 'CC0-1.0' ? 'cc0 public domain' : 'cc-by cc by 4.0 nvidia',
+        srcMeta?.shortName ?? '',
+        isPublicDomainLicense(lic) ? 'cc0 public domain pd' : 'cc-by cc by 4.0 attribution',
         item.animated ? 'animated rigged' : item.rigged ? 'rigged' : '',
         item.clips ? item.clips.join(' ') : '',
         cat?.nameEn ?? '',

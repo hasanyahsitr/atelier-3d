@@ -1,25 +1,25 @@
 {
-  "version": "v7-multi",
-  "generatedAt": "2027-01-02T10:05:33Z",
+  "version": "v8-federated",
+  "generatedAt": "2027-01-02T11:09:42Z",
   "sourceRevision": "c87614185fef57102b9c9dc1d44b5fa7a2a5d844",
   "glbRevision": "c8164c030c555b1fac02f4c4eebecb28e028d4d4",
   "heroIds": [
     "powerTool_welding_station_a01",
+    "ph__ArmChair_01",
+    "nasa__james-webb-space-telescope-a",
     "quat__animatedalien__Alien",
-    "si__1903-wright-flyer-d8c62e5e",
+    "si__command-module-apollo-11-d8c63e8a",
+    "gso__Animal_Crossing_New_Leaf_Nintendo_3DS_Game",
+    "ph__BarberShopChair_01",
     "kenney__space-kit__turret_double",
     "engineAssembly_v8_engine_a01",
+    "nasa__apollo-lunar-module",
     "quat__animatedmech__George",
-    "si__command-module-apollo-11-d8c63e8a",
+    "si__1903-wright-flyer-d8c62e5e",
+    "ph__Barrel_01",
     "kenney__car-kit__garbage-truck",
     "ultrasound_b01",
-    "quat__animateddinosaurs__Apatosaurus",
-    "si__abraham-lincoln-d8c642d6",
-    "kenney__furniture-kit__washerDryerStacked",
-    "airSystem_compressor_a01",
-    "quat__knightcharacter__KnightCharacter",
-    "si__george-washington-d8c63fde",
-    "kenney__mini-dungeon__character-human"
+    "quat__animateddinosaurs__Apatosaurus"
   ],
   "endpoints": {
     "glbBase": "https://atelier-assets.hasanyahsi.com/glb/",
@@ -27,12 +27,12 @@
     "usdBase": "https://huggingface.co/datasets/nvidia/simready-assets/tree/c87614185fef57102b9c9dc1d44b5fa7a2a5d844/"
   },
   "totals": {
-    "assets": 11984,
-    "glbReady": 11984,
+    "assets": 13795,
+    "glbReady": 13795,
     "pendingUsd": 0,
     "reviewFlagged": 392,
-    "cc0Count": 8699,
-    "ccByCount": 3285,
+    "cc0Count": 9477,
+    "ccByCount": 4318,
     "animatedCount": 298,
     "sourceBytes": 506142761936,
     "zipBytes": 478771004408,
@@ -1498,6 +1498,1293 @@
           "count": 6
         }
       ]
+    },
+    {
+      "id": "ph-props",
+      "source": "polyhaven",
+      "nameTr": "Obje & Gıda",
+      "nameEn": "Props & Food",
+      "fullTr": "Props & Food (Obje & Gıda)",
+      "count": 140,
+      "glbCount": 140,
+      "subcategories": [
+        {
+          "name": "Props",
+          "count": 51
+        },
+        {
+          "name": "Project Lighthouse",
+          "count": 47
+        },
+        {
+          "name": "The Shed",
+          "count": 23
+        },
+        {
+          "name": "Food",
+          "count": 10
+        },
+        {
+          "name": "Smugglers Cove",
+          "count": 5
+        },
+        {
+          "name": "Hidden Alley",
+          "count": 3
+        },
+        {
+          "name": "Pine Forest",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "ph-industrial",
+      "source": "polyhaven",
+      "nameTr": "Endüstri & Aletler",
+      "nameEn": "Industrial & Tools",
+      "fullTr": "Industrial & Tools (Endüstri & Aletler)",
+      "count": 104,
+      "glbCount": 104,
+      "subcategories": [
+        {
+          "name": "Project Lighthouse",
+          "count": 34
+        },
+        {
+          "name": "The Shed",
+          "count": 29
+        },
+        {
+          "name": "Hidden Alley",
+          "count": 19
+        },
+        {
+          "name": "Containers",
+          "count": 8
+        },
+        {
+          "name": "Industrial",
+          "count": 8
+        },
+        {
+          "name": "Smugglers Cove",
+          "count": 3
+        },
+        {
+          "name": "Tools",
+          "count": 2
+        },
+        {
+          "name": "Vases",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "ph-nature",
+      "source": "polyhaven",
+      "nameTr": "Doğa & Bitki",
+      "nameEn": "Nature & Foliage",
+      "fullTr": "Nature & Foliage (Doğa & Bitki)",
+      "count": 98,
+      "glbCount": 98,
+      "subcategories": [
+        {
+          "name": "Namaqualand",
+          "count": 30
+        },
+        {
+          "name": "Verdant Trail",
+          "count": 19
+        },
+        {
+          "name": "Smugglers Cove",
+          "count": 18
+        },
+        {
+          "name": "Pine Forest",
+          "count": 14
+        },
+        {
+          "name": "Moon",
+          "count": 7
+        },
+        {
+          "name": "Nature",
+          "count": 4
+        },
+        {
+          "name": "The Shed",
+          "count": 4
+        },
+        {
+          "name": "Hidden Alley",
+          "count": 1
+        },
+        {
+          "name": "Plants",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "ph-furniture",
+      "source": "polyhaven",
+      "nameTr": "Mobilya",
+      "nameEn": "Furniture",
+      "fullTr": "Furniture (Mobilya)",
+      "count": 95,
+      "glbCount": 95,
+      "subcategories": [
+        {
+          "name": "Furniture",
+          "count": 56
+        },
+        {
+          "name": "Project Lighthouse",
+          "count": 13
+        },
+        {
+          "name": "The Shed",
+          "count": 6
+        },
+        {
+          "name": "Appliances",
+          "count": 5
+        },
+        {
+          "name": "Seating",
+          "count": 5
+        },
+        {
+          "name": "Hidden Alley",
+          "count": 4
+        },
+        {
+          "name": "Electronics",
+          "count": 2
+        },
+        {
+          "name": "Shelves",
+          "count": 2
+        },
+        {
+          "name": "Table",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "ph-decor",
+      "source": "polyhaven",
+      "nameTr": "Dekor & Sanat",
+      "nameEn": "Decorative & Art",
+      "fullTr": "Decorative & Art (Dekor & Sanat)",
+      "count": 40,
+      "glbCount": 40,
+      "subcategories": [
+        {
+          "name": "Decorative",
+          "count": 30
+        },
+        {
+          "name": "Project Lighthouse",
+          "count": 6
+        },
+        {
+          "name": "The Shed",
+          "count": 3
+        },
+        {
+          "name": "Wall Decoration",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "ph-lighting",
+      "source": "polyhaven",
+      "nameTr": "Aydınlatma",
+      "nameEn": "Lighting",
+      "fullTr": "Lighting (Aydınlatma)",
+      "count": 24,
+      "glbCount": 24,
+      "subcategories": [
+        {
+          "name": "Lighting",
+          "count": 11
+        },
+        {
+          "name": "Project Lighthouse",
+          "count": 6
+        },
+        {
+          "name": "Hidden Alley",
+          "count": 4
+        },
+        {
+          "name": "The Shed",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "ph-structures",
+      "source": "polyhaven",
+      "nameTr": "Mimari & Yapı",
+      "nameEn": "Structures",
+      "fullTr": "Structures (Mimari & Yapı)",
+      "count": 11,
+      "glbCount": 11,
+      "subcategories": [
+        {
+          "name": "Hidden Alley",
+          "count": 8
+        },
+        {
+          "name": "Smugglers Cove",
+          "count": 2
+        },
+        {
+          "name": "The Shed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "ph-other",
+      "source": "polyhaven",
+      "nameTr": "Diğer PBR",
+      "nameEn": "Other PBR",
+      "fullTr": "Other PBR (Diğer PBR)",
+      "count": 10,
+      "glbCount": 10,
+      "subcategories": [
+        {
+          "name": "Project Lighthouse",
+          "count": 6
+        },
+        {
+          "name": "Smugglers Cove",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "nasa-science",
+      "source": "nasa",
+      "nameTr": "Uzay Bilimi & Diğer",
+      "nameEn": "Space Science",
+      "fullTr": "Space Science (Uzay Bilimi & Diğer)",
+      "count": 107,
+      "glbCount": 107,
+      "subcategories": [
+        {
+          "name": "Space Science",
+          "count": 107
+        }
+      ]
+    },
+    {
+      "id": "nasa-satellites",
+      "source": "nasa",
+      "nameTr": "Uydu & Teleskop",
+      "nameEn": "Satellites & Telescopes",
+      "fullTr": "Satellites & Telescopes (Uydu & Teleskop)",
+      "count": 69,
+      "glbCount": 69,
+      "subcategories": [
+        {
+          "name": "Satellites & Telescopes",
+          "count": 69
+        }
+      ]
+    },
+    {
+      "id": "nasa-spacecraft",
+      "source": "nasa",
+      "nameTr": "Uzay Araçları & Görevler",
+      "nameEn": "Spacecraft & Missions",
+      "fullTr": "Spacecraft & Missions (Uzay Araçları & Görevler)",
+      "count": 56,
+      "glbCount": 56,
+      "subcategories": [
+        {
+          "name": "Spacecraft & Missions",
+          "count": 56
+        }
+      ]
+    },
+    {
+      "id": "nasa-planets",
+      "source": "nasa",
+      "nameTr": "Gezegen & Asteroit",
+      "nameEn": "Planets & Asteroids",
+      "fullTr": "Planets & Asteroids (Gezegen & Asteroit)",
+      "count": 21,
+      "glbCount": 21,
+      "subcategories": [
+        {
+          "name": "Planets & Asteroids",
+          "count": 21
+        }
+      ]
+    },
+    {
+      "id": "nasa-rovers",
+      "source": "nasa",
+      "nameTr": "Gezegen Araçları (Rover)",
+      "nameEn": "Rovers",
+      "fullTr": "Rovers (Gezegen Araçları (Rover))",
+      "count": 3,
+      "glbCount": 3,
+      "subcategories": [
+        {
+          "name": "Rovers",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "gso-toys",
+      "source": "gso",
+      "nameTr": "Oyuncak & Oyun",
+      "nameEn": "Toys & Games",
+      "fullTr": "Toys & Games (Oyuncak & Oyun)",
+      "count": 257,
+      "glbCount": 257,
+      "subcategories": [
+        {
+          "name": "PlanToys",
+          "count": 118
+        },
+        {
+          "name": "Hasbro",
+          "count": 24
+        },
+        {
+          "name": "Fisher Price",
+          "count": 9
+        },
+        {
+          "name": "Nintendo",
+          "count": 8
+        },
+        {
+          "name": "Schleich",
+          "count": 8
+        },
+        {
+          "name": "3D Dollhouse",
+          "count": 7
+        },
+        {
+          "name": "LEGO",
+          "count": 7
+        },
+        {
+          "name": "Lego",
+          "count": 5
+        },
+        {
+          "name": "Melissa",
+          "count": 5
+        },
+        {
+          "name": "Melissa & Doug",
+          "count": 5
+        },
+        {
+          "name": "Playmates Toys",
+          "count": 4
+        },
+        {
+          "name": "Google",
+          "count": 3
+        },
+        {
+          "name": "Granimals",
+          "count": 3
+        },
+        {
+          "name": "Mattel Games",
+          "count": 3
+        },
+        {
+          "name": "Poppin",
+          "count": 3
+        },
+        {
+          "name": "VITRUVIUS",
+          "count": 3
+        },
+        {
+          "name": "Vtech",
+          "count": 3
+        },
+        {
+          "name": "Fisher-Price",
+          "count": 2
+        },
+        {
+          "name": "Nestle",
+          "count": 2
+        },
+        {
+          "name": "Sootheze",
+          "count": 2
+        },
+        {
+          "name": "Toy",
+          "count": 2
+        },
+        {
+          "name": "Toys R Us",
+          "count": 2
+        },
+        {
+          "name": "Air Hogs",
+          "count": 1
+        },
+        {
+          "name": "Animal Planet",
+          "count": 1
+        },
+        {
+          "name": "Apples",
+          "count": 1
+        },
+        {
+          "name": "Breyer",
+          "count": 1
+        },
+        {
+          "name": "HP",
+          "count": 1
+        },
+        {
+          "name": "Hasbro Gaming",
+          "count": 1
+        },
+        {
+          "name": "Hasrbo",
+          "count": 1
+        },
+        {
+          "name": "J.A.",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gso-shoes",
+      "source": "gso",
+      "nameTr": "Ayakkabı",
+      "nameEn": "Footwear",
+      "fullTr": "Footwear (Ayakkabı)",
+      "count": 254,
+      "glbCount": 254,
+      "subcategories": [
+        {
+          "name": "Sperry Top-Sider",
+          "count": 69
+        },
+        {
+          "name": "Reebok",
+          "count": 45
+        },
+        {
+          "name": "Adidas",
+          "count": 29
+        },
+        {
+          "name": "Tieks by Gavrieli",
+          "count": 19
+        },
+        {
+          "name": "Brooks Running",
+          "count": 15
+        },
+        {
+          "name": "adidas",
+          "count": 14
+        },
+        {
+          "name": "Asics",
+          "count": 13
+        },
+        {
+          "name": "Timberland Pro",
+          "count": 11
+        },
+        {
+          "name": "Cole Haan",
+          "count": 10
+        },
+        {
+          "name": "UGG",
+          "count": 7
+        },
+        {
+          "name": "Crocs",
+          "count": 5
+        },
+        {
+          "name": "Reef",
+          "count": 5
+        },
+        {
+          "name": "Tory Burch",
+          "count": 4
+        },
+        {
+          "name": "Sperry",
+          "count": 2
+        },
+        {
+          "name": "Women\\'s",
+          "count": 2
+        },
+        {
+          "name": "Dolce Vita",
+          "count": 1
+        },
+        {
+          "name": "Jack Rogers",
+          "count": 1
+        },
+        {
+          "name": "Timberland",
+          "count": 1
+        },
+        {
+          "name": "Ugg",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gso-household",
+      "source": "gso",
+      "nameTr": "Ev & Ofis",
+      "nameEn": "Household",
+      "fullTr": "Household (Ev & Ofis)",
+      "count": 132,
+      "glbCount": 132,
+      "subcategories": [
+        {
+          "name": "Wildkin",
+          "count": 27
+        },
+        {
+          "name": "Ecoforms",
+          "count": 26
+        },
+        {
+          "name": "Cole Hardware",
+          "count": 13
+        },
+        {
+          "name": "Crayola",
+          "count": 8
+        },
+        {
+          "name": "Tag",
+          "count": 5
+        },
+        {
+          "name": "Munchkin",
+          "count": 4
+        },
+        {
+          "name": "Shurtape",
+          "count": 3
+        },
+        {
+          "name": "3M",
+          "count": 2
+        },
+        {
+          "name": "Epson",
+          "count": 2
+        },
+        {
+          "name": "Home Fashions",
+          "count": 2
+        },
+        {
+          "name": "Markings",
+          "count": 2
+        },
+        {
+          "name": "Philips",
+          "count": 2
+        },
+        {
+          "name": "Rexy",
+          "count": 2
+        },
+        {
+          "name": "Threshold",
+          "count": 2
+        },
+        {
+          "name": "Acer",
+          "count": 1
+        },
+        {
+          "name": "Big O",
+          "count": 1
+        },
+        {
+          "name": "Clorox",
+          "count": 1
+        },
+        {
+          "name": "Closetmaid",
+          "count": 1
+        },
+        {
+          "name": "Craftsman",
+          "count": 1
+        },
+        {
+          "name": "Crosley",
+          "count": 1
+        },
+        {
+          "name": "Curver",
+          "count": 1
+        },
+        {
+          "name": "DPC",
+          "count": 1
+        },
+        {
+          "name": "Design Ideas",
+          "count": 1
+        },
+        {
+          "name": "Diamond Visions",
+          "count": 1
+        },
+        {
+          "name": "Embark",
+          "count": 1
+        },
+        {
+          "name": "Heavy-Duty",
+          "count": 1
+        },
+        {
+          "name": "Hefty",
+          "count": 1
+        },
+        {
+          "name": "INTERNATIONAL",
+          "count": 1
+        },
+        {
+          "name": "In Green Company",
+          "count": 1
+        },
+        {
+          "name": "InterDesign",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gso-kitchen",
+      "source": "gso",
+      "nameTr": "Mutfak",
+      "nameEn": "Kitchen",
+      "fullTr": "Kitchen (Mutfak)",
+      "count": 117,
+      "glbCount": 117,
+      "subcategories": [
+        {
+          "name": "Jarrow Formulas",
+          "count": 30
+        },
+        {
+          "name": "Ecoforms",
+          "count": 13
+        },
+        {
+          "name": "Threshold",
+          "count": 12
+        },
+        {
+          "name": "Cole Hardware",
+          "count": 8
+        },
+        {
+          "name": "Black",
+          "count": 4
+        },
+        {
+          "name": "Room Essentials",
+          "count": 4
+        },
+        {
+          "name": "Down To Earth",
+          "count": 3
+        },
+        {
+          "name": "Grreat Choice",
+          "count": 2
+        },
+        {
+          "name": "Jarrow",
+          "count": 2
+        },
+        {
+          "name": "Now Designs",
+          "count": 2
+        },
+        {
+          "name": "OXO",
+          "count": 2
+        },
+        {
+          "name": "Weston",
+          "count": 2
+        },
+        {
+          "name": "Wilton",
+          "count": 2
+        },
+        {
+          "name": "4.5oz",
+          "count": 1
+        },
+        {
+          "name": "ACE",
+          "count": 1
+        },
+        {
+          "name": "Aroma",
+          "count": 1
+        },
+        {
+          "name": "BIA Cordon Bleu",
+          "count": 1
+        },
+        {
+          "name": "Bradshaw International",
+          "count": 1
+        },
+        {
+          "name": "Calphalon",
+          "count": 1
+        },
+        {
+          "name": "Central Garden",
+          "count": 1
+        },
+        {
+          "name": "Chef Style",
+          "count": 1
+        },
+        {
+          "name": "Chefmate",
+          "count": 1
+        },
+        {
+          "name": "Corningware",
+          "count": 1
+        },
+        {
+          "name": "Crayola",
+          "count": 1
+        },
+        {
+          "name": "Dixie",
+          "count": 1
+        },
+        {
+          "name": "Envision",
+          "count": 1
+        },
+        {
+          "name": "Focus",
+          "count": 1
+        },
+        {
+          "name": "Footed",
+          "count": 1
+        },
+        {
+          "name": "Fun Propulsion Lab",
+          "count": 1
+        },
+        {
+          "name": "Nordic",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gso-electronics",
+      "source": "gso",
+      "nameTr": "Elektronik",
+      "nameEn": "Electronics",
+      "fullTr": "Electronics (Elektronik)",
+      "count": 97,
+      "glbCount": 97,
+      "subcategories": [
+        {
+          "name": "Office",
+          "count": 20
+        },
+        {
+          "name": "Office Depot",
+          "count": 10
+        },
+        {
+          "name": "Razer",
+          "count": 10
+        },
+        {
+          "name": "Asus",
+          "count": 8
+        },
+        {
+          "name": "Canon",
+          "count": 7
+        },
+        {
+          "name": "Epson",
+          "count": 7
+        },
+        {
+          "name": "Seagate",
+          "count": 5
+        },
+        {
+          "name": "Brother",
+          "count": 3
+        },
+        {
+          "name": "Dell",
+          "count": 3
+        },
+        {
+          "name": "Gigabyte",
+          "count": 3
+        },
+        {
+          "name": "Netgear",
+          "count": 3
+        },
+        {
+          "name": "HyperX",
+          "count": 2
+        },
+        {
+          "name": "ASUS",
+          "count": 1
+        },
+        {
+          "name": "Fujifilm",
+          "count": 1
+        },
+        {
+          "name": "GoPro",
+          "count": 1
+        },
+        {
+          "name": "Google",
+          "count": 1
+        },
+        {
+          "name": "HGST",
+          "count": 1
+        },
+        {
+          "name": "JBL",
+          "count": 1
+        },
+        {
+          "name": "Jawbone",
+          "count": 1
+        },
+        {
+          "name": "Kanex",
+          "count": 1
+        },
+        {
+          "name": "Kingston",
+          "count": 1
+        },
+        {
+          "name": "Lenovo",
+          "count": 1
+        },
+        {
+          "name": "Logitech",
+          "count": 1
+        },
+        {
+          "name": "Nikon",
+          "count": 1
+        },
+        {
+          "name": "Samsung",
+          "count": 1
+        },
+        {
+          "name": "Shaxon",
+          "count": 1
+        },
+        {
+          "name": "Spectrum",
+          "count": 1
+        },
+        {
+          "name": "Tune",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gso-food",
+      "source": "gso",
+      "nameTr": "Gıda & İçecek",
+      "nameEn": "Food & Drink",
+      "fullTr": "Food & Drink (Gıda & İçecek)",
+      "count": 71,
+      "glbCount": 71,
+      "subcategories": [
+        {
+          "name": "Jarrow Formulas",
+          "count": 16
+        },
+        {
+          "name": "Perricone MD",
+          "count": 8
+        },
+        {
+          "name": "Nestle",
+          "count": 4
+        },
+        {
+          "name": "Pepsi",
+          "count": 4
+        },
+        {
+          "name": "Twinlab Fuel",
+          "count": 4
+        },
+        {
+          "name": "Little",
+          "count": 3
+        },
+        {
+          "name": "Nescafe",
+          "count": 3
+        },
+        {
+          "name": "Black",
+          "count": 2
+        },
+        {
+          "name": "Marc",
+          "count": 2
+        },
+        {
+          "name": "Nestl\\303\\251",
+          "count": 2
+        },
+        {
+          "name": "Nestl\\357\\277\\275",
+          "count": 2
+        },
+        {
+          "name": "Philips",
+          "count": 2
+        },
+        {
+          "name": "Cole Hardware",
+          "count": 1
+        },
+        {
+          "name": "Crunch",
+          "count": 1
+        },
+        {
+          "name": "Diet",
+          "count": 1
+        },
+        {
+          "name": "KS",
+          "count": 1
+        },
+        {
+          "name": "Munchkin",
+          "count": 1
+        },
+        {
+          "name": "NESCAFE",
+          "count": 1
+        },
+        {
+          "name": "NESCafe",
+          "count": 1
+        },
+        {
+          "name": "Nikon",
+          "count": 1
+        },
+        {
+          "name": "Now Designs",
+          "count": 1
+        },
+        {
+          "name": "Orbit",
+          "count": 1
+        },
+        {
+          "name": "PEPSI",
+          "count": 1
+        },
+        {
+          "name": "Polar",
+          "count": 1
+        },
+        {
+          "name": "Ready-to-Use",
+          "count": 1
+        },
+        {
+          "name": "Sony",
+          "count": 1
+        },
+        {
+          "name": "Swiss",
+          "count": 1
+        },
+        {
+          "name": "VAN\\'S",
+          "count": 1
+        },
+        {
+          "name": "Van\\'s",
+          "count": 1
+        },
+        {
+          "name": "Wilton",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gso-personal",
+      "source": "gso",
+      "nameTr": "Kişisel Bakım",
+      "nameEn": "Health & Beauty",
+      "fullTr": "Health & Beauty (Kişisel Bakım)",
+      "count": 55,
+      "glbCount": 55,
+      "subcategories": [
+        {
+          "name": "Perricone MD",
+          "count": 26
+        },
+        {
+          "name": "Just",
+          "count": 5
+        },
+        {
+          "name": "Jarrow Formulas",
+          "count": 3
+        },
+        {
+          "name": "Kimberly Clark Corp.",
+          "count": 3
+        },
+        {
+          "name": "Remington",
+          "count": 3
+        },
+        {
+          "name": "Marc",
+          "count": 2
+        },
+        {
+          "name": "Philips",
+          "count": 2
+        },
+        {
+          "name": "Phillips",
+          "count": 2
+        },
+        {
+          "name": "Threshold",
+          "count": 2
+        },
+        {
+          "name": "Black",
+          "count": 1
+        },
+        {
+          "name": "Circo",
+          "count": 1
+        },
+        {
+          "name": "Crayola",
+          "count": 1
+        },
+        {
+          "name": "HP",
+          "count": 1
+        },
+        {
+          "name": "Provence",
+          "count": 1
+        },
+        {
+          "name": "Sonicare",
+          "count": 1
+        },
+        {
+          "name": "Sony Ericsson",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "gso-other",
+      "source": "gso",
+      "nameTr": "Diğer Objeler",
+      "nameEn": "Other Objects",
+      "fullTr": "Other Objects (Diğer Objeler)",
+      "count": 50,
+      "glbCount": 50,
+      "subcategories": [
+        {
+          "name": "Other",
+          "count": 8
+        },
+        {
+          "name": "Nintendo",
+          "count": 5
+        },
+        {
+          "name": "test",
+          "count": 4
+        },
+        {
+          "name": "Nintendo EAD",
+          "count": 3
+        },
+        {
+          "name": "DPC",
+          "count": 2
+        },
+        {
+          "name": "Game Freak, Inc.",
+          "count": 2
+        },
+        {
+          "name": "Sony",
+          "count": 2
+        },
+        {
+          "name": "Sony Pictures",
+          "count": 2
+        },
+        {
+          "name": "AlphaDream Corporation, Ltd.",
+          "count": 1
+        },
+        {
+          "name": "Atlus",
+          "count": 1
+        },
+        {
+          "name": "Canon",
+          "count": 1
+        },
+        {
+          "name": "Electromic Arts",
+          "count": 1
+        },
+        {
+          "name": "Full Circle",
+          "count": 1
+        },
+        {
+          "name": "Hasbro",
+          "count": 1
+        },
+        {
+          "name": "Justified:",
+          "count": 1
+        },
+        {
+          "name": "Kid",
+          "count": 1
+        },
+        {
+          "name": "Kong",
+          "count": 1
+        },
+        {
+          "name": "Little",
+          "count": 1
+        },
+        {
+          "name": "Lucas Arts",
+          "count": 1
+        },
+        {
+          "name": "Munchkin",
+          "count": 1
+        },
+        {
+          "name": "Nd Cube Co., Ltd.",
+          "count": 1
+        },
+        {
+          "name": "Neat",
+          "count": 1
+        },
+        {
+          "name": "Next Level Games",
+          "count": 1
+        },
+        {
+          "name": "Nintendo 1001272",
+          "count": 1
+        },
+        {
+          "name": "Pok\\357\\277\\275mon",
+          "count": 1
+        },
+        {
+          "name": "Recaro",
+          "count": 1
+        },
+        {
+          "name": "Sony Music",
+          "count": 1
+        },
+        {
+          "name": "Square Enix",
+          "count": 1
+        },
+        {
+          "name": "Top Paw",
+          "count": 1
+        },
+        {
+          "name": "Ubisoft",
+          "count": 1
+        }
+      ]
     }
   ],
   "sources": [
@@ -1510,7 +2797,12 @@
       "glbBytes": 3818420212,
       "catalogFile": "/data/catalog.v1.json",
       "repoUrl": "https://huggingface.co/datasets/nvidia/simready-assets",
-      "glbRepoUrl": "https://huggingface.co/datasets/codepawl/simready-glb"
+      "glbRepoUrl": "https://huggingface.co/datasets/codepawl/simready-glb",
+      "shortName": "SimReady",
+      "mobileShortName": "SimReady",
+      "idPrefix": "",
+      "opaqueThumb": false,
+      "federated": false
     },
     {
       "id": "kenney",
@@ -1522,7 +2814,12 @@
       "catalogFile": "/data/catalog.kenney.json",
       "repoUrl": "https://kenney.nl/assets?q=3d",
       "glbRepoUrl": "https://huggingface.co/datasets/codepawl/kenney-glb",
-      "engineBaseUrl": "https://huggingface.co/datasets/codepawl/kenney-glb/resolve/2a5fa8db7313241caa845261ff70cea6b9e5b724/"
+      "engineBaseUrl": "https://huggingface.co/datasets/codepawl/kenney-glb/resolve/2a5fa8db7313241caa845261ff70cea6b9e5b724/",
+      "shortName": "Kenney",
+      "mobileShortName": "Kenney",
+      "idPrefix": "kenney__",
+      "opaqueThumb": true,
+      "federated": false
     },
     {
       "id": "smithsonian",
@@ -1534,7 +2831,12 @@
       "catalogFile": "/data/catalog.smithsonian.json",
       "repoUrl": "https://3d.si.edu",
       "glbRepoUrl": "https://huggingface.co/datasets/codepawl/smithsonian-3d-glb",
-      "engineBaseUrl": "https://huggingface.co/datasets/codepawl/smithsonian-3d-glb/resolve/60f313bd9895ba9495fa6500e5371b1f7d402684/"
+      "engineBaseUrl": "https://huggingface.co/datasets/codepawl/smithsonian-3d-glb/resolve/60f313bd9895ba9495fa6500e5371b1f7d402684/",
+      "shortName": "Smithsonian",
+      "mobileShortName": "SI",
+      "idPrefix": "si__",
+      "opaqueThumb": true,
+      "federated": false
     },
     {
       "id": "quaternius",
@@ -1546,7 +2848,67 @@
       "catalogFile": "/data/catalog.quaternius.json",
       "repoUrl": "https://quaternius.com",
       "glbRepoUrl": "https://huggingface.co/datasets/codepawl/quaternius-glb",
-      "engineBaseUrl": "https://huggingface.co/datasets/codepawl/quaternius-glb/resolve/4f4ad38960aafc5918fd039e32b081953d956dcd/"
+      "engineBaseUrl": "https://huggingface.co/datasets/codepawl/quaternius-glb/resolve/4f4ad38960aafc5918fd039e32b081953d956dcd/",
+      "shortName": "Quaternius",
+      "mobileShortName": "Quat",
+      "idPrefix": "quat__",
+      "opaqueThumb": true,
+      "federated": false
+    },
+    {
+      "id": "polyhaven",
+      "nameTr": "Poly Haven (CC0 PBR)",
+      "nameEn": "Poly Haven (CC0 PBR)",
+      "shortName": "Poly Haven",
+      "mobileShortName": "PH",
+      "idPrefix": "ph__",
+      "license": "CC0-1.0",
+      "count": 522,
+      "glbBytes": 0,
+      "catalogFile": "/data/catalog.polyhaven.json",
+      "repoUrl": "https://polyhaven.com/models",
+      "glbBaseUrl": "/api/polyhaven/",
+      "thumbBaseUrl": "https://cdn.polyhaven.com/asset_img/thumbs/",
+      "opaqueThumb": false,
+      "federated": true
+    },
+    {
+      "id": "nasa",
+      "nameTr": "NASA 3D Kaynakları (Kamu Malı)",
+      "nameEn": "NASA 3D Resources (Public Domain)",
+      "shortName": "NASA 3D",
+      "mobileShortName": "NASA",
+      "idPrefix": "nasa__",
+      "license": "Public-Domain",
+      "count": 256,
+      "glbBytes": 0,
+      "catalogFile": "/data/catalog.nasa.json",
+      "repoUrl": "https://science.nasa.gov/3d-resources/",
+      "glbRepoUrl": "https://huggingface.co/datasets/codepawl/nasa-3d-glb",
+      "glbBaseUrl": "https://huggingface.co/datasets/codepawl/nasa-3d-glb/resolve/main/",
+      "thumbBaseUrl": "https://huggingface.co/datasets/codepawl/nasa-3d-glb/resolve/main/",
+      "engineBaseUrl": "https://huggingface.co/datasets/codepawl/nasa-3d-glb/resolve/main/",
+      "opaqueThumb": true,
+      "federated": true
+    },
+    {
+      "id": "gso",
+      "nameTr": "Google Scanned Objects (CC BY 4.0)",
+      "nameEn": "Google Scanned Objects (CC BY 4.0)",
+      "shortName": "Google GSO",
+      "mobileShortName": "GSO",
+      "idPrefix": "gso__",
+      "license": "CC-BY-4.0",
+      "count": 1033,
+      "glbBytes": 0,
+      "catalogFile": "/data/catalog.gso.json",
+      "repoUrl": "https://huggingface.co/datasets/codepawl/scanned-objects-glb",
+      "glbRepoUrl": "https://huggingface.co/datasets/codepawl/scanned-objects-glb",
+      "glbBaseUrl": "https://huggingface.co/datasets/codepawl/scanned-objects-glb/resolve/main/",
+      "thumbBaseUrl": "https://huggingface.co/datasets/codepawl/scanned-objects-glb/resolve/main/",
+      "engineBaseUrl": "https://huggingface.co/datasets/codepawl/scanned-objects-glb/resolve/main/",
+      "opaqueThumb": true,
+      "federated": true
     }
   ]
 }

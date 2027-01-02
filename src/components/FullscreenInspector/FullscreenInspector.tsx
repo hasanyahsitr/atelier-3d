@@ -29,6 +29,7 @@ import type {
   ViewerMetrics,
 } from '../../types/catalog';
 import {
+  formatLicenseLabel,
   getAssetLicense,
   getAssetSource,
   getCollisionGlbUrl,
@@ -36,6 +37,7 @@ import {
   getGlbUrl,
   getUsdUrl,
   getZipUrl,
+  isPublicDomainLicense,
 } from '../../utils/media';
 import { loadViewer3D } from '../../utils/prefetchViewer';
 import { attachLightDismissFallback, closeTopLayer } from '../../utils/topLayer';
@@ -85,7 +87,8 @@ export function FullscreenInspector({
 
   const src = getAssetSource(asset);
   const lic = getAssetLicense(asset);
-  const isCc0 = lic === 'CC0-1.0';
+  const isCc0 = isPublicDomainLicense(lic);
+  const licLabel = formatLicenseLabel(lic);
   const glbUrl = getGlbUrl(asset);
   const zipUrl = getZipUrl(asset);
   const usdUrl = getUsdUrl(asset);
@@ -377,7 +380,7 @@ export function FullscreenInspector({
             <dd>
               {src === 'simready'
                 ? `${t.simReadyRigidBody} · ${formatBytes(asset.zipBytes ?? 0, lang)}`
-                : `${isCc0 ? 'CC0 1.0' : 'CC BY 4.0'} · ${getSourceDisplayLabel(src)}`}
+                : `${licLabel} · ${getSourceDisplayLabel(src)}`}
             </dd>
           </div>
         </dl>
@@ -395,7 +398,7 @@ export function FullscreenInspector({
           <div className="detail-row">
             <span className="detail-label">{t.sourceLabel}</span>
             <span className="detail-value">
-              {getSourceDisplayLabel(src)} ({isCc0 ? 'CC0 1.0' : 'CC BY 4.0'})
+              {getSourceDisplayLabel(src)} ({licLabel})
             </span>
           </div>
           {asset.author && (

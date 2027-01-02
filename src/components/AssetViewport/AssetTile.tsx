@@ -1,11 +1,19 @@
 import { Bookmark, Box, FileBox, Play } from 'lucide-react';
-import { formatBytes, getSourceDisplayLabel, TRANSLATIONS } from '../../i18n/translations';
+import {
+  formatBytes,
+  formatCompactTris,
+  getSourceDisplayLabel,
+  TRANSLATIONS,
+} from '../../i18n/translations';
 import type { CatalogAsset, Lang } from '../../types/catalog';
 import {
+  formatLicenseShort,
   getAssetLicense,
   getAssetPrimaryBytes,
   getAssetSource,
+  getSourceMobileShortLabel,
   getThumbUrl,
+  hasOpaqueThumb,
 } from '../../utils/media';
 import { loadViewer3D } from '../../utils/prefetchViewer';
 
@@ -33,20 +41,28 @@ export function AssetTile({
   const src = getAssetSource(asset);
   const lic = getAssetLicense(asset);
   const bytes = getAssetPrimaryBytes(asset);
-  const licShort = lic === 'CC0-1.0' ? 'CC0' : 'CC BY';
+  const licShort = formatLicenseShort(lic);
+  const sizeOrTris =
+    bytes > 0
+      ? formatBytes(bytes, lang)
+      : asset.tris
+        ? `${formatCompactTris(asset.tris)} ${t.trianglesShort}`
+        : '';
   const metaLine = asset.hasGlb
     ? src === 'simready'
-      ? `${licShort} · ${formatBytes(bytes, lang)}`
-      : `${licShort} · ${getSourceDisplayLabel(src)} · ${formatBytes(bytes, lang)}`
-    : `USD · ${formatBytes(bytes, lang)}`;
-  const shortSource =
-    src === 'smithsonian' ? 'SI' : src === 'quaternius' ? 'Quat' : 'Kenney';
+      ? sizeOrTris ? `${licShort} · ${sizeOrTris}` : licShort
+      : sizeOrTris
+        ? `${licShort} · ${getSourceDisplayLabel(src)} · ${sizeOrTris}`
+        : `${licShort} · ${getSourceDisplayLabel(src)}`
+    : sizeOrTris ? `USD · ${sizeOrTris}` : 'USD';
+  const shortSource = getSourceMobileShortLabel(src);
 
   return (
     <article
       className={`asset-tile ${isSelected ? 'is-selected' : ''}`}
       data-asset-id={asset.id}
       data-source={src}
+      data-opaque-thumb={hasOpaqueThumb(src) ? '1' : undefined}
       onMouseEnter={() => {
         if (asset.hasGlb) void loadViewer3D();
       }}
@@ -58,8 +74,8 @@ export function AssetTile({
             alt={asset.title}
             loading="lazy"
             decoding="async"
-            width={256}
-            height={256}
+            width={320}
+            height={240}
           />
         ) : (
           <div className="asset-tile-usd-fallback" aria-hidden="true">
@@ -111,8 +127,8 @@ export function AssetTile({
               <span className="tile-src-full">{getSourceDisplayLabel(src)}</span>
               <span className="tile-src-short" aria-hidden="true">
                 {shortSource}
-              </span>{' '}
-              · {formatBytes(bytes, lang)}
+              </span>
+              {sizeOrTris ? ` · ${sizeOrTris}` : ''}
             </span>
           ) : (
             <span className="tile-meta-text">{metaLine}</span>

@@ -1,12 +1,17 @@
-import type { CatalogAsset, Lang } from '../types/catalog';
-import { getAssetLicense, getAssetSource } from '../utils/media';
+import type { AssetSource, CatalogAsset, Lang } from '../types/catalog';
+import {
+  getAssetLicense,
+  getAssetSource,
+  getSourceMeta,
+  getSourceShortLabel,
+} from '../utils/media';
 
 export const TRANSLATIONS = {
   tr: {
     skipToContent: 'Kataloğa geç',
     brandTitle: 'ATELIER',
     brandMarkSuffix: '3D',
-    docTitleDefault: 'ATELIER 3D — 11.984 Açık Kaynak 3D Model Stüdyosu',
+    docTitleDefault: 'ATELIER 3D — 13.795 Açık Kaynak 3D Model Stüdyosu',
     themeLight: 'Açık tema',
     themeDark: 'Koyu tema',
     commandSearchPlaceholder: 'Model, kaynak, CC0 veya paket ara…',
@@ -59,20 +64,20 @@ export const TRANSLATIONS = {
     aboutTooltip: 'Hakkında & Lisans',
     aboutTitle: 'ATELIER 3D Hakkında',
     aboutLead:
-      'Dört açık kaynak 3D arşivini (NVIDIA SimReady, Kenney 3D, Smithsonian Open Access 3D ve Quaternius 3D) tek bir hızlı stüdyoda birleştiren, 11.984 modelin tamamını tarayıcıda canlı WebGL ile inceleyebileceğiniz katalog.',
+      'Yedi açık kaynak 3D arşivini (NVIDIA SimReady, Kenney 3D, Smithsonian Open Access 3D, Quaternius 3D, Poly Haven, NASA 3D Resources ve Google Scanned Objects) tek bir ferah stüdyoda birleştiren, 13.795 modelin tamamını canlı WebGL ile inceleyebileceğiniz katalog.',
     aboutUsageTitle: 'Nasıl Kullanılır?',
     aboutUsageBlender: 'Blender / Unity / Unreal / Godot',
     aboutUsageBlenderDesc:
-      'Hafif web GLB veya Kenney/Smithsonian/Quaternius için düz (Meshopt\'suz) Engine GLB indirin.',
+      'Hafif web GLB veya Kenney/Smithsonian/Quaternius/NASA/Google GSO için düz (Meshopt\'suz) Engine GLB indirin.',
     aboutUsageWeb: 'Web / Three.js / model-viewer / MCP',
     aboutUsageWebDesc:
       'İnceleyici içinden Three.js, R3F ve HTML kodunu kopyalayın; AI ajanları için /api/mcp ve /llms.txt uç noktalarını kullanın.',
     aboutUsageUsd: 'Ham OpenUSD & CC0 Arşivleri',
     aboutUsageUsdDesc:
-      'SimReady fizik paketleri (478,8 GB) Hugging Face üzerinde; Kenney, Smithsonian ve Quaternius ise CC0 1.0 kamu malı lisansıyla sunulur.',
+      'SimReady fizik paketleri (478,8 GB) Hugging Face üzerinde; Kenney, Smithsonian, Quaternius ve Poly Haven CC0 1.0, NASA ise kamu malı olarak sunulur.',
     aboutLicenseTitle: 'Lisanslar & Atıf',
     aboutLicenseBody:
-      'NVIDIA SimReady varlıkları CC BY 4.0 lisansıyla atıf gerektirir. Kenney 3D, Smithsonian Open Access 3D ve Quaternius 3D modelleri CC0 1.0 (Kamu Malı) lisanslıdır. WebGL GLB katmanları codepawl/simready-glb, kenney-glb, smithsonian-3d-glb ve quaternius-glb paketleriyle sunulmaktadır; Smithsonian adı ve logosu marka hakkı kapsamındadır.',
+      'NVIDIA SimReady ve Google Scanned Objects (GSO) varlıkları CC BY 4.0 lisansıyla atıf gerektirir. Kenney 3D, Smithsonian Open Access 3D, Quaternius 3D ve Poly Haven modelleri CC0 1.0; NASA 3D Resources ise ABD kamu malı kapsamındadır. Poly Haven API’sine ve codepawl/* açık WebGL GLB paketlerine teşekkürler; Smithsonian adı ve logosu marka hakkı kapsamındadır.',
     aboutShortcutsTitle: 'Klavye Kısayolları',
     filtersLabel: 'Filtreler',
     closePanel: 'Paneli kapat',
@@ -197,7 +202,7 @@ export const TRANSLATIONS = {
     skipToContent: 'Skip to catalog',
     brandTitle: 'ATELIER',
     brandMarkSuffix: '3D',
-    docTitleDefault: 'ATELIER 3D — 11,984 Open 3D Assets (SimReady + CC0)',
+    docTitleDefault: 'ATELIER 3D — 13,795 Open 3D Assets (SimReady + CC0 + NASA)',
     themeLight: 'Light theme',
     themeDark: 'Dark theme',
     commandSearchPlaceholder: 'Search model, source, CC0, or kit…',
@@ -250,20 +255,20 @@ export const TRANSLATIONS = {
     aboutTooltip: 'About & License',
     aboutTitle: 'About ATELIER 3D',
     aboutLead:
-      'A unified monochrome web studio for browsing 11,984 open-source 3D assets across NVIDIA SimReady, Kenney 3D (CC0), Smithsonian Open Access 3D (CC0), and Quaternius 3D (CC0)—all live in WebGL.',
+      'A unified monochrome web studio for browsing 13,795 open-source 3D assets across NVIDIA SimReady, Kenney 3D, Smithsonian Open Access 3D, Quaternius 3D, Poly Haven, NASA 3D Resources, and Google Scanned Objects — all live in WebGL.',
     aboutUsageTitle: 'How to Use',
     aboutUsageBlender: 'Blender / Unity / Unreal / Godot',
     aboutUsageBlenderDesc:
-      'Download lightweight Web GLB directly, or plain Engine GLB (no meshopt) for Kenney, Smithsonian & Quaternius.',
+      'Download lightweight Web GLB directly, or plain Engine GLB (no meshopt) for Kenney, Smithsonian, Quaternius, NASA & Google GSO.',
     aboutUsageWeb: 'Web / Three.js / model-viewer / MCP',
     aboutUsageWebDesc:
       'Copy Three.js, R3F, or HTML snippets from the inspector, or connect AI agents via /api/mcp and /llms.txt.',
     aboutUsageUsd: 'Raw OpenUSD & CC0 Archives',
     aboutUsageUsdDesc:
-      'SimReady physics zips (478.8 GB) stay on Hugging Face; Kenney, Smithsonian & Quaternius are public-domain CC0 1.0.',
+      'SimReady physics zips (478.8 GB) stay on Hugging Face; Kenney, Smithsonian, Quaternius & Poly Haven are CC0 1.0, and NASA is US Public Domain.',
     aboutLicenseTitle: 'Licenses & Attribution',
     aboutLicenseBody:
-      'NVIDIA SimReady assets are CC BY 4.0 (keep attribution). Kenney 3D, Smithsonian Open Access 3D, and Quaternius 3D assets are CC0 1.0 (Public Domain). WebGL GLB packs are served from codepawl/simready-glb, kenney-glb, smithsonian-3d-glb, and quaternius-glb. Not endorsed by the Smithsonian Institution; Smithsonian name and logos remain trademarked.',
+      'NVIDIA SimReady and Google Scanned Objects (GSO) require CC BY 4.0 attribution. Kenney 3D, Smithsonian Open Access 3D, Quaternius 3D, and Poly Haven are CC0 1.0 (Public Domain), and NASA 3D Resources follow NASA media usage guidelines. Credits to the Poly Haven API and codepawl/* WebGL GLB packs. Not endorsed by the Smithsonian Institution.',
     aboutShortcutsTitle: 'Keyboard Shortcuts',
     filtersLabel: 'Filters',
     closePanel: 'Close panel',
@@ -443,14 +448,28 @@ export function buildAssetAttribution(asset: CatalogAsset): string {
     const author = asset.author || 'Smithsonian Institution';
     return `"${asset.title}" — ${author}, Smithsonian Open Access (https://3d.si.edu), ${lic}. Not endorsed by the Smithsonian Institution; Smithsonian name, logo, and any depicted third-party marks remain excluded from CC0 (see https://www.si.edu/termsofuse). Web GLB via codepawl/smithsonian-3d-glb.`;
   }
-  return buildAttributionText(asset.id, asset.hasGlb);
+  if (src === 'polyhaven') {
+    const author = asset.author ? ` by ${asset.author}` : '';
+    const url = asset.sourceUrl || 'https://polyhaven.com/models';
+    return `"${asset.title}"${author} from Poly Haven (${url}), CC0 1.0 (Public Domain). Served via the free Poly Haven API (https://polyhaven.com/our-api).`;
+  }
+  if (src === 'nasa') {
+    const url = asset.sourceUrl || 'https://science.nasa.gov/3d-resources/';
+    return `"${asset.title}" — NASA 3D Resources (${url}), Public Domain (NASA media usage guidelines: no US copyright). Web GLB via codepawl/nasa-3d-glb.`;
+  }
+  if (src === 'gso') {
+    const url = asset.sourceUrl || 'https://huggingface.co/datasets/codepawl/scanned-objects-glb';
+    return `"${asset.title}" from Google Scanned Objects (${url}), CC BY 4.0 (Copyright 2020 Google LLC). Web GLB via codepawl/scanned-objects-glb.`;
+  }
+  if (src === 'simready') {
+    return buildAttributionText(asset.id, asset.hasGlb);
+  }
+  const meta = getSourceMeta(src);
+  const srcName = meta?.nameEn || getSourceShortLabel(src);
+  const srcUrl = asset.sourceUrl || meta?.repoUrl || 'https://atelier.hasanyahsi.com';
+  return `"${asset.title}" from ${srcName} (${srcUrl}), ${lic}.`;
 }
 
-export function getSourceDisplayLabel(
-  source: 'simready' | 'kenney' | 'smithsonian' | 'quaternius'
-): string {
-  if (source === 'kenney') return 'Kenney';
-  if (source === 'smithsonian') return 'Smithsonian';
-  if (source === 'quaternius') return 'Quaternius';
-  return 'SimReady';
+export function getSourceDisplayLabel(source: AssetSource): string {
+  return getSourceShortLabel(source);
 }

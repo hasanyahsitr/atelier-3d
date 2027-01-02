@@ -1,10 +1,12 @@
 import {
-  ALL_SOURCES,
   CORS_HEADERS,
   corsPreflight,
   enrichAsset,
+  getAllSources,
   getMeta,
   getShard,
+  isCcByLicense,
+  isPublicDomainLicense,
   jsonResponse,
   normalizeLicense,
   normalizeSource,
@@ -17,16 +19,26 @@ import {
 
 const SERVER_INFO = {
   name: 'atelier-3d-mcp',
-  version: '1.0.0',
+  version: '1.1.0',
 };
 
 const PROTOCOL_VERSION = '2025-03-26';
+
+const SOURCE_ENUM = [
+  'simready',
+  'kenney',
+  'smithsonian',
+  'quaternius',
+  'polyhaven',
+  'nasa',
+  'gso',
+];
 
 const TOOLS = [
   {
     name: 'search_3d_assets',
     description:
-      'Search 11,984 open-source 3D GLB assets across NVIDIA SimReady (CC BY 4.0), Kenney 3D (CC0), Smithsonian Open Access 3D (CC0), and Quaternius 3D (CC0). Returns direct CDN GLB URLs, thumbnails, triangle counts, animation clips, and licenses.',
+      'Search 13,795 open-source 3D GLB assets across NVIDIA SimReady (CC BY 4.0), Kenney 3D (CC0), Smithsonian Open Access 3D (CC0), Quaternius 3D (CC0), Poly Haven (CC0), NASA 3D Resources (Public Domain), and Google Scanned Objects (CC BY 4.0). Returns direct CDN GLB URLs, thumbnails, triangle counts, animation clips, and licenses.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -36,13 +48,13 @@ const TOOLS = [
         },
         source: {
           type: 'string',
-          enum: ['simready', 'kenney', 'smithsonian', 'quaternius'],
+          enum: SOURCE_ENUM,
           description: 'Optional archive filter.',
         },
         license: {
           type: 'string',
           enum: ['cc0', 'cc-by'],
-          description: 'Optional license filter (cc0 for public domain, cc-by for CC BY 4.0).',
+          description: 'Optional license filter (cc0 includes Public Domain, cc-by for CC BY 4.0).',
         },
         animated: {
           type: 'boolean',
@@ -69,7 +81,7 @@ const TOOLS = [
         id: {
           type: 'string',
           description:
-            'Asset ID (e.g. engineAssembly_v8_engine_a01, si__command-module-apollo-11-d8c63e8a, quat__animatedalien__Alien, kenney__space-kit__turret_double).',
+            'Asset ID (e.g. ph__ArmChair_01, nasa__1999-rq36-asteroid, gso__11pro_SL_TRX_FG, engineAssembly_v8_engine_a01, si__command-module-apollo-11-d8c63e8a, quat__animatedalien__Alien, kenney__space-kit__turret_double).',
         },
       },
       required: ['id'],
@@ -79,7 +91,7 @@ const TOOLS = [
   {
     name: 'list_3d_sources',
     description:
-      'List catalog statistics, all 4 open-source 3D archives, licenses, asset counts, animated counts, and category IDs available in ATELIER 3D.',
+      'List catalog statistics, all 7 open-source 3D archives, licenses, asset counts, animated counts, and category IDs available in ATELIER 3D.',
     inputSchema: {
       type: 'object',
       properties: {},
@@ -95,7 +107,7 @@ const TOOLS = [
       properties: {
         source: {
           type: 'string',
-          enum: ['simready', 'kenney', 'smithsonian', 'quaternius'],
+          enum: SOURCE_ENUM,
         },
         license: {
           type: 'string',
@@ -247,7 +259,7 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
         const id = typeof args.id === 'string' ? args.id.trim() : '';
         if (!id) return rpcResult(reqId, toolErr('Missing required argument: id'));
         const meta = await getMeta(context.env, origin);
-        const src = sourceFromAssetId(id);
+        const src = sourceFromAssetId(id, meta);
         const rows = await getShard(context.env, origin, meta, src);
         const found = rows.find((r) => r.id === id);
         if (!found) return rpcResult(reqId, toolErr(`Asset not found: ${id}`));
@@ -267,6 +279,7 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
               license: s.license,
               count: s.count,
               glbBytes: s.glbBytes,
+              federated: Boolean(s.federated),
               repoUrl: s.repoUrl,
             })),
             categories: meta.categories.map((c) => ({
@@ -281,17 +294,18 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
 
       if (name === 'random_3d_asset') {
         const meta = await getMeta(context.env, origin);
-        const srcFilter = normalizeSource(typeof args.source === 'string' ? args.source : null);
+        const srcFilter = normalizeSource(typeof args.source === 'string' ? args.source : null, meta);
         const licFilter = normalizeLicense(typeof args.license === 'string' ? args.license : null);
         const animatedOnly = Boolean(args.animated);
-        const targets: AssetSource[] = srcFilter ? [srcFilter] : ALL_SOURCES;
+        const targets: AssetSource[] = srcFilter ? [srcFilter] : getAllSources(meta);
         const shards = await Promise.all(targets.map((s) => getShard(context.env, origin, meta, s)));
         const pool = shards.flat().filter((item) => {
           if (!item.hasGlb) return false;
-          const src = item.source ?? sourceFromAssetId(item.id);
-          const lic = item.license ?? (src === 'simready' ? 'CC-BY-4.0' : 'CC0-1.0');
-          if (licFilter === 'cc0' && lic !== 'CC0-1.0') return false;
-          if (licFilter === 'cc-by' && lic !== 'CC-BY-4.0') return false;
+          const src = item.source ?? sourceFromAssetId(item.id, meta);
+          const srcMeta = meta.sources.find((s) => s.id === src);
+          const lic = item.license ?? srcMeta?.license ?? (src === 'simready' ? 'CC-BY-4.0' : 'CC0-1.0');
+          if (licFilter === 'cc0' && !isPublicDomainLicense(lic)) return false;
+          if (licFilter === 'cc-by' && !isCcByLicense(lic)) return false;
           if (animatedOnly && !item.animated) return false;
           return true;
         });

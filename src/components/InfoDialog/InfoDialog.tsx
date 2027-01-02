@@ -143,6 +143,33 @@ export function InfoDialog({ isOpen, lang, onClose }: InfoDialogProps) {
               <ExternalLink size={12} aria-hidden="true" />
             </a>
             <a
+              href="https://polyhaven.com/models"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary btn-compact"
+            >
+              <span>Poly Haven (CC0 1.0)</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+            <a
+              href="https://science.nasa.gov/3d-resources/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary btn-compact"
+            >
+              <span>NASA 3D (Public Domain)</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+            <a
+              href="https://huggingface.co/datasets/codepawl/scanned-objects-glb"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary btn-compact"
+            >
+              <span>Google GSO (CC BY 4.0)</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+            <a
               href="https://huggingface.co/codepawl"
               target="_blank"
               rel="noopener noreferrer"

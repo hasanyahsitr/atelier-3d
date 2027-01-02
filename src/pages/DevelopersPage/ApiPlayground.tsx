@@ -23,9 +23,10 @@ interface PlaygroundResult {
 
 const PRESETS = [
   { label: 'Alien (Animated)', q: 'alien', source: 'quaternius', license: 'all', animated: true, assetId: 'quat__animatedalien__Alien' },
+  { label: 'Poly Haven Chair', q: 'chair', source: 'polyhaven', license: 'cc0', animated: false, assetId: 'ph__ArmChair_01' },
+  { label: 'NASA JWST', q: 'webb', source: 'nasa', license: 'all', animated: false, assetId: 'nasa__james-webb-space-telescope-a' },
   { label: 'Apollo 11 (CC0)', q: 'apollo 11', source: 'all', license: 'cc0', animated: false, assetId: 'si__command-module-apollo-11-d8c63e8a' },
   { label: 'V8 Engine', q: 'v8 engine', source: 'simready', license: 'all', animated: false, assetId: 'engineAssembly_v8_engine_a01' },
-  { label: 'Space Turret', q: 'turret', source: 'kenney', license: 'all', animated: false, assetId: 'kenney__space-kit__turret_double' },
 ];
 
 export function ApiPlayground({ lang }: ApiPlaygroundProps) {
@@ -272,6 +273,9 @@ export function ApiPlayground({ lang }: ApiPlaygroundProps) {
                   <option value="kenney">Kenney 3D</option>
                   <option value="smithsonian">Smithsonian</option>
                   <option value="quaternius">Quaternius</option>
+                  <option value="polyhaven">Poly Haven</option>
+                  <option value="nasa">NASA 3D</option>
+                  <option value="gso">Google GSO</option>
                 </select>
               </label>
 
@@ -359,7 +363,17 @@ export function ApiPlayground({ lang }: ApiPlaygroundProps) {
                     <div className="dev-result-body">
                       <h3 className="dev-result-title">{item.title}</h3>
                       <p className="dev-result-meta">
-                        {item.license === 'CC0-1.0' ? 'CC0' : 'CC BY'} · {item.source} · {formatBytes(item.glbBytes, lang)}
+                        {item.license === 'Public-Domain'
+                          ? 'PD'
+                          : item.license === 'CC0-1.0'
+                            ? 'CC0'
+                            : 'CC BY'}{' '}
+                        · {item.source} ·{' '}
+                        {item.glbBytes > 0
+                          ? formatBytes(item.glbBytes, lang)
+                          : item.tris
+                            ? `${item.tris.toLocaleString('en-US')} tris`
+                            : 'GLB'}
                         {item.animated && item.clips.length > 0 ? ` · ${item.clips.length} clips` : ''}
                       </p>
                       <div className="dev-result-actions">

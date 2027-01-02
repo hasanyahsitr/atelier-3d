@@ -16,6 +16,9 @@ import {
   getAssetLicense,
   getAssetPrimaryBytes,
   getAssetSource,
+  getSourceShortLabel,
+  isCcByLicense,
+  isPublicDomainLicense,
   setCatalogEndpoints,
   setCatalogSources,
 } from '../utils/media';
@@ -26,7 +29,7 @@ const STORAGE_LANG_KEY = 'atelier_lang_v4';
 const STORAGE_THEME_KEY = 'atelier_theme_v4';
 const STORAGE_DENSITY_KEY = 'atelier_density_v4';
 const STORAGE_VIEW_KEY = 'atelier_view_v4';
-const CATALOG_VERSION = 'v7-multi';
+const CATALOG_VERSION = 'v8-federated';
 export const PAGE_SIZE = 60;
 
 function readUrlLang(): Lang | null {
@@ -98,13 +101,7 @@ function readUrlParams() {
   const status: StatusFilter =
     statusRaw === 'glb' || statusRaw === 'usd' ? statusRaw : 'all';
   const sourceRaw = sp.get('source');
-  const source: SourceFilter =
-    sourceRaw === 'simready' ||
-    sourceRaw === 'kenney' ||
-    sourceRaw === 'smithsonian' ||
-    sourceRaw === 'quaternius'
-      ? sourceRaw
-      : 'all';
+  const source: SourceFilter = sourceRaw ? sourceRaw.trim().toLowerCase() : 'all';
   const licRaw = sp.get('license');
   const license: LicenseFilter =
     licRaw === 'cc0' || licRaw === 'cc-by' ? licRaw : 'all';
@@ -218,14 +215,8 @@ export function useCatalog() {
         })
       );
 
-      // Reorder shard order for balanced 4-source interleaving
-      const bySrc = new Map<AssetSource, CatalogAsset[]>();
-      sourceDefs.forEach((s, idx) => bySrc.set(s.id, shardLists[idx]));
-      const orderedLists: CatalogAsset[][] = [];
-      for (const sid of ['simready', 'quaternius', 'smithsonian', 'kenney'] as AssetSource[]) {
-        const list = bySrc.get(sid);
-        if (list && list.length > 0) orderedLists.push(list);
-      }
+      // Interleave shards dynamically in meta.sources order
+      const orderedLists: CatalogAsset[][] = shardLists.filter((list) => list.length > 0);
 
       setMeta(metaJson);
       setAssets(interleaveAssets(orderedLists, metaJson.heroIds ?? []));
@@ -351,7 +342,12 @@ export function useCatalog() {
       const cat = categoryMap.get(item.catId);
       const src = getAssetSource(item);
       const lic = getAssetLicense(item);
-      const licWords = lic === 'CC0-1.0' ? 'cc0 public domain kamu mali' : 'cc-by cc by 4.0 nvidia';
+      const srcLabel = getSourceShortLabel(src);
+      const licWords = isPublicDomainLicense(lic)
+        ? 'cc0 public domain kamu mali'
+        : isCcByLicense(lic)
+          ? 'cc-by cc by 4.0 attribution'
+          : lic;
       const animWords = item.animated
         ? `animated rigged animasyon ${item.clips ? item.clips.join(' ') : ''}`
         : item.rigged
@@ -361,7 +357,7 @@ export function useCatalog() {
         item,
         src,
         lic,
-        hay: `${item.id} ${item.title} ${item.sub} ${item.author ?? ''} ${src} ${licWords} ${animWords} ${cat?.nameTr ?? ''} ${cat?.nameEn ?? ''}`.toLocaleLowerCase(
+        hay: `${item.id} ${item.title} ${item.sub} ${item.author ?? ''} ${src} ${srcLabel} ${licWords} ${animWords} ${cat?.nameTr ?? ''} ${cat?.nameEn ?? ''}`.toLocaleLowerCase(
           locale
         ),
       };
@@ -404,8 +400,8 @@ export function useCatalog() {
     for (let i = 0; i < searchIndex.length; i += 1) {
       const { item, src, lic, hay } = searchIndex[i];
       if (source !== 'all' && src !== source) continue;
-      if (license === 'cc0' && lic !== 'CC0-1.0') continue;
-      if (license === 'cc-by' && lic !== 'CC-BY-4.0') continue;
+      if (license === 'cc0' && !isPublicDomainLicense(lic)) continue;
+      if (license === 'cc-by' && !isCcByLicense(lic)) continue;
       if (animatedOnly && !item.animated) continue;
       if (catId && item.catId !== catId) continue;
       if (sub && item.sub !== sub) continue;

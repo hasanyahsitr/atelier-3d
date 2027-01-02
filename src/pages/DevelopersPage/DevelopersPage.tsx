@@ -115,8 +115,8 @@ export function DevelopersPage() {
     }
   }, []);
 
-  const totalAssets = stats?.totals.assets ?? 11984;
-  const cc0Count = stats?.totals.cc0Count ?? 8699;
+  const totalAssets = stats?.totals.assets ?? 13795;
+  const cc0Count = stats?.totals.cc0Count ?? 9477;
   const animCount = stats?.totals.animatedCount ?? 298;
   const glbBytes = stats?.totals.glbBytes ?? 8864000000;
 

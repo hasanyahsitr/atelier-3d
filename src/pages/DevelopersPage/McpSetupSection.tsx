@@ -19,11 +19,11 @@ interface ToolDoc {
 const TOOL_DOCS: ToolDoc[] = [
   {
     name: 'search_3d_assets',
-    descTr: 'Tüm 4 arşivde anahtar kelime, kaynak, lisans ve animasyon durumuna göre model arar.',
-    descEn: 'Search across all 4 archives by keyword, source, license, and animation flag.',
+    descTr: 'Tüm 7 arşivde anahtar kelime, kaynak, lisans ve animasyon durumuna göre model arar.',
+    descEn: 'Search across all 7 archives by keyword, source, license, and animation flag.',
     params: [
       { name: 'query', type: 'string', noteTr: 'Başlık, ID, kit veya klip adı', noteEn: 'Title, ID, kit, or clip name' },
-      { name: 'source', type: 'enum', noteTr: 'simready | kenney | smithsonian | quaternius', noteEn: 'simready | kenney | smithsonian | quaternius' },
+      { name: 'source', type: 'enum', noteTr: 'simready | kenney | smithsonian | quaternius | polyhaven | nasa | gso', noteEn: 'simready | kenney | smithsonian | quaternius | polyhaven | nasa | gso' },
       { name: 'license', type: 'enum', noteTr: 'cc0 | cc-by', noteEn: 'cc0 | cc-by' },
       { name: 'animated', type: 'boolean', noteTr: 'Sadece glTF animasyonlu modeller', noteEn: 'Only models with glTF animation clips' },
       { name: 'limit', type: '1–50', noteTr: 'Varsayılan: 10', noteEn: 'Default: 10' },
@@ -34,13 +34,13 @@ const TOOL_DOCS: ToolDoc[] = [
     descTr: 'Tek modelin CDN GLB URL’sini, düz Engine/Collision bağlantılarını, lisans metnini ve Three.js/R3F/HTML kodunu döner.',
     descEn: 'Returns CDN GLB URL, plain Engine/Collision links, attribution, and Three.js/R3F/HTML snippets.',
     params: [
-      { name: 'id', type: 'string', required: true, noteTr: 'Örn: quat__animatedalien__Alien', noteEn: 'e.g. quat__animatedalien__Alien' },
+      { name: 'id', type: 'string', required: true, noteTr: 'Örn: ph__ArmChair_01, quat__animatedalien__Alien', noteEn: 'e.g. ph__ArmChair_01, quat__animatedalien__Alien' },
     ],
   },
   {
     name: 'list_3d_sources',
-    descTr: 'Katalog toplamlarını, 4 arşivi, lisansları, animasyon sayılarını ve kategori kimliklerini listeler.',
-    descEn: 'Lists catalog totals, all 4 archives, licenses, animated counts, and category IDs.',
+    descTr: 'Katalog toplamlarını, 7 arşivi, lisansları, animasyon sayılarını ve kategori kimliklerini listeler.',
+    descEn: 'Lists catalog totals, all 7 archives, licenses, animated counts, and category IDs.',
     params: [],
   },
   {

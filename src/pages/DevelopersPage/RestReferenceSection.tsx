@@ -49,7 +49,7 @@ const ENDPOINTS = [
 
 const QUERY_PARAMS = [
   { name: 'q', type: 'string', def: '""', noteTr: 'Anahtar kelime (boşlukla çoklu)', noteEn: 'Keywords (space-separated AND)' },
-  { name: 'source', type: 'enum', def: 'all', noteTr: 'simready | kenney | smithsonian | quaternius', noteEn: 'simready | kenney | smithsonian | quaternius' },
+  { name: 'source', type: 'enum', def: 'all', noteTr: 'simready | kenney | smithsonian | quaternius | polyhaven | nasa | gso', noteEn: 'simready | kenney | smithsonian | quaternius | polyhaven | nasa | gso' },
   { name: 'license', type: 'enum', def: 'all', noteTr: 'cc0 | cc-by', noteEn: 'cc0 | cc-by' },
   { name: 'category', type: 'string', def: 'null', noteTr: 'Örn: 02, k-sci, si-space, q-chars', noteEn: 'e.g. 02, k-sci, si-space, q-chars' },
   { name: 'animated', type: '1 | true', def: 'false', noteTr: 'Yalnızca animasyonlu modeller (298)', noteEn: 'Only animated assets (298)' },
@@ -174,9 +174,23 @@ export function RestReferenceSection({ lang, stats }: RestReferenceSectionProps)
                         {src.name}
                       </a>
                     </td>
-                    <td><code>{src.license === 'CC0-1.0' ? 'CC0' : 'CC BY 4.0'}</code></td>
+                    <td>
+                      <code>
+                        {src.license === 'Public-Domain'
+                          ? 'Public Domain'
+                          : src.license === 'CC0-1.0'
+                            ? 'CC0'
+                            : src.license.replace(/-/g, ' ')}
+                      </code>
+                    </td>
                     <td className="dev-num">{formatNumber(src.count, lang)}</td>
-                    <td className="dev-num">{formatBytes(src.glbBytes, lang)}</td>
+                    <td className="dev-num">
+                      {src.glbBytes > 0
+                        ? formatBytes(src.glbBytes, lang)
+                        : lang === 'tr'
+                          ? 'Federe'
+                          : 'Federated'}
+                    </td>
                   </tr>
                 ))}
                 {!stats && (

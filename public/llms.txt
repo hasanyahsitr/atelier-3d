@@ -1,25 +1,29 @@
 # ATELIER 3D
 
-> Free, no-signup studio and open API for 11,984 open-source 3D GLB assets across NVIDIA SimReady (CC BY 4.0), Kenney 3D (CC0), Smithsonian Open Access 3D (CC0), and Quaternius 3D (CC0) — including 298 animated 3D models.
+> Free, no-signup studio and open API for 13,795 open-source 3D GLB assets across 7 archives — NVIDIA SimReady (CC BY 4.0), Kenney 3D (CC0), Smithsonian Open Access 3D (CC0), Quaternius 3D (CC0), Poly Haven (CC0 PBR), NASA 3D Resources (Public Domain), and Google Scanned Objects (CC BY 4.0) — including 298 animated 3D models.
 
 - Website: https://atelier.hasanyahsi.com
 - Interactive Portal & Playground: https://atelier.hasanyahsi.com/developers (alias: /mcp)
 - Source (MIT): https://github.com/hasanyahsitr/atelier-3d
-- Asset CDN (CORS `*`, immutable cache): https://atelier-assets.hasanyahsi.com
+- Asset CDN (R2 + federated CORS CDNs): https://atelier-assets.hasanyahsi.com
 
 ## Catalog Summary
-- Total live WebGL GLB assets: 11,984
-- Public domain (CC0-1.0): 8,699 (Kenney: 4,451, Smithsonian: 3,451, Quaternius: 797)
-- Attribution required (CC BY 4.0): 3,285 (NVIDIA SimReady)
+- Total live WebGL GLB assets: 13,795
+- Public domain (CC0-1.0 + NASA Public Domain): 9,477 (Kenney: 4,451, Smithsonian: 3,451, Quaternius: 797, Poly Haven: 522, NASA 3D: 256)
+- Attribution required (CC BY 4.0): 4,318 (NVIDIA SimReady: 3,285, Google Scanned Objects: 1,033)
 - Animated / rigged assets with embedded glTF clips: 298 (140 Quaternius + 158 Kenney)
 
 ## Public REST API (CORS `*`, no API key required)
-- `GET https://atelier.hasanyahsi.com/api/stats` — Catalog version, totals, 4 sources, categories, and API endpoints.
-- `GET https://atelier.hasanyahsi.com/api/search?q=alien&source=quaternius&license=cc0&animated=1&limit=10&offset=0`
-  - Query params: `q`, `source` (`simready|kenney|smithsonian|quaternius`), `license` (`cc0|cc-by`), `category`, `animated` (`1|true`), `limit` (1–100, default 20), `offset` (default 0).
+- `GET https://atelier.hasanyahsi.com/api/stats` — Catalog version, totals, 7 sources, categories, and API endpoints.
+- `GET https://atelier.hasanyahsi.com/api/search?q=chair&source=polyhaven&license=cc0&limit=10&offset=0`
+  - Query params: `q`, `source` (`simready|kenney|smithsonian|quaternius|polyhaven|nasa|gso`), `license` (`cc0|cc-by`), `category`, `animated` (`1|true`), `limit` (1–100, default 20), `offset` (default 0).
 - `GET https://atelier.hasanyahsi.com/api/assets/{id}` — Full asset record with direct CDN URLs, attribution notice, and copy-ready Three.js / R3F / `<model-viewer>` snippets.
+- `GET https://atelier.hasanyahsi.com/api/polyhaven/{id}.glb` — Edge-cached single-file GLB packed on-the-fly from the official Poly Haven API (supports `?res=1k|2k`, default `1k`).
 
 Example IDs:
+- `ph__ArmChair_01` (Poly Haven Arm Chair 01, CC0 PBR)
+- `nasa__james-webb-space-telescope-a` (NASA James Webb Space Telescope, Public Domain)
+- `gso__11pro_SL_TRX_FG` (Google Scanned Objects Shoe, CC BY 4.0)
 - `engineAssembly_v8_engine_a01` (SimReady V8 Engine, CC BY 4.0)
 - `si__command-module-apollo-11-d8c63e8a` (Smithsonian Apollo 11 Command Module, CC0)
 - `quat__animatedalien__Alien` (Quaternius Animated Alien, 15 clips, CC0)
@@ -44,21 +48,8 @@ Client config example (Cursor / Claude / Antigravity / MCP hosts):
 }
 ```
 
-## Local Stdio MCP Bridge (optional, zero dependencies)
-Run from the repo clone using Node.js 20+:
-```json
-{
-  "mcpServers": {
-    "atelier-3d": {
-      "command": "node",
-      "args": ["/path/to/atelier-3d/mcp/atelier-3d-mcp.mjs"]
-    }
-  }
-}
-```
-
 ## Licensing & Usage Notes
-- Always preserve `attribution` text for NVIDIA SimReady assets (`CC BY 4.0`).
-- Kenney, Smithsonian, and Quaternius assets are `CC0-1.0` (Public Domain); crediting creators is appreciated.
-- Not endorsed by the Smithsonian Institution; Smithsonian name and logo remain trademarked.
-- Web GLB files use `EXT_meshopt_compression` (and WebP textures on SimReady/Smithsonian). Use `MeshoptDecoder` in Three.js, or grab `engineGlbUrl` for plain uncompressed GLBs on Kenney, Smithsonian, and Quaternius.
+- Always preserve `attribution` text for CC BY 4.0 assets (`simready`, `gso`).
+- Kenney, Smithsonian, Quaternius, and Poly Haven assets are `CC0-1.0`; NASA 3D Resources follow NASA media usage guidelines (Public Domain).
+- Not endorsed by the Smithsonian Institution or NASA; trademarks remain owned by their respective institutions.
+- Web GLB files on R2/HF use `EXT_meshopt_compression` (use `MeshoptDecoder` in Three.js, or `engineGlbUrl` for plain uncompressed GLBs). Poly Haven `/api/polyhaven/{id}.glb` outputs plain self-contained glTF 2.0 GLB with embedded JPEG/PNG textures.

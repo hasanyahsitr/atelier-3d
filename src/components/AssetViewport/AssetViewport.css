@@ -404,30 +404,32 @@
     transition: transform var(--dur-med) var(--ease-out);
   }
 
-  /* Opaque studio backdrop for Kenney, Smithsonian & Quaternius WebP thumbs */
-  .asset-tile[data-source='kenney'] .asset-tile-stage,
-  .asset-tile[data-source='smithsonian'] .asset-tile-stage,
-  .asset-tile[data-source='quaternius'] .asset-tile-stage {
+  /* Opaque studio backdrop for federated/R2 studio WebP thumbs */
+  .asset-tile[data-opaque-thumb='1'] .asset-tile-stage {
     padding: 0;
     background: #e8e8e8;
   }
 
-  .asset-tile[data-source='kenney'] .asset-tile-stage img,
-  .asset-tile[data-source='smithsonian'] .asset-tile-stage img,
-  .asset-tile[data-source='quaternius'] .asset-tile-stage img {
+  .asset-tile[data-opaque-thumb='1'] .asset-tile-stage img {
     filter: brightness(0.96) contrast(1.08);
   }
 
-  [data-theme='dark'] .asset-tile[data-source='kenney'] .asset-tile-stage,
-  [data-theme='dark'] .asset-tile[data-source='smithsonian'] .asset-tile-stage,
-  [data-theme='dark'] .asset-tile[data-source='quaternius'] .asset-tile-stage {
+  [data-theme='dark'] .asset-tile[data-opaque-thumb='1'] .asset-tile-stage {
     background: #cdcdcd;
   }
 
-  [data-theme='dark'] .asset-tile[data-source='kenney'] .asset-tile-stage img,
-  [data-theme='dark'] .asset-tile[data-source='smithsonian'] .asset-tile-stage img,
-  [data-theme='dark'] .asset-tile[data-source='quaternius'] .asset-tile-stage img {
+  [data-theme='dark'] .asset-tile[data-opaque-thumb='1'] .asset-tile-stage img {
     filter: brightness(0.86) contrast(1.08);
+  }
+
+  /* Poly Haven renders are full-frame 4:3 photographs/studio renders */
+  .asset-tile[data-source='polyhaven'] .asset-tile-stage {
+    padding: 0;
+    background: var(--bg-stage);
+  }
+
+  .asset-tile[data-source='polyhaven'] .asset-tile-stage img {
+    object-fit: cover;
   }
 
   .tile-anim-badge {

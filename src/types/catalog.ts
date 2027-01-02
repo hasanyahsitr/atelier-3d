@@ -8,11 +8,18 @@ export type ViewMode = 'grid' | 'list';
 
 export type StatusFilter = 'all' | 'glb' | 'usd';
 
-export type AssetSource = 'simready' | 'kenney' | 'smithsonian' | 'quaternius';
+export type AssetSource = string;
 
 export type SourceFilter = 'all' | AssetSource;
 
-export type LicenseId = 'CC-BY-4.0' | 'CC0-1.0';
+export type LicenseId =
+  | 'CC-BY-4.0'
+  | 'CC0-1.0'
+  | 'CC-BY-3.0'
+  | 'CC-BY-SA-4.0'
+  | 'CC-BY-SA-3.0'
+  | 'MIT'
+  | 'Public-Domain';
 
 export type LicenseFilter = 'all' | 'cc0' | 'cc-by';
 
@@ -25,6 +32,9 @@ export interface CatalogAsset {
   sub: string;
   source?: AssetSource;
   license?: LicenseId;
+  glbPath?: string;
+  thumbPath?: string;
+  dims?: [number, number, number];
   srcBytes?: number;
   zipBytes?: number;
   glbBytes?: number;
@@ -52,18 +62,20 @@ export interface SourceMeta {
   id: AssetSource;
   nameTr: string;
   nameEn: string;
+  shortName?: string;
+  mobileShortName?: string;
+  idPrefix?: string;
   license: LicenseId;
   count: number;
   glbBytes: number;
   catalogFile: string;
   repoUrl: string;
   glbRepoUrl?: string;
+  glbBaseUrl?: string;
+  thumbBaseUrl?: string;
   engineBaseUrl?: string;
-}
-
-export interface SubcategoryStat {
-  name: string;
-  count: number;
+  opaqueThumb?: boolean;
+  federated?: boolean;
 }
 
 export interface CategoryMeta {
@@ -75,6 +87,11 @@ export interface CategoryMeta {
   count: number;
   glbCount: number;
   subcategories: SubcategoryStat[];
+}
+
+export interface SubcategoryStat {
+  name: string;
+  count: number;
 }
 
 export interface CatalogMeta {
