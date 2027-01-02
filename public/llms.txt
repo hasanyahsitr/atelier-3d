@@ -3,6 +3,7 @@
 > Free, no-signup studio and open API for 11,984 open-source 3D GLB assets across NVIDIA SimReady (CC BY 4.0), Kenney 3D (CC0), Smithsonian Open Access 3D (CC0), and Quaternius 3D (CC0) — including 298 animated 3D models.
 
 - Website: https://atelier.hasanyahsi.com
+- Interactive Portal & Playground: https://atelier.hasanyahsi.com/developers (alias: /mcp)
 - Source (MIT): https://github.com/hasanyahsitr/atelier-3d
 - Asset CDN (CORS `*`, immutable cache): https://atelier-assets.hasanyahsi.com
 

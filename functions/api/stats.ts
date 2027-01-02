@@ -36,6 +36,8 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
         count: c.count,
       })),
       endpoints: {
+        docs: `${SITE_ORIGIN}/developers`,
+        mcpAlias: `${SITE_ORIGIN}/mcp`,
         stats: `${SITE_ORIGIN}/api/stats`,
         search: `${SITE_ORIGIN}/api/search?q={query}&source={simready|kenney|smithsonian|quaternius}&license={cc0|cc-by}&animated={1}&limit={1-100}`,
         asset: `${SITE_ORIGIN}/api/assets/{id}`,

@@ -3,6 +3,7 @@
 **11,984 open-source 3D models** in a calm, distraction-free monochrome web studio — live WebGL previews, built-in **animation playback**, copy-ready **Three.js / R3F / `<model-viewer>`** snippets, client-side **batch ZIP downloads**, **REST API**, and a **remote MCP server** for AI agents.
 
 - **Live Studio:** https://atelier.hasanyahsi.com
+- **Interactive API & MCP Portal:** https://atelier.hasanyahsi.com/developers (alias: `/mcp`)
 - **API & MCP Guide (`/llms.txt`):** https://atelier.hasanyahsi.com/llms.txt
 - **Remote MCP Endpoint:** `https://atelier.hasanyahsi.com/api/mcp`
 - **Code License:** MIT (`hasanyahsitr/atelier-3d`)

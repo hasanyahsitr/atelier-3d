@@ -1,0 +1,201 @@
+import { useCallback, useState } from 'react';
+import { Check, Copy, ExternalLink } from 'lucide-react';
+import { formatBytes, formatNumber } from '../../i18n/translations';
+import type { Lang } from '../../types/catalog';
+import type { ApiStatsResponse } from './types';
+
+interface RestReferenceSectionProps {
+  lang: Lang;
+  stats: ApiStatsResponse | null;
+}
+
+const ENDPOINTS = [
+  {
+    method: 'GET',
+    path: '/api/stats',
+    url: 'https://atelier.hasanyahsi.com/api/stats',
+    descTr: 'Toplamlar, 4 arşiv, kategoriler ve uç nokta haritası.',
+    descEn: 'Totals, 4 archives, category counts, and endpoint map.',
+  },
+  {
+    method: 'GET',
+    path: '/api/search',
+    url: 'https://atelier.hasanyahsi.com/api/search?q=alien&animated=1&limit=10',
+    descTr: 'Başlık, ID, kit, lisans ve animasyon klip adlarında çoklu arama.',
+    descEn: 'Multi-source search across titles, IDs, kits, licenses, and clip names.',
+  },
+  {
+    method: 'GET',
+    path: '/api/assets/{id}',
+    url: 'https://atelier.hasanyahsi.com/api/assets/quat__animatedalien__Alien',
+    descTr: 'Tek model detayı + CDN URL + Three.js, R3F ve HTML kodları.',
+    descEn: 'Single-asset metadata + CDN URLs + Three.js, R3F, and HTML snippets.',
+  },
+  {
+    method: 'POST',
+    path: '/api/mcp',
+    url: 'https://atelier.hasanyahsi.com/api/mcp',
+    descTr: 'Streamable HTTP MCP sunucusu (JSON-RPC 2.0, 4 araç).',
+    descEn: 'Streamable HTTP MCP endpoint (JSON-RPC 2.0, 4 tools).',
+  },
+  {
+    method: 'GET',
+    path: '/llms.txt',
+    url: 'https://atelier.hasanyahsi.com/llms.txt',
+    descTr: 'AI ajanları ve indeksleyiciler için düz metin keşif dosyası.',
+    descEn: 'Plain-text discovery guide for AI agents and crawlers.',
+  },
+];
+
+const QUERY_PARAMS = [
+  { name: 'q', type: 'string', def: '""', noteTr: 'Anahtar kelime (boşlukla çoklu)', noteEn: 'Keywords (space-separated AND)' },
+  { name: 'source', type: 'enum', def: 'all', noteTr: 'simready | kenney | smithsonian | quaternius', noteEn: 'simready | kenney | smithsonian | quaternius' },
+  { name: 'license', type: 'enum', def: 'all', noteTr: 'cc0 | cc-by', noteEn: 'cc0 | cc-by' },
+  { name: 'category', type: 'string', def: 'null', noteTr: 'Örn: 02, k-sci, si-space, q-chars', noteEn: 'e.g. 02, k-sci, si-space, q-chars' },
+  { name: 'animated', type: '1 | true', def: 'false', noteTr: 'Yalnızca animasyonlu modeller (298)', noteEn: 'Only animated assets (298)' },
+  { name: 'limit', type: '1–100', def: '20', noteTr: 'Sayfa başına kayıt', noteEn: 'Results per page' },
+  { name: 'offset', type: 'number', def: '0', noteTr: 'Sayfalama başlangıcı', noteEn: 'Pagination offset' },
+];
+
+export function RestReferenceSection({ lang, stats }: RestReferenceSectionProps) {
+  const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
+
+  const handleCopy = useCallback(async (url: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedUrl(url);
+      window.setTimeout(() => setCopiedUrl((prev) => (prev === url ? null : prev)), 1600);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  return (
+    <section id="rest" className="dev-section" aria-labelledby="rest-heading">
+      <div className="dev-section-head">
+        <div>
+          <span className="dev-eyebrow">OPEN REST API · CORS *</span>
+          <h2 id="rest-heading" className="dev-h2">
+            {lang === 'tr' ? 'REST Uç Noktaları & Arşivler' : 'REST Reference & Archives'}
+          </h2>
+        </div>
+        <p className="dev-section-desc">
+          {lang === 'tr'
+            ? 'Tüm uç noktalar kimlik doğrulama gerektirmez ve Access-Control-Allow-Origin: * ile sunulur.'
+            : 'All endpoints are public, keyless, and served with Access-Control-Allow-Origin: *.'}
+        </p>
+      </div>
+
+      <div className="dev-endpoints-list">
+        {ENDPOINTS.map((ep) => (
+          <div key={ep.path} className="dev-endpoint-row">
+            <div className="dev-endpoint-left">
+              <span className="dev-method">{ep.method}</span>
+              <code className="dev-endpoint-path">{ep.path}</code>
+              <span className="dev-endpoint-desc">{lang === 'tr' ? ep.descTr : ep.descEn}</span>
+            </div>
+            <div className="dev-endpoint-right">
+              <button
+                type="button"
+                className="dev-copy-btn"
+                onClick={() => void handleCopy(ep.url)}
+              >
+                {copiedUrl === ep.url ? <Check size={11} /> : <Copy size={11} />}
+                <span>{copiedUrl === ep.url ? (lang === 'tr' ? 'Kopyalandı' : 'Copied') : 'URL'}</span>
+              </button>
+              {ep.method === 'GET' && (
+                <a
+                  href={ep.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="dev-copy-btn"
+                >
+                  <ExternalLink size={11} aria-hidden="true" />
+                  <span>{lang === 'tr' ? 'Aç' : 'Open'}</span>
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="dev-split-grid">
+        <div className="dev-card">
+          <div className="dev-card-bar">
+            <h3 className="dev-card-title">
+              {lang === 'tr' ? '/api/search Parametreleri' : '/api/search Query Params'}
+            </h3>
+          </div>
+          <div className="dev-table-wrap">
+            <table className="dev-table">
+              <thead>
+                <tr>
+                  <th>Param</th>
+                  <th>{lang === 'tr' ? 'Tür' : 'Type'}</th>
+                  <th>{lang === 'tr' ? 'Varsayılan' : 'Default'}</th>
+                  <th>{lang === 'tr' ? 'Açıklama' : 'Description'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {QUERY_PARAMS.map((qp) => (
+                  <tr key={qp.name}>
+                    <td><code>{qp.name}</code></td>
+                    <td className="dev-mono-muted">{qp.type}</td>
+                    <td className="dev-mono-muted">{qp.def}</td>
+                    <td>{lang === 'tr' ? qp.noteTr : qp.noteEn}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="dev-card">
+          <div className="dev-card-bar">
+            <h3 className="dev-card-title">
+              {lang === 'tr' ? 'Canlı Arşivler & Lisanslar' : 'Live Archives & Licenses'}
+            </h3>
+          </div>
+          <div className="dev-table-wrap">
+            <table className="dev-table">
+              <thead>
+                <tr>
+                  <th>{lang === 'tr' ? 'Arşiv' : 'Archive'}</th>
+                  <th>{lang === 'tr' ? 'Lisans' : 'License'}</th>
+                  <th className="dev-num">{lang === 'tr' ? 'Model' : 'Models'}</th>
+                  <th className="dev-num">GLB</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(stats?.sources ?? []).map((src) => (
+                  <tr key={src.id}>
+                    <td>
+                      <a href={src.repoUrl} target="_blank" rel="noopener noreferrer" className="dev-src-link">
+                        {src.name}
+                      </a>
+                    </td>
+                    <td><code>{src.license === 'CC0-1.0' ? 'CC0' : 'CC BY 4.0'}</code></td>
+                    <td className="dev-num">{formatNumber(src.count, lang)}</td>
+                    <td className="dev-num">{formatBytes(src.glbBytes, lang)}</td>
+                  </tr>
+                ))}
+                {!stats && (
+                  <tr>
+                    <td colSpan={4} className="dev-mono-muted">
+                      {lang === 'tr' ? 'Yükleniyor…' : 'Loading…'}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          <p className="dev-card-foot-note">
+            {lang === 'tr'
+              ? 'Web GLB dosyaları EXT_meshopt_compression kullanır; Meshopt gerektirmeyen düz dosya için engineGlbUrl alanını kullanın.'
+              : 'Web GLBs use EXT_meshopt_compression; use engineGlbUrl for plain uncompressed GLBs on Kenney, Smithsonian & Quaternius.'}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -166,6 +166,7 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
         protocolVersion: PROTOCOL_VERSION,
         transport: 'streamable-http',
         endpoint: `${SITE_ORIGIN}/api/mcp`,
+        docs: `${SITE_ORIGIN}/developers`,
         llmsTxt: `${SITE_ORIGIN}/llms.txt`,
         tools: TOOLS.map((t) => ({ name: t.name, description: t.description })),
         clientConfig: {

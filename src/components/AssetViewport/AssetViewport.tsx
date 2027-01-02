@@ -17,6 +17,7 @@ import {
   getUsdUrl,
 } from '../../utils/media';
 import { loadViewer3D } from '../../utils/prefetchViewer';
+import { handleSpaLinkClick } from '../../utils/navigation';
 import { Pagination } from '../Pagination/Pagination';
 import { AssetTile } from './AssetTile';
 import './AssetViewport.css';
@@ -331,7 +332,11 @@ export function AssetViewport({
             <span>Sponsors</span>
           </a>
           <span aria-hidden="true">·</span>
-          <span>CC BY 4.0</span>
+          <a href="/developers" onClick={(e) => handleSpaLinkClick(e, '/developers')}>
+            API / MCP
+          </a>
+          <span aria-hidden="true">·</span>
+          <span>CC BY + CC0</span>
         </footer>
       </div>
     </main>

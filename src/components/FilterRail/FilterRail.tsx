@@ -12,6 +12,7 @@ import type {
   StatusFilter,
 } from '../../types/catalog';
 import { attachLightDismissFallback, closeTopLayer } from '../../utils/topLayer';
+import { handleSpaLinkClick } from '../../utils/navigation';
 import './FilterRail.css';
 
 interface FilterRailProps {
@@ -433,7 +434,7 @@ export function FilterRail({
             >
               <span>GitHub</span>
             </a>
-            <a href="/llms.txt" target="_blank" rel="noopener noreferrer">
+            <a href="/developers" onClick={(e) => handleSpaLinkClick(e, '/developers')}>
               <span>API / MCP</span>
             </a>
             <a

@@ -4,6 +4,7 @@ import { AUTHOR_LINKS } from '../../config/author';
 import { TRANSLATIONS } from '../../i18n/translations';
 import type { Lang } from '../../types/catalog';
 import { attachLightDismissFallback, closeTopLayer } from '../../utils/topLayer';
+import { handleSpaLinkClick } from '../../utils/navigation';
 import { AtelierLogo } from '../AtelierLogo/AtelierLogo';
 import './InfoDialog.css';
 
@@ -151,13 +152,16 @@ export function InfoDialog({ isOpen, lang, onClose }: InfoDialogProps) {
               <ExternalLink size={12} aria-hidden="true" />
             </a>
             <a
-              href="/llms.txt"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/developers"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  requestClose();
+                }
+                handleSpaLinkClick(e, '/developers');
+              }}
               className="btn-secondary btn-compact"
             >
-              <span>AI Agents API &amp; MCP</span>
-              <ExternalLink size={12} aria-hidden="true" />
+              <span>API &amp; MCP Portal</span>
             </a>
           </div>
         </section>
