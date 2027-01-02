@@ -26,24 +26,27 @@ export function DevSnippetBox({ glbUrl, engineGlbUrl, assetTitle, lang }: DevSni
   const [copied, setCopied] = useState<'code' | 'url' | null>(null);
 
   const safeTitle = assetTitle.replace(/"/g, '&quot;');
+  const absGlbUrl = glbUrl.startsWith('/')
+    ? `${typeof window !== 'undefined' ? window.location.origin : 'https://atelier.hasanyahsi.com'}${glbUrl}`
+    : glbUrl;
 
   const snippets: Record<SnippetTab, string> = {
     three: `import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-const gltf = await loader.loadAsync('${glbUrl}');
+const gltf = await loader.loadAsync('${absGlbUrl}');
 scene.add(gltf.scene);`,
     r3f: `import { useGLTF } from '@react-three/drei';
 
 export function Model(props) {
-  const { scene } = useGLTF('${glbUrl}');
+  const { scene } = useGLTF('${absGlbUrl}');
   return <primitive object={scene} {...props} />;
 }`,
-    html: `<model-viewer src="${glbUrl}" alt="${safeTitle}" camera-controls auto-rotate ar></model-viewer>`,
+    html: `<model-viewer src="${absGlbUrl}" alt="${safeTitle}" camera-controls auto-rotate ar></model-viewer>`,
     url: engineGlbUrl
-      ? `${glbUrl}\n# Plain Engine GLB (no meshopt)\n${engineGlbUrl}`
-      : glbUrl,
+      ? `${absGlbUrl}\n# Plain Engine GLB (no meshopt)\n${engineGlbUrl}`
+      : absGlbUrl,
   };
 
   const activeCode = snippets[tab];
@@ -66,7 +69,7 @@ export function Model(props) {
           <button
             type="button"
             className="detail-copy-btn"
-            onClick={() => handleCopy('url', glbUrl)}
+            onClick={() => handleCopy('url', absGlbUrl)}
           >
             {copied === 'url' ? <Check size={10} /> : <Copy size={10} />}
             <span>{copied === 'url' ? t.copied : t.copyGlbUrl}</span>
@@ -74,7 +77,7 @@ export function Model(props) {
           <button
             type="button"
             className="detail-copy-btn"
-            onClick={() => handleCopy('code', tab === 'url' ? glbUrl : activeCode)}
+            onClick={() => handleCopy('code', tab === 'url' ? absGlbUrl : activeCode)}
           >
             {copied === 'code' ? <Check size={10} /> : <Copy size={10} />}
             <span>{copied === 'code' ? t.copied : t.copyCode}</span>
